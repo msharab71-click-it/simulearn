@@ -4,23 +4,668 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>SimuLearn</title>
-<meta name="description" content="SimuLearn. Practice it like it's real.">
+<meta name="description" content="SimuLearn: free lessons on Desmos tricks for the SAT, with a practice graphing calculator.">
 <meta name="theme-color" content="#00966E">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100dvh;background:#fff;color:#10212B;display:grid;place-items:center;padding:24px}
-h1{margin:0;line-height:0}
-.logo{width:min(280px,76vw);height:auto}
+@font-face{font-family:Poppins;font-weight:400;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
+@font-face{font-family:Poppins;font-weight:500;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
+@font-face{font-family:Poppins;font-weight:700;font-display:swap;src:url(data:font/woff;base64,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) format('woff')}
+:root{color-scheme:light;--g:#00966E;--gd:#00614A;--deep:#004A3A;--mist:#DDF5EC;--or:#FF6A00;--ink:#0C1626;--mut:#4C5D66;--line:#D5E0DC;--ok:#0B7A3B;--no:#B3202C;--b:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.55 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+body.typing{padding-bottom:290px}
+h1,h2,p{margin:0}h1,h2{line-height:1.18;text-wrap:balance}h1{font-size:clamp(28px,6vw,42px);font-weight:700}h2{font-size:22px;font-weight:700}
+b,strong{font-weight:700}[hidden]{display:none!important}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.w{max-width:1080px;margin-inline:auto;padding-inline:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:11px 22px;border-radius:14px;background:var(--gd);color:#fff;font-weight:700;line-height:1.25}
+.btn:active{transform:scale(.98)}.btn:disabled{opacity:.45}
+.btn.or{background:var(--or);color:var(--ink)}.btn.li{background:var(--mist);color:var(--gd)}.btn.gl{background:#ffffff26;color:#fff}.btn.sm{min-height:44px;padding:8px 16px;font-size:15px}
+.two{display:flex;flex-wrap:wrap;gap:10px}
+.m{font-family:"Cambria Math",Cambria,"STIX Two Math","Times New Roman",serif;font-size:1.13em;white-space:nowrap;font-weight:inherit}.m sup{font-size:.68em;line-height:0;vertical-align:.5em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;font-size:.86em;margin-inline:2px}.fr>span:first-child{border-bottom:1.6px solid;padding:0 4px 2px}.fr>span:last-child{padding:2px 4px 0}
+.rt>span{border-top:1.6px solid;padding-inline:2px}
+header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header .w{display:flex;align-items:center;gap:4px;height:56px}
+#brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px;letter-spacing:-.01em;padding:0;min-height:44px}#brand img{width:36px;height:36px}#brand span span{color:#00805D}
+#back{width:44px;height:44px;margin-left:-12px;display:grid;place-items:center;padding:0}
+.hero{background:linear-gradient(150deg,#00A97C,#00805F 55%,#00614A);color:#fff;overflow:hidden}
+.hero .w{display:grid;gap:14px;padding-top:28px}.hero p{font-size:17px;margin:10px 0 18px;max-width:36ch}
+.wave{display:block;width:calc(100% + 36px);margin-inline:-18px}
+.list{padding-block:26px 30px}.lh{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}.lh span{color:var(--mut);font-size:15px}
+.les{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:13px 0;border-bottom:1px solid var(--line)}
+.les>span{flex:1;display:grid}.les strong{font-size:17px;line-height:1.3}.les small{font-size:14.5px;color:var(--mut);line-height:1.4}.les em{font-style:normal;font-weight:700;color:var(--gd)}.les>svg{color:var(--g);flex:none}
+.n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--mist);color:var(--gd);font-size:18px}.n.ok{background:var(--g);color:#fff}
+.ex2{background:var(--mist)}.ex2 .w{display:grid;gap:30px;padding-block:30px}.ex2 p{margin:6px 0 14px;max-width:46ch}.ex2 .btn.li{background:#fff}
+footer{padding-block:16px calc(24px + var(--b))}.lnk{padding:10px 0;color:var(--gd);font-weight:700;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.band{background:var(--gd);color:#fff}.band .w{padding-block:20px 22px}.band small{font-size:15px;opacity:.9}
+.idea{padding-block:20px;display:grid;gap:12px;justify-items:start}.idea p{max-width:64ch}.use{background:var(--mist);border-radius:14px;padding:13px 16px;width:100%}.fine{font-size:14px;color:var(--mut)}
+.lab{display:grid;gap:18px;padding-bottom:calc(32px + var(--b))}.task h2{font-size:20px;line-height:1.4}
+.steps{list-style:none;margin:12px 0;padding:0;display:grid;gap:4px}.steps li{display:flex;gap:12px;padding:9px 10px;border-radius:12px;color:var(--mut)}.steps li>b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line);font-size:14px}
+.steps .now{background:#FFF0E3;color:var(--ink)}.steps .now>b{background:var(--or);border-color:var(--or);color:var(--ink)}.steps .done>b{background:var(--g);border-color:var(--g);color:#fff}
+kbd{display:inline-block;font:500 16px/1.4 Poppins,sans-serif;background:#fff;border:1.5px solid var(--line);border-radius:8px;padding:2px 9px;color:var(--ink)}
+.end{display:grid;gap:12px;justify-items:start}.trap{background:#FFF0E3;border-radius:12px;padding:12px 14px}
+.calc{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}.plot{position:relative}.plot canvas{display:block;width:100%;height:300px;touch-action:none;cursor:grab}
+body.typing .plot canvas{height:230px}
+.zoom{position:absolute;right:8px;top:8px;display:grid;gap:6px}.zoom button{width:44px;height:44px;border-radius:12px;background:#fffffff0;border:1.5px solid var(--line);font-size:22px;font-weight:500;line-height:1;display:grid;place-items:center;padding:0}
+.read{position:absolute;left:10px;top:10px;background:var(--ink);color:#fff;border-radius:10px;padding:6px 12px;font-size:14px}.read b{font-size:17px;margin-right:4px}.read.low{top:auto;bottom:10px}
+.row{display:flex;align-items:stretch;border-top:1.5px solid var(--line)}.row:focus-within{background:#F1FBF7}.dot{flex:none;width:6px;margin:8px 0 8px 8px;border-radius:4px}.mid{flex:1;padding:3px 10px}
+.ex{width:100%;border:0;background:none;font-size:20px;font-weight:500;min-height:44px;outline:none;padding:0;caret-color:var(--or)}.ex::placeholder{color:#75858C;font-weight:400;font-size:17px}.del{width:46px;font-size:24px;color:#61717A;padding:0}
+.note:not(:empty){padding-bottom:8px}.note small{font-size:14px;color:var(--mut)}output{font-weight:700;font-size:18px;color:var(--gd)}.adds1{background:var(--or);border-radius:10px;min-height:44px;padding:6px 16px;font-weight:700;margin-right:8px}
+.sl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut)}input[type=range]{flex:1;height:44px;accent-color:var(--g);margin:0;touch-action:pan-y}
+.adds{display:flex;flex-wrap:wrap;border-top:1.5px solid var(--line);background:#F6FAF9}.adds button{min-height:46px;padding:8px 14px;font-weight:700;color:var(--gd);font-size:15px}.adds button:last-child{margin-left:auto;color:var(--mut)}
+.table:not(:empty){border-top:1.5px solid var(--line);padding:10px 14px}.table table{border-collapse:collapse}.table th,.table td{border:1.5px solid var(--line);width:104px;padding:0;text-align:center}.table th{background:var(--mist);font-weight:700;height:34px}.table input{width:100%;border:0;text-align:center;font-size:18px;font-weight:500;height:44px;background:none;outline-offset:-3px}.table button{color:var(--gd);font-weight:700;font-size:15px;min-height:44px;padding:8px 14px 4px 0}
+#keys{position:fixed;inset:auto 0 0;z-index:20;background:#CFDFD9;padding:7px 6px calc(8px + var(--b));user-select:none;-webkit-user-select:none}#keys>div{max-width:620px;margin:auto;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}#keys .more{margin-bottom:5px}
+#keys button{height:46px;border-radius:9px;background:#EAF3F0;font-size:19px;font-weight:500;padding:0}#keys .num{background:#fff}#keys button:active{background:#A8D6C6}#keys .go{grid-column:span 2;background:var(--gd);color:#fff}#keys [data-k=abc]{font-size:15px;font-weight:700}
+.q{padding-top:14px}.qh{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--mut)}.qh b{color:var(--ink);font-variant-numeric:tabular-nums}.low{color:var(--no)}
+.pb{display:flex;gap:4px;margin:8px 0 18px}.pb i{flex:1;height:7px;border-radius:5px;background:var(--line)}.pb .c{background:var(--or)}.pb .g,.pb .d{background:var(--g)}.pb .r{background:#D98A90}
+.qt{font-size:19px;font-weight:500;line-height:1.55;text-wrap:pretty}.ch{display:grid;gap:9px;margin:16px 0}.ch button{display:flex;align-items:center;gap:14px;text-align:left;border:1.8px solid #9DB0A9;border-radius:14px;padding:8px 14px;min-height:54px;font-size:17px;background:#fff}
+.ch b{flex:none;width:30px;height:30px;border-radius:50%;border:1.8px solid;display:grid;place-items:center;font-size:15px}.ch .on{border-color:var(--gd);background:var(--mist)}.ch .on b{background:var(--gd);color:#fff}.ch .good{border-color:var(--ok);background:#E2F6E9}.ch .good b{background:var(--ok);color:#fff}.ch .bad{border-color:var(--no);background:#FDECEE}.ch .bad b{background:var(--no);color:#fff}
+.fb{border-radius:14px;padding:14px 16px;margin-bottom:12px;display:grid;gap:6px}.fb h2{font-size:18px}.fb.g{background:#E2F6E9}.fb.g h2{color:var(--ok)}.fb.r{background:#FDECEE}.fb.r h2{color:var(--no)}
+.score{background:linear-gradient(150deg,#00A97C,#00805F 55%,#00614A);color:#fff}.score .w{display:grid;gap:14px;padding-block:38px 42px}.score h1{font-size:clamp(25px,5vw,36px)}.big{font-size:104px;font-weight:700;line-height:1}.big span{font-size:44px}
+body:has(.score:only-child){background:#00614A}
+.rev{padding-block:26px calc(34px + var(--b))}.rev h2{margin-bottom:8px}details{border-bottom:1px solid var(--line);padding:12px 0}summary{display:flex;gap:12px;cursor:pointer;list-style:none;align-items:flex-start}summary::-webkit-details-marker{display:none}summary b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:20px}summary .g{background:var(--ok)}summary .r{background:var(--no)}details p{margin:8px 0 0 40px}.rev>.btn{margin-top:20px}
+.free{padding-block:16px 32px}.free h1{font-size:26px;margin-bottom:12px}.free canvas{height:46vh!important}body.typing .free canvas{height:250px!important}
+@media(min-width:900px){.hero .w{grid-template-columns:1fr 1.1fr;align-items:center;padding-block:34px}.wave{width:100%;margin:0}.list{display:grid;grid-template-columns:1fr 1fr;column-gap:48px}.lh{grid-column:1/-1}.ex2 .w{grid-template-columns:1fr 1fr}.lab{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}.plot canvas{height:400px}body.typing .plot canvas{height:340px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main id="app">
-<h1><img class="logo" src="logo.png" width="1065" height="855" alt="SimuLearn"></h1>
-<!-- Lessons will be added here later -->
-</main>
-<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<header><div class="w"><button id="back" aria-label="Back to all tricks" hidden><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button><button id="brand" aria-label="SimuLearn home"><img src="icon-192.png" alt="" width="36" height="36"><span>Simu<span>Learn</span></span></button></div></header>
+<main id="app"></main>
+<script>
+{
+/* ---------- Maths engine: reads what the student types ---------- */
+const SUP={'²':'^2','³':'^3','⁴':'^4'};
+function norm(s){
+  s=s.replace(/[²³⁴]/g,c=>SUP[c]).replace(/[−–]/g,'-').replace(/[×·]/g,'*').replace(/÷/g,'/').replace(/≤/g,'<=').replace(/≥/g,'>=').replace(/√/g,'sqrt').replace(/x₁/g,'X').replace(/y₁/g,'Y').replace(/\s+/g,'');
+  if(s.includes('~'))s=s.replace(/x1(?!\d)/g,'X').replace(/y1(?!\d)/g,'Y');
+  return s;
+}
+function lex(s){
+  const t=[];let i=0;
+  while(i<s.length){
+    const c=s[i];let m;
+    if(m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i))){t.push({n:+m[0]});i+=m[0].length;continue}
+    if(s.startsWith('sqrt',i)){t.push({f:'sqrt'});i+=4;continue}
+    if(s.startsWith('abs',i)){t.push({f:'abs'});i+=3;continue}
+    if(/[a-zXY]/.test(c)){t.push({v:c});i++;continue}
+    if('+-*/^()|'.includes(c)){t.push({o:c});i++;continue}
+    throw Error('bad');
+  }
+  return t;
+}
+// Returns {fn(x,y,p), vars:Set}
+function compile(src){
+  const t=lex(src),vars=new Set();let i=0,bars=0;
+  const is=o=>i<t.length&&t[i].o===o;
+  function add(){let a=mul();while(is('+')||is('-')){const o=t[i++].o,b=mul(),l=a;a=o==='+'?(x,y,p)=>l(x,y,p)+b(x,y,p):(x,y,p)=>l(x,y,p)-b(x,y,p)}return a}
+  function starts(){const k=t[i];return k&&(k.n!==undefined||k.v||k.f||k.o==='('||(k.o==='|'&&!bars))}
+  function mul(){let a=una();for(;;){const l=a;
+    if(is('*')){i++;const b=una();a=(x,y,p)=>l(x,y,p)*b(x,y,p)}
+    else if(is('/')){i++;const b=una();a=(x,y,p)=>l(x,y,p)/b(x,y,p)}
+    else if(starts()){const b=pow();a=(x,y,p)=>l(x,y,p)*b(x,y,p)}
+    else return a}}
+  function una(){if(is('-')){i++;const a=una();return(x,y,p)=>-a(x,y,p)}if(is('+')){i++;return una()}return pow()}
+  function pow(){const a=pri();if(is('^')){i++;const b=una();return(x,y,p)=>Math.pow(a(x,y,p),b(x,y,p))}return a}
+  function group(){i++;const keep=bars;bars=0;const a=add();bars=keep;if(is(')'))i++;else if(i<t.length)throw Error('bad');return a}
+  function pri(){
+    const k=t[i];if(!k)throw Error('more');
+    if(k.n!==undefined){i++;return()=>k.n}
+    if(k.v){i++;vars.add(k.v);const v=k.v;return v==='x'||v==='X'?x=>x:v==='y'||v==='Y'?(x,y)=>y:(x,y,p)=>p[v]}
+    if(k.f){i++;const a=is('(')?group():pri(),g=k.f==='sqrt'?Math.sqrt:Math.abs;return(x,y,p)=>g(a(x,y,p))}
+    if(k.o==='(')return group();
+    if(k.o==='|'){i++;bars++;const a=add();bars--;if(is('|'))i++;else if(i<t.length)throw Error('bad');return(x,y,p)=>Math.abs(a(x,y,p))}
+    throw Error('bad');
+  }
+  const fn=add();if(i<t.length)throw Error('bad');
+  return{fn,vars};
+}
+const PROBE=[-7.3,-3.7,-1.3,.4,1.7,2.9,5.1,8.6];
+const near=(a,b,e=1e-7)=>Math.abs(a-b)<=e*(1+Math.abs(a)+Math.abs(b));
+const OPS={'<':v=>v<0,'>':v=>v>0,'<=':v=>v<=0,'>=':v=>v>=0};
+
+// Turns one typed line into something that can be drawn. P holds slider values.
+function analyse(text,P){
+  let s=norm(text);if(!s)return{kind:'empty'};
+  s=s.replace(/^[fgh]\(x\)=/,'y=');
+  try{
+    let m;
+    if(m=/^\(([^,()]+),([^,()]+)\)$/.exec(s)){
+      const a=compile(m[1]),b=compile(m[2]),miss=need([a,b],P);if(miss.length)return{kind:'miss',miss};
+      return{kind:'pt',x:a.fn(0,0,P),y:b.fn(0,0,P)};
+    }
+    if(s.includes('~'))return{kind:'reg',src:s};
+    if(m=/^([a-wz])=(.+)$/.exec(s)){
+      const c=compile(m[2]);if(!c.vars.size)return{kind:'set',name:m[1],val:c.fn(0,0,P)};
+    }
+    m=/^(.*?)(<=|>=|<|>|=)(.*)$/.exec(s);
+    if(!m){
+      const c=compile(s),miss=need([c],P);if(miss.length)return{kind:'miss',miss};
+      if(c.vars.has('y'))return{kind:'bad'};
+      if(c.vars.has('x'))return{kind:'fn',f:x=>c.fn(x,0,P)};
+      return{kind:'val',val:c.fn(0,0,P)};
+    }
+    if(!m[1]||!m[3])return{kind:'part'};
+    const L=compile(m[1]),R=compile(m[3]),miss=need([L,R],P);if(miss.length)return{kind:'miss',miss};
+    const F=(x,y)=>L.fn(x,y,P)-R.fn(x,y,P),op=m[2]==='='?null:m[2];
+    const it=op?{op,strict:op.length===1,holds:(x,y)=>OPS[op](F(x,y))}:{};
+    const hasY=L.vars.has('y')||R.vars.has('y'),hasX=L.vars.has('x')||R.vars.has('x');
+    if(!hasX&&!hasY)return{kind:'bad'};
+    if(!hasY)return{...it,kind:'vert',F,g:x=>F(x,0)};
+    let lin=true,ok=0,slope=false;
+    for(const x of PROBE){const v=[-1,0,1,2].map(y=>F(x,y));if(!v.every(isFinite))continue;ok++;
+      const d=v[2]-v[1];if(!near(v[3]-v[2],d,1e-9)||!near(v[1]-v[0],d,1e-9)){lin=false;break}if(Math.abs(d)>1e-12)slope=true}
+    if(lin&&ok>1&&slope)return{...it,kind:'fn',f:x=>{const a=F(x,0),b=F(x,1);return -a/(b-a)}};
+    return{...it,kind:'imp',F};
+  }catch(e){return{kind:e.message==='more'?'part':'bad'}}
+}
+function need(cs,P){const r=new Set();for(const c of cs)for(const v of c.vars)if(!'xyXY'.includes(v)&&!(v in P))r.add(v);return[...r]}
+
+// Best fit for y₁~… when the unknown letters appear to the first power
+function regress(src,pts){
+  const m=/^Y~(.+)$/.exec(src);if(!m||pts.length<2)return null;
+  try{
+    const c=compile(m[1]),ps=[...c.vars].filter(v=>!'xyXY'.includes(v));if(!ps.length||pts.length<ps.length)return null;
+    const zero=Object.fromEntries(ps.map(p=>[p,0])),n=ps.length;
+    const base=x=>c.fn(x,0,zero),col=(x,j)=>c.fn(x,0,{...zero,[ps[j]]:1})-base(x);
+    const A=Array.from({length:n},()=>Array(n+1).fill(0));
+    for(const[x,y]of pts){const r=ps.map((_,j)=>col(x,j)),q=y-base(x);for(let a=0;a<n;a++){for(let b=0;b<n;b++)A[a][b]+=r[a]*r[b];A[a][n]+=r[a]*q}}
+    for(let a=0;a<n;a++){let k=a;for(let b=a+1;b<n;b++)if(Math.abs(A[b][a])>Math.abs(A[k][a]))k=b;[A[a],A[k]]=[A[k],A[a]];if(Math.abs(A[a][a])<1e-10)return null;
+      for(let b=0;b<n;b++)if(b!==a){const q=A[b][a]/A[a][a];for(let d=a;d<=n;d++)A[b][d]-=q*A[a][d]}}
+    const P={};ps.forEach((p,j)=>P[p]=snap(A[j][n]/A[j][j]));
+    return{P,f:x=>c.fn(x,0,P)};
+  }catch(e){return null}
+}
+function snap(v){const r=Math.round(v*1e6)/1e6;return Math.abs(r-v)<2e-6?r+0:v}
+function fmt(v){let r=Math.round(v*1000)/1000;if(Object.is(r,-0))r=0;return String(r).replace('-','−')}
+
+function roots(h,a,b,n=700){
+  const X=[],V=[],out=[];let flat=0;
+  for(let i=0;i<=n;i++){const x=a+(b-a)*(i+.0137)/n;X.push(x);V.push(h(x));if(Math.abs(V[i])<1e-10)flat++}
+  if(flat>n/3)return[];
+  for(let i=0;i<n;i++){
+    const p=V[i],q=V[i+1];if(!isFinite(p)||!isFinite(q))continue;
+    if(p===0){out.push(X[i]);continue}
+    if(p*q<0){let l=X[i],r=X[i+1],pl=p;for(let k=0;k<60;k++){const m=(l+r)/2,v=h(m);if(!isFinite(v))break;if(pl*v<=0)r=m;else{l=m;pl=v}}
+      const m=(l+r)/2,v=Math.abs(h(m));if(!(v>1e-4))out.push(m)}
+    else if(i>0&&isFinite(V[i-1])&&Math.abs(p)<=Math.abs(V[i-1])&&Math.abs(p)<=Math.abs(q)&&p*V[i-1]>0){
+      const m=golden(x=>Math.abs(h(x)),X[i-1],X[i+1]);if(Math.abs(h(m))<1e-9)out.push(m)}
+  }
+  const u=[];for(const r of out){const s=snap(r);if(!u.some(w=>Math.abs(w-s)<1e-5))u.push(s)}
+  return u.length>30?[]:u;
+}
+function golden(g,l,r){for(let k=0;k<90;k++){const a=l+(r-l)*.382,b=l+(r-l)*.618;if(g(a)<g(b))r=b;else l=a}return(l+r)/2}
+function turning(f,a,b,n=700){
+  const o=[],d=(b-a)/n;let A=f(a),B=f(a+d);
+  for(let i=2;i<=n;i++){const x=a+i*d,C=f(x);
+    if(isFinite(A)&&isFinite(B)&&isFinite(C)){const e=1e-11*(1+Math.abs(B));
+      if((B-A>e&&B-C>=-e&&!(Math.abs(B-C)<=e&&f(x+d)>B))||(A-B>e&&C-B>=-e&&!(Math.abs(B-C)<=e&&f(x+d)<B))){
+        const s=B>A?-1:1,m=snap(golden(t=>s*f(t),x-2*d,x+(Math.abs(B-C)<=e?d:0))),y=f(m);
+        if(isFinite(y)&&Math.abs(y-B)<1+Math.abs(B))o.push([m,snap(y)])}}
+    A=B;B=C}
+  return o.length>30?[]:o;
+}
+// Do two lines mean the same graph? Used to tick the guided steps.
+function same(a,b){
+  if(!a||!b||a.kind!==b.kind||(!!a.op)!==(!!b.op))return false;
+  if(a.op){if(a.strict!==b.strict)return false;for(let i=0;i<240;i++){const x=((i*7.313)%20)-10,y=((i*3.977)%20)-10;if(a.holds(x,y)!==b.holds(x,y))return false}return true}
+  if(a.kind==='fn')return PROBE.every(x=>{const p=a.f(x),q=b.f(x);return(!isFinite(p)&&!isFinite(q))||near(p,q)});
+  if(a.kind==='pt')return near(a.x,b.x)&&near(a.y,b.y);
+  if(a.kind==='vert'){const p=roots(a.g,-50,50),q=roots(b.g,-50,50);return p.length===q.length&&p.every((v,i)=>near(v,q[i],1e-4))}
+  if(a.kind==='imp'){let r=null;for(const x of PROBE)for(const y of[-4.2,.7,3.3]){const p=a.F(x,y),q=b.F(x,y);if(Math.abs(q)<1e-9)continue;if(r===null)r=p/q;else if(!near(p/q,r,1e-6))return false}return!!r}
+  return false;
+}
+
+/* ---------- Lessons. Text between backticks is typeset as maths. ---------- */
+const V0=[-10,10,0]; // x from, x to, y at the middle
+const LESSONS=[
+{id:'solve',name:'Solve any equation',one:'Graph both sides and tap where they meet.',
+ idea:['An equation says two things are equal. So draw the left side as one graph and the right side as another. Where they cross, they are equal.','The **x** of the crossing point is your solution. No algebra, no sign mistakes.'],
+ when:'The question gives you an equation and asks for `x`.',
+ trap:'The point has two numbers. The solution is the **x**, not the y.',
+ task:'Solve `2(x-3)+1=-x+4`',
+ steps:[{say:'Type the left side.',type:'y=2(x−3)+1'},{say:'On the next line, type the right side.',type:'y=−x+4'},{say:'Tap the point where the two lines cross.',tap:[3,1]}],
+ end:'The lines cross at (3, 1), so `x=3`.',
+ q:[
+ {t:'What value of `x` is the solution to `5(x-2)=2x+2`?',c:['`2`','`4`','`10`','`12`'],a:1,w:'The graphs of `y=5(x-2)` and `y=2x+2` meet at (4, 10). The solution is the x, `4`. The 10 is the y, which is the trap.',rows:['y=5(x−2)','y=2x+2'],tap:[4,10],v:[-6,14,6]},
+ {t:'What is the positive solution to `|x-3|=5`?',c:['`2`','`3`','`5`','`8`'],a:3,w:'The V shape meets `y=5` twice, at x = −2 and x = 8. The positive one is `8`.',rows:['y=|x−3|','y=5'],tap:[8,5],v:[-6,14,4]},
+ {t:'What are all solutions to `sqrt(2x+7)=x+2`?',c:['`-3` only','`1` only','`-3` and `1`','`3` only'],a:1,w:'The graphs meet only once, at (1, 3). With algebra you also get −3, but it is a false solution. The graph never shows false solutions.',rows:['y=√(2x+7)','y=x+2'],tap:[1,3],v:[-8,8,1]},
+ {t:'If `{x/2}+3={2x/3}+1`, what is the value of `x`?',c:['`6`','`9`','`12`','`24`'],a:2,w:'The lines meet at (12, 9), so `x=12`. If you cannot see the crossing point, zoom out.',rows:['y=x/2+3','y=2x/3+1'],tap:[12,9],v:[-6,20,6]}]},
+{id:'systems',name:'Systems in ten seconds',one:'Type both equations exactly as they are.',
+ idea:['You don’t have to rearrange anything. Type `2x+3y=12` just as the test prints it and the line appears.','Type the second equation under it. The point where they cross solves both.'],
+ when:'You see two equations with `x` and `y`, or a word problem with two unknowns.',
+ trap:'Read what is asked. It may be `x`, `y`, or something like `x+y`.',
+ task:'Solve the system `2x+3y=12` and `x-y=1`',
+ steps:[{say:'Type the first equation as it is.',type:'2x+3y=12'},{say:'Type the second equation on the next line.',type:'x−y=1'},{say:'Tap the point where the lines cross.',tap:[3,2]}],
+ end:'The solution is (3, 2): `x=3` and `y=2`.',
+ q:[
+ {t:'If `3x+2y=16` and `x-2y=0`, what is the value of `x+y`?',c:['`2`','`4`','`6`','`8`'],a:2,w:'The lines cross at (4, 2). The question asks for `x+y`, which is 4 + 2 = 6.',rows:['3x+2y=16','x−2y=0'],tap:[4,2]},
+ {t:'How many solutions does the system `y=2x+3` and `4x-2y=6` have?',c:['Zero','Exactly one','Exactly two','Infinitely many'],a:0,w:'The two lines are parallel. They never meet, so there is no solution. One line on top of the other would mean infinitely many.',rows:['y=2x+3','4x−2y=6']},
+ {t:'Which ordered pair is a solution to the system `y=x^2-4` and `y=2x-1`?',c:['`(1,-3)`','`(-1,3)`','`(5,3)`','`(3,5)`'],a:3,w:'The line cuts the parabola at (−1, −3) and (3, 5). Only (3, 5) is in the choices.',rows:['y=x²−4','y=2x−1'],tap:[3,5]},
+ {t:'A school play sold 20 tickets for a total of $124. Adult tickets cost $8 and student tickets cost $5. How many adult tickets were sold?',c:['`8`','`10`','`12`','`15`'],a:0,w:'Let x be adult tickets and y be student tickets: `x+y=20` and `8x+5y=124`. The lines cross at (8, 12), so 8 adult tickets.',rows:['x+y=20','8x+5y=124'],tap:[8,12],v:[-5,27,10]}]},
+{id:'parabolas',name:'Zeros and vertex by tapping',one:'Read every key point of a parabola.',
+ idea:['Graph a quadratic and the important points show as grey dots: where it crosses the axes and where it turns.','Tap a dot to read it. **Zeros** are on the x-axis. The **vertex** is the turning point: its y is the minimum or maximum.'],
+ when:'You see maximum, minimum, vertex, zeros, roots, x-intercepts, or “hits the ground”.',
+ trap:'“Maximum **value**” asks for the y of the vertex. “**When** is the maximum” asks for the x.',
+ task:'Find the zeros and the vertex of `y=x^2-2x-3`',
+ steps:[{say:'Type the equation. The key with the small 2 makes a square.',type:'y=x²−2x−3'},{say:'Tap the zero on the right, where the curve crosses the x-axis.',tap:[3,0]},{say:'Now tap the lowest point, the vertex.',tap:[1,-4]}],
+ end:'The zeros are −1 and 3. The vertex is (1, −4), so the minimum value is −4.',
+ q:[
+ {t:'What is the minimum value of `f(x)=x^2-6x+5`?',c:['`-4`','`1`','`3`','`5`'],a:0,w:'The vertex is (3, −4). The minimum **value** is its y, `-4`. The 3 only tells you where it happens.',rows:['y=x²−6x+5'],tap:[3,-4]},
+ {t:'The height of a ball, in feet, `x` seconds after it is thrown is `h(x)=-x^2+6x+7`. After how many seconds does the ball hit the ground?',c:['`3`','`7`','`9`','`16`'],a:1,w:'The ground is height 0, so look for the zero. The curve crosses the x-axis at x = 7. (The other zero, −1, is before the throw.)',rows:['y=−x²+6x+7'],tap:[7,0],v:[-8,16,6]},
+ {t:'What is the sum of the solutions to `2x^2-5x-3=0`?',c:['`-{1/2}`','`{3/2}`','`{5/2}`','`3`'],a:2,w:'The zeros are −0.5 and 3. Their sum is 2.5, which is `{5/2}`.',rows:['y=2x²−5x−3'],tap:[-.5,0]},
+ {t:'The graph of `y=-x^2-4x+1` has its vertex at `(h,k)`. What is the value of `h+k`?',c:['`-2`','`3`','`5`','`7`'],a:1,w:'The vertex is (−2, 5), so h + k = −2 + 5 = 3.',rows:['y=−x²−4x+1'],tap:[-2,5]}]},
+{id:'sliders',name:'Sliders for the unknown letter',one:'Move the letter until the graph does what they ask.',
+ idea:['When an equation has a mystery letter like `k`, type it anyway. The calculator offers you a **slider**.','Drag it and watch the graph move. Stop when the picture matches the question.'],
+ when:'The question says “for what value of `k`…”, “exactly one solution”, or “no solution”.',
+ trap:'One solution means the graphs just **touch**. After sliding, tap the touching point to be sure.',
+ task:'For what `k` does `y=x^2-4x+k` touch the x-axis exactly once?',
+ steps:[{say:'Type the equation, with the letter k in it.',type:'y=x²−4x+k'},{say:'Tap “Add slider k”.',slider:'k'},{say:'Drag the slider until the curve just touches the x-axis.',slide:['k',4]},{say:'Tap the touching point to check that its y is 0.',tap:[2,0]}],
+ end:'At `k=4` the curve touches the x-axis once, at (2, 0).',
+ q:[
+ {t:'The line `y=2x+k` meets the parabola `y=x^2` at exactly one point. What is the value of `k`?',c:['`-4`','`-1`','`0`','`1`'],a:1,w:'Slide k until the line just touches the parabola. It happens at `k=-1`, at the point (1, 1).',rows:['y=x²','y=2x+k','k=−1'],tap:[1,1]},
+ {t:'The system `y=3x+1` and `kx-2y=6` has no solution. What is the value of `k`?',c:['`-6`','`2`','`3`','`6`'],a:3,w:'No solution means parallel lines. Slide k until the second line has the same slope as the first: `k=6`.',rows:['y=3x+1','kx−2y=6','k=6']},
+ {t:'The graph of `y=ax^2` passes through the point `(2,12)`. What is the value of `a`?',c:['`2`','`3`','`4`','`6`'],a:1,w:'Type the point (2, 12) to see it on the graph, then slide a until the curve goes through it: `a=3`.',rows:['(2,12)','y=ax²','a=3'],v:[-10,12,8]},
+ {t:'The maximum value of `y=-x^2+4x+k` is 10. What is the value of `k`?',c:['`4`','`6`','`10`','`14`'],a:1,w:'Slide k until the top of the curve is at height 10. At `k=6` the vertex is (2, 10).',rows:['y=−x²+4x+k','k=6'],tap:[2,10],v:[-10,14,5]}]},
+{id:'inequalities',name:'Inequalities you can see',one:'The answer is where the colours overlap.',
+ idea:['Type an inequality and the calculator shades every point that makes it true. With two of them, the solution is where **both** colours overlap.','A dashed edge (for < or >) is not included. A solid edge (for ≤ or ≥) is.'],
+ when:'You see <, >, “at least”, “at most”, or “which point is a solution”.',
+ trap:'A point exactly on a **dashed** line is not a solution.',
+ task:'Is `(0,3)` a solution to `y>=2x-1` and `y<-x+5`?',
+ steps:[{say:'Type the first inequality.',type:'y≥2x−1'},{say:'Type the second inequality.',type:'y<−x+5'},{say:'Type the point, with its brackets.',type:'(0,3)'}],
+ end:'The point sits where both colours overlap, so (0, 3) is a solution.',
+ q:[
+ {t:'Which point is a solution to the system `y>2x+1` and `y<x+6`?',c:['`(3,5)`','`(-2,-4)`','`(1,5)`','`(0,7)`'],a:2,w:'Type both inequalities, then type each point. Only (1, 5) is inside the overlap.',rows:['y>2x+1','y<x+6','(1,5)']},
+ {t:'If `y<=-2x+9` and `y<=x`, what is the greatest possible value of `y`?',c:['`2`','`3`','`6`','`9`'],a:1,w:'The highest point of the overlap is the corner where the two lines cross, (3, 3). So the greatest y is 3.',rows:['y≤−2x+9','y≤x'],tap:[3,3]},
+ {t:'How many integers `x` satisfy `x^2-x-6<0`?',c:['`3`','`4`','`5`','`6`'],a:1,w:'The strip goes from −2 to 3, and both edges are dashed. The integers inside are −1, 0, 1 and 2, so there are 4.',rows:['x²−x−6<0']},
+ {t:'Notebooks cost $3 and pens cost $2. Rami wants at least 12 items and can spend at most $30. What is the greatest number of notebooks he can buy?',c:['`4`','`6`','`8`','`10`'],a:1,w:'Let x be notebooks and y be pens: `x+y>=12` and `3x+2y<=30`. The overlap ends on the right at the corner (6, 6), so at most 6 notebooks.',rows:['x+y≥12','3x+2y≤30'],tap:[6,6],v:[-4,20,7]}]},
+{id:'match',name:'Match the choices',one:'Same graph means same expression.',
+ idea:['If two expressions are equivalent, their graphs are identical. So graph the original, then graph the answer choices one at a time.','When a choice lands **exactly on top** of the original, that is your answer.'],
+ when:'The question says “which expression is equivalent to…”.',
+ trap:'Two graphs can be close without being the same. Zoom out and check that they stay together.',
+ task:'Which is equivalent to `(x-3)^2-4`: A) `x^2-5` or B) `x^2-6x+5`?',
+ steps:[{say:'Type the original expression.',type:'y=(x−3)²−4'},{say:'Type choice A. Does it cover the first graph?',type:'y=x²−5'},{say:'No match. Now type choice B on a new line.',type:'y=x²−6x+5',n:2}],
+ end:'Choice B lies exactly on the original, so it is equivalent.',
+ q:[
+ {t:'Which expression is equivalent to `(2x-1)(x+4)`?',c:['`2x^2-7x-4`','`2x^2+9x-4`','`2x^2+7x+4`','`2x^2+7x-4`'],a:3,w:'Only `2x^2+7x-4` draws the same parabola as the original.',rows:['y=(2x−1)(x+4)','y=2x²+7x−4'],v:[-12,10,-3]},
+ {t:'Which expression is equivalent to `x^2+10x+21`?',c:['`(x+5)^2+4`','`(x+5)^2-4`','`(x+5)^2+21`','`(x+10)^2-79`'],a:1,w:'`(x+5)^2-4` lies exactly on the original. You can also see its vertex, (−5, −4).',rows:['y=x²+10x+21','y=(x+5)²−4'],tap:[-5,-4],v:[-14,6,0]},
+ {t:'Which expression is equivalent to `{x^2-9/x-3}` for `x≠3`?',c:['`x-3`','`x+3`','`x-9`','`x^2+3`'],a:1,w:'The graph is a straight line, the same as `y=x+3`. Put brackets around the top and the bottom when you type a fraction.',rows:['y=(x²−9)/(x−3)','y=x+3']},
+ {t:'Which equation describes the same circle as `x^2+y^2-4x+6y=3`?',c:['`(x+2)^2+(y-3)^2=16`','`(x-2)^2+(y+3)^2=3`','`(x-2)^2+(y+3)^2=16`','`(x-2)^2+(y+3)^2=9`'],a:2,w:'Type the circle as it is, then try the choices. The one with 16 covers it: centre (2, −3), radius 4.',rows:['x²+y²−4x+6y=3','(x−2)²+(y+3)²=16'],v:[-8,12,-2]}]},
+{id:'regression',name:'Let it find the equation',one:'Turn a table into a formula with one line.',
+ idea:['Put the points in a **table**. Then type `y₁~mx₁+b` and the calculator finds the best `m` and `b` for you. For a parabola, type `y₁~ax₁²+bx₁+c`.','If the points fit perfectly, you get the exact equation. Then type something like `10m+b` to find the value at 10.'],
+ when:'You get a table, two points of a line, or “line of best fit”.',
+ trap:'Use the wavy sign **~**, not =. And write x₁ and y₁, because they are the names of the table’s columns.',
+ task:'A line passes through `(1,5)`, `(2,8)` and `(4,14)`. Find its value at `x=10`.',
+ steps:[{say:'Tap “Add table” and fill in the three points.',table:[[1,5],[2,8],[4,14]]},{say:'Type the best-fit line. The abc key has m, b, x₁, y₁ and ~.',type:'y₁~mx₁+b'},{say:'It found m = 3 and b = 2. Now type the value at 10.',type:'10m+b'}],
+ end:'The line is `y=3x+2`, and its value at 10 is 32.',abc:true,
+ q:[
+ {t:'For the linear function `f`, `f(2)=7` and `f(5)=16`. What is the value of `f(10)`?',c:['`28`','`30`','`31`','`34`'],a:2,w:'Two points are enough for a line. The fit gives m = 3 and b = 1, so f(10) = 31.',table:[[2,7],[5,16]],rows:['y₁~mx₁+b','10m+b']},
+ {t:'A line passes through `(0,12)`, `(2,9)` and `(4,6)`. Which equation represents it?',c:['`y={3/2}x+12`','`y=-{2/3}x+12`','`y=-3x+12`','`y=-{3/2}x+12`'],a:3,w:'The fit gives m = −1.5 and b = 12. As a fraction, −1.5 is `-{3/2}`.',table:[[0,12],[2,9],[4,6]],rows:['y₁~mx₁+b'],v:[-8,14,5]},
+ {t:'The graph of a quadratic function `f` passes through `(0,3)`, `(2,-1)` and `(5,8)`. What is the value of `f(6)`?',c:['`12`','`15`','`18`','`21`'],a:1,w:'Use the parabola fit `y₁~ax₁²+bx₁+c`. It gives a = 1, b = −4, c = 3, so f(6) = 36 − 24 + 3 = 15.',table:[[0,3],[2,-1],[5,8]],rows:['y₁~ax₁²+bx₁+c','36a+6b+c']},
+ {t:'A scatterplot has the points `(1,3.1)`, `(2,4.9)`, `(3,7.2)` and `(4,8.8)`. Which is closest to the slope of the line of best fit?',c:['`0.5`','`1`','`2`','`3`'],a:2,w:'The fit gives m = 1.94, which is closest to 2.',table:[[1,3.1],[2,4.9],[3,7.2],[4,8.8]],rows:['y₁~mx₁+b']}]}
+];
+const EXAM=[
+ {t:'What value of `x` is the solution to `4(x-1)=x+8`?',c:['`3`','`4`','`9`','`12`'],a:1,w:'The graphs of both sides meet at (4, 12), so `x=4`.',rows:['y=4(x−1)','y=x+8'],tap:[4,12],v:[-8,14,6],l:0},
+ {t:'If `5x-y=7` and `x+y=5`, what is the value of `y`?',c:['`1`','`2`','`3`','`5`'],a:2,w:'The lines cross at (2, 3). The question asks for y, so 3.',rows:['5x−y=7','x+y=5'],tap:[2,3],l:1},
+ {t:'What is the maximum value of `f(x)=-x^2+8x-9`?',c:['`4`','`7`','`9`','`16`'],a:1,w:'The vertex is (4, 7). The maximum value is its y, 7.',rows:['y=−x²+8x−9'],tap:[4,7],l:2},
+ {t:'The line `y=4x+k` meets the parabola `y=x^2` at exactly one point. What is the value of `k`?',c:['`-16`','`-4`','`4`','`8`'],a:1,w:'Slide k until the line just touches the parabola: `k=-4`, at the point (2, 4).',rows:['y=x²','y=4x+k','k=−4'],tap:[2,4],l:3},
+ {t:'Which point is a solution to the system `y>=3x-2` and `y<x+2`?',c:['`(3,4)`','`(0,3)`','`(2,4)`','`(0,1)`'],a:3,w:'Only (0, 1) is inside the overlap. (2, 4) is on the dashed line, so it does not count.',rows:['y≥3x−2','y<x+2','(0,1)'],l:4},
+ {t:'Which expression is equivalent to `(3x+2)(x-5)`?',c:['`3x^2-13x-10`','`3x^2+13x-10`','`3x^2-17x-10`','`3x^2-13x+10`'],a:0,w:'`3x^2-13x-10` draws exactly the same parabola as the original.',rows:['y=(3x+2)(x−5)','y=3x²−13x−10'],v:[-20,24,-10],l:5},
+ {t:'For the linear function `f`, `f(1)=4` and `f(3)=10`. What is the value of `f(8)`?',c:['`22`','`24`','`25`','`28`'],a:2,w:'The fit gives m = 3 and b = 1, so f(8) = 25.',table:[[1,4],[3,10]],rows:['y₁~mx₁+b','8m+b'],l:6},
+ {t:'What is the sum of the solutions to `|2x-1|=7`?',c:['`-3`','`1`','`4`','`7`'],a:1,w:'The V meets `y=7` at x = −3 and x = 4. Their sum is 1.',rows:['y=|2x−1|','y=7'],tap:[4,7],l:0},
+ {t:'How many solutions does the system `y=x^2-2x+3` and `y=2x-1` have?',c:['Zero','Exactly one','Exactly two','Infinitely many'],a:1,w:'The line just touches the parabola at (2, 3), so there is exactly one solution.',rows:['y=x²−2x+3','y=2x−1'],tap:[2,3],l:1},
+ {t:'Phone plan A costs $15 plus $2 per gigabyte. Plan B costs $5 plus $4 per gigabyte. For how many gigabytes do the two plans cost the same?',c:['`4`','`5`','`10`','`25`'],a:1,w:'Graph `y=15+2x` and `y=5+4x`. They meet at (5, 25): 5 gigabytes, for $25.',rows:['y=15+2x','y=5+4x'],tap:[5,25],v:[-14,26,16],l:0}
+];
+
+/* ---------- The practice calculator ---------- */
+const COL=['#D43D1A','#2457D6','#7A35C9','#00875F','#B0106B'];
+const FIX={};'abcdefghijklmnopqrstuvw'.split('').forEach((c,i)=>FIX[c]=1.371+i*.297);
+const el=(h)=>{const t=document.createElement('template');t.innerHTML=h.trim();return t.content.firstElementChild};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wait=ms=>new Promise(r=>setTimeout(r,calm?Math.min(ms,30):ms));
+
+// One keypad for the whole app
+const Keys=(()=>{
+  const main=[['x','x'],['y','y'],'7','8','9',['÷','/'],['⌫','del','Delete'],
+    '(',')','4','5','6',['×','×'],['x²','²','Squared'],
+    ['√','√(','Square root'],['|a|','|','Absolute value bar'],'1','2','3',['−','−'],['◀','left','Move left'],
+    ['<','<'],['>','>'],'0','.',['=','='],['+','+'],['▶','right','Move right'],
+    ['≤','≤'],['≥','≥'],',',['abc','abc','More letters'],'k',['↵','enter','Next line']];
+  const more=['a','b','c','m',['x₁','x₁'],['y₁','y₁'],'~'];
+  const k=e=>{const[l,v,n]=Array.isArray(e)?e:[e,e];return`<button type="button" data-k="${v}" ${n?`aria-label="${n}"`:''} class="${/^[\d.]$/.test(v)?'num':v==='enter'?'go':''}">${l}</button>`};
+  const box=el(`<div id="keys" hidden><div class="more" hidden>${more.map(k).join('')}</div><div class="main">${main.map(k).join('')}</div></div>`);
+  document.body.append(box);
+  let inp=null;
+  const abc=v=>{box.querySelector('.more').hidden=!v};
+  box.addEventListener('pointerdown',e=>e.preventDefault());
+  box.addEventListener('mousedown',e=>e.preventDefault());
+  box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.k;
+    if(v==='abc'){abc(box.querySelector('.more').hidden);return}
+    if(!inp)return;press(v)});
+  function press(v){
+    let a=inp.selectionStart??inp.value.length,b=inp.selectionEnd??a;
+    if(v==='left')return inp.setSelectionRange(Math.max(0,a-1),Math.max(0,a-1));
+    if(v==='right')return inp.setSelectionRange(a+1,a+1);
+    if(v==='enter')return inp.dispatchEvent(new CustomEvent('nextline',{bubbles:true}));
+    if(v==='del'){if(a===b){if(!a)return;a=Math.max(0,a-(/[xy]₁$/.test(inp.value.slice(0,a))?2:1))}inp.setRangeText('',a,b,'end')}
+    else inp.setRangeText(v,a,b,'end');
+    inp.dispatchEvent(new Event('input',{bubbles:true}));
+  }
+  return{abc,
+    open(i){inp=i;box.hidden=false;document.body.classList.add('typing');requestAnimationFrame(()=>{const r=i.getBoundingClientRect(),lim=innerHeight-box.offsetHeight-12;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:calm?'auto':'smooth'})})},
+    close(){inp=null;box.hidden=true;document.body.classList.remove('typing')}};
+})();
+
+class Calc{
+  constructor(host,{onchange}={}){
+    this.on=onchange||(()=>{});this.rows=[{t:''}];this.tab=null;this.sel=null;this.P={};this.auto=false;
+    this.root=el(`<section class="calc" aria-label="Practice calculator">
+      <div class="plot"><canvas role="img" aria-label="Graph"></canvas>
+        <div class="zoom"><button type="button" data-z="in" aria-label="Zoom in">+</button><button type="button" data-z="out" aria-label="Zoom out">−</button><button type="button" data-z="home" aria-label="Reset the view"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg></button></div>
+        <div class="read" aria-live="polite" hidden></div></div>
+      <div class="table"></div><div class="rows"></div>
+      <div class="adds"><button type="button" data-a="row">Add line</button><button type="button" data-a="table">Add table</button><button type="button" data-a="clear">Clear</button></div></section>`);
+    host.replaceChildren(this.root);
+    this.cv=this.root.querySelector('canvas');this.cx=this.cv.getContext('2d');
+    this.view(V0);this.bind();this.list();
+    this.ro=new ResizeObserver(()=>this.draw());this.ro.observe(this.cv);
+  }
+  destroy(){this.ro.disconnect();Keys.close()}
+  view(v){this.home=v;this.x0=v[0];this.x1=v[1];this.ym=v[2]}
+  load({table,rows=[],v}){this.tab=table?table.map(p=>p.map(String)):null;this.rows=rows.map(t=>({t}));this.sel=null;this.view(v||V0);this.list()}
+
+  bind(){
+    const r=this.root;
+    r.querySelector('.zoom').onclick=e=>{const b=e.target.closest('button');if(!b)return;const z=b.dataset.z;if(z==='home')this.view(this.home);else this.zoom(z==='in'?.7:1/.7);this.draw()};
+    r.querySelector('.adds').onclick=e=>{const a=e.target.dataset.a;if(a==='row'){this.add();}
+      if(a==='table'&&!this.tab){this.tab=[['',''],['',''],['','']];this.list();r.querySelector('.table input').focus()}
+      if(a==='clear'){Keys.close();this.load({v:this.home})}};
+    const box=r.querySelector('.rows');
+    box.addEventListener('focusin',e=>{if(e.target.matches('.ex'))Keys.open(e.target)});
+    r.querySelector('.table').addEventListener('focusin',e=>{if(e.target.matches('input'))Keys.open(e.target)});
+    r.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(!a||!a.matches('.ex,.table input'))Keys.close()},0));
+    box.addEventListener('input',e=>{const i=+e.target.closest('.row').dataset.i;
+      if(e.target.matches('.ex')){const v=e.target.value;if(/\^2|<=|>=|\*/.test(v)){const c=e.target.selectionStart,n=v.replace(/\^2/g,'²').replace(/<=/g,'≤').replace(/>=/g,'≥').replace(/\*/g,'×');e.target.value=n;const p=Math.max(0,c-(v.length-n.length));e.target.setSelectionRange(p,p)}
+        this.rows[i].t=e.target.value;this.update()}
+      else{const nm=e.target.dataset.s;this.rows[i].t=`${nm}=${fmt(+e.target.value)}`;const x=e.target.closest('.row').querySelector('.ex');x.value=this.rows[i].t;this.update()}});
+    box.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('.row').dataset.i;
+      if(b.dataset.del!==undefined){this.rows.splice(i,1);Keys.close();this.list()}
+      if(b.dataset.add)this.slider(b.dataset.add,i)});
+    r.addEventListener('nextline',e=>{
+      if(e.target.closest('.table')){const q=[...r.querySelectorAll('.table input')],n=+e.target.dataset.n,nx=q.find(x=>+x.dataset.n===n+1);if(nx)nx.focus();else this.focusRow(0);return}
+      const i=+e.target.closest('.row').dataset.i;if(i===this.rows.length-1)this.add();else this.focusRow(i+1)});
+    r.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();e.target.dispatchEvent(new CustomEvent('nextline',{bubbles:true}))}});
+    r.querySelector('.table').addEventListener('input',e=>{const n=+e.target.dataset.n;this.tab[n>>1][n%2]=e.target.value;this.update()});
+    r.querySelector('.table').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='x')this.tab=null;else this.tab.push(['','']);this.list()});
+    // pan, pinch, tap
+    const pts=new Map();let moved=0,last=null;const c=this.cv;
+    const at=e=>{const b=c.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+    c.onpointerdown=e=>{document.activeElement?.blur?.();c.setPointerCapture(e.pointerId);pts.set(e.pointerId,at(e));if(pts.size===1)moved=0;last=null};
+    c.onpointermove=e=>{if(!pts.has(e.pointerId))return;const o=pts.get(e.pointerId),n=at(e);pts.set(e.pointerId,n);
+      if(pts.size===1){moved+=Math.hypot(n[0]-o[0],n[1]-o[1]);if(moved>7){this.x0-=(n[0]-o[0])/this.s;this.x1-=(n[0]-o[0])/this.s;this.ym+=(n[1]-o[1])/this.s;this.draw()}}
+      else{moved=99;const[a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(last)this.zoom(last/d);last=d;this.draw()}};
+    c.onpointerup=e=>{const p=pts.get(e.pointerId);pts.delete(e.pointerId);last=null;if(p&&moved<=7)this.tapAt(...p)};
+    c.onpointercancel=e=>{pts.delete(e.pointerId);last=null};
+    c.addEventListener('wheel',e=>{e.preventDefault();this.zoom(e.deltaY>0?1.12:1/1.12);this.draw()},{passive:false});
+  }
+  zoom(k){const m=(this.x0+this.x1)/2,h=Math.min(500,Math.max(.5,(this.x1-this.x0)/2*k));this.x0=m-h;this.x1=m+h}
+  add(t=''){const l=this.rows.at(-1);if(t===''&&l&&l.t==='')return this.focusRow(this.rows.length-1);this.rows.push({t});this.list();if(t==='')this.focusRow(this.rows.length-1)}
+  focusRow(i){this.root.querySelector(`.row[data-i="${i}"] .ex`)?.focus()}
+  slider(n,i=this.rows.length-1){this.rows.splice(i+1,0,{t:`${n}=1`});Keys.close();document.activeElement?.blur?.();this.list()}
+
+  list(){
+    if(!this.rows.length)this.rows.push({t:''});
+    this.root.querySelector('.rows').innerHTML=this.rows.map((r,i)=>`<div class="row" data-i="${i}"><i class="dot"></i><div class="mid"><input class="ex" inputmode="none" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Line ${i+1}" placeholder="${i?'':'Tap here to type'}"><div class="note"></div></div><button type="button" class="del" data-del aria-label="Delete line ${i+1}">×</button></div>`).join('');
+    this.root.querySelectorAll('.ex').forEach((e,i)=>e.value=this.rows[i].t);
+    const T=this.root.querySelector('.table');
+    T.innerHTML=this.tab?`<table><tr><th>x₁</th><th>y₁</th></tr>${this.tab.map((p,i)=>`<tr>${[0,1].map(j=>`<td><input inputmode="none" autocomplete="off" data-n="${i*2+j}" aria-label="${j?'y':'x'} value ${i+1}"></td>`).join('')}</tr>`).join('')}</table><div><button type="button" data-t="+">Add a point</button><button type="button" data-t="x">Remove table</button></div>`:'';
+    T.querySelectorAll('input').forEach((e,n)=>e.value=this.tab[n>>1][n%2]);
+    this.update();
+  }
+  num(s){s=String(s).replace('−','-').trim();return s===''||!isFinite(+s)?null:+s}
+  points(){return(this.tab||[]).map(p=>p.map(v=>this.num(v))).filter(p=>p[0]!==null&&p[1]!==null)}
+  update(){
+    const P={};this.rows.forEach(r=>{const a=analyse(r.t,{});if(a.kind==='set'&&!(a.name in P))P[a.name]=a.val});
+    let c=0;
+    this.items=this.rows.map(r=>{let a=analyse(r.t,P);if(a.kind==='reg'){const g=regress(a.src,this.points());if(g){for(const k in g.P)if(!(k in P))P[k]=g.P[k];a={...a,fit:g,f:g.f}}}return a});
+    this.items=this.items.map((a,i)=>a.kind==='miss'?analyse(this.rows[i].t,P):a);
+    this.P=P;
+    this.root.querySelectorAll('.row').forEach((d,i)=>{const a=this.items[i],n=d.querySelector('.note'),dr=['fn','vert','imp','pt','reg'].includes(a.kind);
+      a.col=dr?COL[c++%COL.length]:'#9AA7AE';d.querySelector('.dot').style.background=dr?a.col:'transparent';
+      const s=d.querySelector('input[type=range]');
+      if(a.kind==='set'){if(!s||s.dataset.s!==a.name)n.innerHTML=`<label class="sl"><span>−10</span><input type="range" min="-10" max="10" step="0.5" data-s="${a.name}" aria-label="Slider ${a.name}"><span>10</span></label>`;const q=n.querySelector('input');if(document.activeElement!==q)q.value=a.val}
+      else if(a.kind==='miss')n.innerHTML=a.miss.map(m=>`<button type="button" class="adds1" data-add="${m}">Add slider ${m}</button>`).join('');
+      else if(a.kind==='val')n.innerHTML=`<output>= ${fmt(a.val)}</output>`;
+      else if(a.kind==='reg')n.innerHTML=a.fit?`<output>${Object.entries(a.fit.P).map(([k,v])=>`${k} = ${fmt(v)}`).join('&emsp;')}</output>`:'<small>Fill in the table and use the letters m, b (or a, b, c).</small>';
+      else if(a.kind==='bad')n.innerHTML='<small>Check this line: something is not complete.</small>';
+      else n.innerHTML=''});
+    this.root.querySelector('[data-a=table]').hidden=!!this.tab;
+    this.sel=null;this.draw();this.on(this);
+  }
+  /* key points in the visible window */
+  poi(){
+    const a=this.x0,b=this.x1,out=[],fs=this.items.filter(i=>i.kind==='fn'||(i.kind==='reg'&&i.f)),vs=this.items.filter(i=>i.kind==='vert'),im=this.items.filter(i=>i.kind==='imp');
+    const push=(x,y,w)=>{x=snap(x);y=snap(y);if(isFinite(x)&&isFinite(y)&&!out.some(p=>Math.abs(p[0]-x)<1e-4&&Math.abs(p[1]-y)<1e-4))out.push([x,y,w])};
+    fs.forEach((p,i)=>fs.slice(i+1).forEach(q=>roots(x=>p.f(x)-q.f(x),a,b).forEach(x=>push(x,p.f(x),'Crossing point'))));
+    vs.forEach(v=>roots(v.g,a,b).forEach(x=>{fs.forEach(f=>push(x,f.f(x),'Crossing point'));push(x,0,'x-intercept')}));
+    im.forEach(c=>{fs.forEach(f=>roots(x=>c.F(x,f.f(x)),a,b).forEach(x=>push(x,f.f(x),'Crossing point')));roots(x=>c.F(x,0),a,b).forEach(x=>push(x,0,'x-intercept'));roots(y=>c.F(0,y),-60,60).forEach(y=>push(0,y,'y-intercept'))});
+    fs.forEach(f=>{turning(f.f,a,b).forEach(([x,y])=>push(x,y,'Turning point'));roots(f.f,a,b).forEach(x=>push(x,0,'Zero'));if(a<0&&b>0)push(0,f.f(0),'y-intercept')});
+    return out;
+  }
+  X(x){return(x-this.x0)*this.s}Y(y){return this.h/2-(y-this.ym)*this.s}
+  tapAt(px,py){let best=null,d=30;for(const p of this.pts){const e=Math.hypot(this.X(p[0])-px,this.Y(p[1])-py);if(e<d){d=e;best=p}}this.sel=best;this.draw();this.on(this)}
+  tapPoint(x,y){this.sel=this.pts.find(p=>Math.abs(p[0]-x)<1e-3&&Math.abs(p[1]-y)<1e-3)||null;this.draw();this.on(this);return!!this.sel}
+  draw(){
+    const c=this.cx,w=this.cv.clientWidth,h=this.cv.clientHeight,D=Math.min(3,devicePixelRatio||1);if(!w||!this.items)return;
+    if(this.cv.width!==Math.round(w*D)||this.cv.height!==Math.round(h*D)){this.cv.width=Math.round(w*D);this.cv.height=Math.round(h*D)}
+    this.w=w;this.h=h;this.s=w/(this.x1-this.x0);c.setTransform(D,0,0,D,0,0);c.fillStyle='#fff';c.fillRect(0,0,w,h);
+    const yb=this.ym-h/2/this.s,yt=this.ym+h/2/this.s,X=x=>this.X(x),Y=y=>this.Y(y);
+    // grid
+    const raw=44/this.s,p10=10**Math.floor(Math.log10(raw)),st=[1,2,5,10].map(k=>k*p10).find(k=>k>=raw);
+    const line=(x1,y1,x2,y2)=>{c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke()};
+    c.lineWidth=1;c.strokeStyle='#E3EAE8';
+    for(let g=Math.ceil(this.x0/st)*st;g<=this.x1;g+=st)line(X(g),0,X(g),h);
+    for(let g=Math.ceil(yb/st)*st;g<=yt;g+=st)line(0,Y(g),w,Y(g));
+    // shading
+    for(const i of this.items)if(i.op){c.fillStyle=i.col+'2E';
+      if(i.kind==='imp'){for(let x=0;x<w;x+=4)for(let y=0;y<h;y+=4)if(i.holds(this.x0+(x+2)/this.s,yt-(y+2)/this.s))c.fillRect(x,y,4,4)}
+      else for(let x=0;x<w;x++){const gx=this.x0+(x+.5)/this.s;
+        if(i.kind==='vert'){if(i.holds(gx,0))c.fillRect(x,0,1,h)}
+        else{const v=i.f(gx);if(!isFinite(v))continue;const py=Math.min(h,Math.max(0,Y(v)));if(i.holds(gx,v+1))c.fillRect(x,0,1,py);else c.fillRect(x,py,1,h-py)}}}
+    // axes and numbers
+    c.strokeStyle='#33454E';c.lineWidth=1.5;line(X(0),0,X(0),h);line(0,Y(0),w,Y(0));
+    c.font='500 12px Poppins,system-ui,sans-serif';c.fillStyle='#44555E';c.lineJoin='round';
+    const lab=(t,x,y)=>{c.strokeStyle='#fff';c.lineWidth=4;c.strokeText(t,x,y);c.fillText(t,x,y)};
+    c.textAlign='center';c.textBaseline='top';const ay=Math.min(h-18,Math.max(4,Y(0)+5));
+    for(let g=Math.ceil(this.x0/st)*st;g<=this.x1;g+=st)if(Math.abs(g)>st/9&&X(g)>10&&X(g)<w-10)lab(fmt(g),X(g),ay);
+    c.textBaseline='middle';c.textAlign='right';const ax=Math.min(w-4,Math.max(30,X(0)-6));
+    for(let g=Math.ceil(yb/st)*st;g<=yt;g+=st)if(Math.abs(g)>st/9&&Y(g)>10&&Y(g)<h-10)lab(fmt(g),ax,Y(g));
+    // graphs
+    this.items.forEach((i,n)=>{
+      c.strokeStyle=i.col;c.fillStyle=i.col;c.lineWidth=n%2?2.2:3.4;c.setLineDash(i.strict?[8,6]:[]);
+      if(i.kind==='fn'||(i.kind==='reg'&&i.f)){c.beginPath();let up=false,lp=0;
+        for(let x=-1;x<=w+1;x+=.5){const v=i.f(this.x0+x/this.s);if(!isFinite(v)){up=false;continue}const py=Y(v);if(py<-3*h||py>4*h){if(up)c.lineTo(x,Math.max(-3*h,Math.min(4*h,py)));up=false;continue}
+          if(up&&Math.abs(py-lp)>h*2)up=false;up?c.lineTo(x,py):c.moveTo(x,py);up=true;lp=py}c.stroke()}
+      if(i.kind==='vert')roots(i.g,this.x0,this.x1).forEach(x=>line(X(x),0,X(x),h));
+      if(i.kind==='imp')this.march(i.F);
+      c.setLineDash([]);
+      if(i.kind==='pt'){c.beginPath();c.arc(X(i.x),Y(i.y),6.5,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=2;c.stroke();c.textAlign='left';c.textBaseline='bottom';c.font='700 14px Poppins,system-ui,sans-serif';lab(`(${fmt(i.x)}, ${fmt(i.y)})`,X(i.x)+9,Y(i.y)-6)}
+    });
+    c.fillStyle='#0C1626';for(const[x,y]of this.points()){c.beginPath();c.arc(X(x),Y(y),5.5,0,7);c.fill()}
+    // key points
+    this.pts=this.poi();
+    for(const p of this.pts){const s=this.sel&&p[0]===this.sel[0]&&p[1]===this.sel[1];if(s)continue;c.beginPath();c.arc(X(p[0]),Y(p[1]),5,0,7);c.fillStyle='#fff';c.fill();c.strokeStyle='#5E6E76';c.lineWidth=2.2;c.stroke()}
+    const rd=this.root.querySelector('.read');rd.hidden=!this.sel;
+    if(this.sel){const p=this.sel,x=X(p[0]),y=Y(p[1]);c.beginPath();c.arc(x,y,9,0,7);c.fillStyle='#FF6A00';c.fill();c.strokeStyle='#fff';c.lineWidth=3;c.stroke();
+      rd.innerHTML=`<b>(${fmt(p[0])}, ${fmt(p[1])})</b> ${p[2]}`;rd.classList.toggle('low',x<w*.7&&y<64)}
+  }
+  march(F){
+    const c=this.cx,g=5,nx=Math.ceil(this.w/g),ny=Math.ceil(this.h/g),yt=this.ym+this.h/2/this.s,row=j=>Array.from({length:nx+1},(_,i)=>F(this.x0+i*g/this.s,yt-j*g/this.s));
+    c.beginPath();let A=row(0);
+    for(let j=0;j<ny;j++){const B=row(j+1);
+      for(let i=0;i<nx;i++){const a=A[i],b=A[i+1],d=B[i],e=B[i+1],P=[],x=i*g,y=j*g;
+        if(a*b<0)P.push([x+g*a/(a-b),y]);if(b*e<0)P.push([x+g,y+g*b/(b-e)]);if(d*e<0)P.push([x+g*d/(d-e),y+g]);if(a*d<0)P.push([x,y+g*a/(a-d)]);
+        for(let k=0;k+1<P.length;k+=2){c.moveTo(...P[k]);c.lineTo(...P[k+1])}}
+      A=B}
+    c.stroke();
+  }
+  /* used by the guided steps */
+  has(target,n=1){
+    const t=analyse(target,FIX);
+    return this.rows.filter(r=>{const a=analyse(r.t,FIX);if(a.kind!==t.kind)return false;
+      if(a.kind==='val')return near(a.val,t.val);
+      if(a.kind==='reg'){try{const p=compile(a.src.replace(/^Y~/,'')),q=compile(t.src.replace(/^Y~/,''));return a.src.startsWith('Y~')&&PROBE.every(x=>near(p.fn(x,0,FIX),q.fn(x,0,FIX)))}catch(e){return false}}
+      return same(a,t)}).length>=n;
+  }
+  async type(t){let i=this.rows.findIndex(r=>r.t==='');if(i<0){this.rows.push({t:''});i=this.rows.length-1}
+    this.rows[i].t='';this.list();const e=this.root.querySelectorAll('.ex')[i];
+    for(let k=1;k<=t.length;k++){if(!e.isConnected)return;e.value=t.slice(0,k);this.rows[i].t=e.value;if(k===t.length)this.update();await wait(70)}}
+  async slide(n,to){const i=this.rows.findIndex(r=>analyse(r.t,{}).name===n);if(i<0)return;let v=this.P[n];const d=v<to?.5:-.5;
+    while(Math.abs(v-to)>1e-9){v+=d;if(Math.abs(v-to)<.5)v=to;this.rows[i].t=`${n}=${fmt(v)}`;const e=this.root.querySelectorAll('.ex')[i];if(!e)return;e.value=this.rows[i].t;this.update();await wait(110)}}
+}
+
+/* ---------- Screens ---------- */
+const KEY='simulearn-free';
+let S={best:{},seen:{},exam:null};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.best)S={...S,...s}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const main=document.getElementById('app');
+let calc=null,clock=null;
+
+/* text between backticks becomes typeset maths */
+function M(s){
+  let o='',i=0;const bin=()=>/[\w)|²}>]$/.test(o.replace(/<[^>]*>$/,'x'));
+  while(i<s.length){const c=s[i];
+    if(s.startsWith('sqrt(',i)){let d=1,j=i+5;while(d){if(s[j]==='(')d++;if(s[j]===')')d--;j++}o+=`<span class="rt">√<span>${M(s.slice(i+5,j-1))}</span></span>`;i=j;continue}
+    if(c==='{'){const j=s.indexOf('}',i),[a,b]=s.slice(i+1,j).split('/');o+=`<span class="fr"><span>${M(a)}</span><span>${M(b)}</span></span>`;i=j+1;continue}
+    if(c==='^'){o+=`<sup>${s[i+1]}</sup>`;i+=2;continue}
+    if(s.startsWith('<=',i)||s.startsWith('>=',i)){o+=c==='<'?' ≤ ':' ≥ ';i+=2;continue}
+    if('=≠~'.includes(c)){o+=` ${c} `;i++;continue}
+    if(c==='<'||c==='>'){o+=c==='<'?' &lt; ':' &gt; ';i++;continue}
+    if(c==='-'||c==='+'){const t=c==='-'?'−':'+',p=s[i-1];o+=i&&!'(=<>^{,|'.includes(p)||(p==='|'&&i>1&&s.slice(0,i).split('|').length%2)?` ${t} `:t;i++;continue}
+    if(c===','){o+=', ';i++;continue}
+    if(/[a-z]/.test(c)){o+=`<i>${c}</i>`;i++;continue}
+    o+=c;i++}
+  return o;
+}
+const T=s=>s.replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,(_,m)=>/₁/.test(m)?`<span class="m">${m.replace(/-/g,'−').replace(/[a-z]/g,'<i>$&</i>')}</span>`:/^[\d]*[a-z]\+[a-z]$/.test(m)&&/m\+b/.test(m)?`<span class="m">${M(m)}</span>`:`<span class="m">${M(m)}</span>`);
+const chev='<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>';
+const tick='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4.5 4.5L19 7"/></svg>';
+
+function show(html,back){
+  if(calc){calc.destroy();calc=null}clearInterval(clock);
+  main.innerHTML=html;document.getElementById('back').hidden=!back;scrollTo(0,0);
+}
+function go(h){if(location.hash===h)route();else location.hash=h}
+addEventListener('hashchange',route);
+document.getElementById('back').onclick=()=>go('#home');
+document.getElementById('brand').onclick=()=>go('#home');
+
+function route(){
+  const h=location.hash.slice(1),m=/^(\w+?)(-practice)?$/.exec(h),i=m?LESSONS.findIndex(l=>l.id===m[1]):-1;
+  if(i>=0)return m[2]?quiz(LESSONS[i].q,{title:LESSONS[i].name,lesson:i}):lesson(i);
+  if(h==='challenge')return challenge();if(h==='calculator')return free();if(h==='about')return about();
+  home();
+}
+
+/* ---------- Home ---------- */
+const wavePath=(()=>{let d='';for(let x=0;x<=400;x+=4)d+=(x?'L':'M')+x+' '+(wy(x)).toFixed(1);return d})();
+function wy(x){return 92-52*Math.sin((x-40)/400*Math.PI*3.1)*(.75+x/1600)}
+function home(){
+  const done=LESSONS.filter((l,i)=>S.best[l.id]>=3).length,next=LESSONS.findIndex(l=>!(S.best[l.id]>=3));
+  show(`<section class="hero"><div class="w"><div><h1>Desmos tricks for the SAT</h1><p>Practise on a graphing calculator inside the app. Type, tap, and see the answer.</p>
+    <button class="btn or" data-go="#${LESSONS[Math.max(0,next)].id}">${done||Object.keys(S.seen).length?`Continue: lesson ${Math.max(0,next)+1}`:'Start lesson 1'}</button></div>
+    <svg class="wave" viewBox="0 0 400 184" aria-hidden="true"><g stroke="#fff" stroke-opacity=".16">${[40,80,120,160,200,240,280,320,360].map(x=>`<path d="M${x} 0V184"/>`).join('')}${[12,52,92,132,172].map(y=>`<path d="M0 ${y}H400"/>`).join('')}</g><path d="M0 92H400" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/><path d="${wavePath}" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle id="ball" r="15" fill="#FF6A00" cx="310" cy="${wy(310)}"/></svg></div></section>
+  <section class="w list"><div class="lh"><h2>7 tricks</h2><span>${done} of 7 mastered</span></div>
+   ${LESSONS.map((l,i)=>{const b=S.best[l.id];return`<button class="les" data-go="#${l.id}"><b class="n${b>=3?' ok':''}">${b>=3?tick:i+1}</b><span><strong>${l.name}</strong><small>${l.one}</small></span><em>${b!==undefined?`${b}/4`:''}</em>${chev}</button>`}).join('')}</section>
+  <section class="ex2"><div class="w"><div><h2>Timed challenge</h2><p>10 mixed questions in 16 minutes, about the pace of the real test.${S.exam?` Your best: <b>${S.exam} out of 10</b>.`:''}</p><button class="btn" data-go="#challenge">Start the challenge</button></div>
+   <div><h2>Free calculator</h2><p>Try anything you like: lines, parabolas, circles, sliders and tables.</p><button class="btn li" data-go="#calculator">Open the calculator</button></div></div></section>
+  <footer class="w"><button class="lnk" data-go="#about">About this app</button></footer>`);
+  const b=document.getElementById('ball');if(!calm){let t=0;clock=setInterval(()=>{if(!b.isConnected||document.hidden)return;t+=.012;const x=200+165*Math.sin(t);b.setAttribute('cx',x);b.setAttribute('cy',wy(x))},33)}
+}
+main.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+/* ---------- Guided lesson ---------- */
+function lesson(i){
+  const L=LESSONS[i];S.seen[L.id]=1;save();
+  show(`<section class="band"><div class="w"><small>Trick ${i+1} of 7</small><h1>${L.name}</h1></div></section>
+  <section class="w idea">${L.idea.map(p=>`<p>${T(p)}</p>`).join('')}
+   <p class="use"><b>Use it when</b> ${T(L.when).replace(/^The/,'the').replace(/^You/,'you')}</p></section>
+  <section class="w lab"><div class="task"><h2>Try it: ${T(L.task)}</h2><ol class="steps">${L.steps.map((s,k)=>`<li><b>${k+1}</b><span>${T(s.say)}${s.type?` <kbd>${s.type}</kbd>`:''}${s.table?` <kbd>${s.table.map(p=>`(${p})`).join(' ').replace(/,/g,', ')}</kbd>`:''}</span></li>`).join('')}</ol>
+     <button class="btn li sm" id="demo">Show me this step</button>
+     <div class="end" id="end" hidden><p><b>${T(L.end)}</b></p><p class="trap"><b>Watch out.</b> ${T(L.trap)}</p><button class="btn" data-go="#${L.id}-practice">Practise: 4 questions</button></div></div>
+   <div id="calc"></div></section>`,true);
+  let k=0,busy=false;const li=[...main.querySelectorAll('.steps li')],demo=document.getElementById('demo');
+  const mark=()=>{li.forEach((x,j)=>{x.className=j<k?'done':j===k?'now':'';x.firstElementChild.innerHTML=j<k?tick:j+1});demo.hidden=k>=L.steps.length;const en=document.getElementById('end'),was=en.hidden;en.hidden=k<L.steps.length;
+    if(was&&!en.hidden){Keys.close();document.activeElement?.blur?.();setTimeout(()=>en.isConnected&&en.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'}),500)}};
+  const ok=(s,c)=>s.type?c.has(s.type,s.n):s.tap?!!c.sel&&Math.abs(c.sel[0]-s.tap[0])<1e-3&&Math.abs(c.sel[1]-s.tap[1])<1e-3:s.slider?s.slider in c.P:s.slide?near(c.P[s.slide[0]]??99,s.slide[1]):s.table?(()=>{const p=c.points();return p.length>=s.table.length&&s.table.every(a=>p.some(b=>b[0]===a[0]&&b[1]===a[1]))})():false;
+  Keys.abc(!!L.abc);
+  calc=new Calc(document.getElementById('calc'),{onchange:c=>{let n=k;while(k<L.steps.length&&ok(L.steps[k],c))k++;if(k!==n)mark()}});
+  mark();
+  demo.onclick=async()=>{if(busy)return;busy=true;demo.disabled=true;const s=L.steps[k],c=calc;Keys.close();document.activeElement?.blur?.();
+    if(innerWidth<900)document.getElementById('calc').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'});await wait(450);
+    if(s.type)await c.type(s.type);if(s.tap){c.view(c.home);c.draw();c.tapPoint(...s.tap)}
+    if(s.slider){const at=c.items.findIndex(a=>a.kind==='miss'&&a.miss.includes(s.slider));c.slider(s.slider,at<0?undefined:at)}
+    if(s.slide)await c.slide(...s.slide);if(s.table){c.tab=s.table.map(p=>p.map(String));c.list()}
+    busy=false;demo.disabled=false};
+}
+
+/* ---------- Questions ---------- */
+function quiz(Q,{title,lesson:li,exam}){
+  let n=0,right=0;const ans=[];let left=16*60;
+  const paint=()=>{
+    const q=Q[n];
+    show(`<div class="w q"><div class="qh"><span>${title}</span><b>${exam?'<time id="t"></time>':`${n+1} of ${Q.length}`}</b></div><div class="pb" role="img" aria-label="Question ${n+1} of ${Q.length}">${Q.map((_,j)=>`<i class="${j<n?(exam?'d':ans[j]?'g':'r'):j===n?'c':''}"></i>`).join('')}</div>
+     <div class="lab"><div><h1 class="qt">${T(q.t)}</h1><div class="ch">${q.c.map((c,j)=>`<button data-c="${j}"><b>${'ABCD'[j]}</b><span>${T(c)}</span></button>`).join('')}</div>
+     <div id="fb" aria-live="polite"></div>${exam?`<button class="btn" id="nx" disabled>${n<Q.length-1?'Next question':'Finish'}</button>`:''}</div><div id="calc"></div></div></div>`,true);
+    Keys.abc(!!q.table);calc=new Calc(document.getElementById('calc'));calc.view(V0);calc.draw();
+    let pick=null;const bs=[...main.querySelectorAll('.ch button')];
+    bs.forEach((b,j)=>b.onclick=()=>{
+      if(exam){pick=j;bs.forEach(x=>x.classList.toggle('on',x===b));document.getElementById('nx').disabled=false;return}
+      if(pick!==null)return;pick=j;const g=j===q.a;ans[n]=g;if(g)right++;
+      bs.forEach((x,m)=>{x.disabled=true;if(m===q.a)x.classList.add('good');else if(m===j)x.classList.add('bad')});
+      const f=document.getElementById('fb');f.innerHTML=`<div class="fb ${g?'g':'r'}"><h2>${g?'Correct':`The answer is ${'ABCD'[q.a]}`}</h2><p>${T(q.w)}</p></div><div class="two"><button class="btn li" id="see">Show it on the graph</button><button class="btn" id="nx">${n<Q.length-1?'Next question':'See my score'}</button></div>`;
+      document.getElementById('see').onclick=()=>{demo(q);if(innerWidth<900)document.getElementById('calc').scrollIntoView({block:'center',behavior:calm?'auto':'smooth'})};
+      document.getElementById('nx').onclick=next;f.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'})});
+    if(exam){const t=document.getElementById('t'),end=exam.end;const tk=()=>{left=Math.max(0,Math.round((end-Date.now())/1000));t.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;t.className=left<60?'low':'';if(!left){ans[n]=pick;finish()}};tk();clock=setInterval(tk,500);document.getElementById('nx').onclick=()=>{ans[n]=pick;next()}}
+  };
+  const demo=q=>{calc.load(q);if(q.tap)calc.tapPoint(...q.tap)};
+  const next=()=>{n++;n<Q.length?paint():finish()};
+  const finish=()=>exam?examEnd(Q,ans):lessonEnd(li,right);
+  paint();
+}
+function lessonEnd(i,r){
+  const L=LESSONS[i];S.best[L.id]=Math.max(S.best[L.id]??0,r);save();const nx=LESSONS[i+1];
+  show(`<section class="score"><div class="w"><p class="big">${r}<span>/4</span></p><h1>${r===4?'All four correct. Trick mastered.':r===3?'Trick mastered.':'Good practice. One more round will fix it.'}</h1><p>${r>=3?T(L.one)+' You can now use this on test day.':'You need 3 out of 4 to master it. Look at the lesson again, then retry.'}</p>
+   <div class="two">${r>=3?(nx?`<button class="btn or" data-go="#${nx.id}">Next: ${nx.name}</button>`:'<button class="btn or" data-go="#challenge">Take the timed challenge</button>'):`<button class="btn or" id="again">Try the questions again</button>`}<button class="btn gl" data-go="${r>=3?'#home':'#'+L.id}">${r>=3?'All tricks':'Back to the lesson'}</button></div></div></section>`,true);
+  const a=document.getElementById('again');if(a)a.onclick=route;
+}
+function challenge(){
+  show(`<section class="band"><div class="w"><h1>Timed challenge</h1></div></section><section class="w idea"><p>10 questions that mix all seven tricks. You have <b>16 minutes</b>, and the calculator is open the whole time.</p><p>You see the answers and explanations at the end. The clock starts when you press the button.</p><button class="btn" id="st">Start the clock</button></section>`,true);
+  document.getElementById('st').onclick=()=>quiz(EXAM,{title:'Timed challenge',exam:{end:Date.now()+16*60e3}});
+}
+function examEnd(Q,ans){
+  const r=Q.filter((q,i)=>ans[i]===q.a).length;S.exam=Math.max(S.exam||0,r);save();
+  const weak=[...new Set(Q.filter((q,i)=>ans[i]!==q.a).map(q=>q.l))];
+  show(`<section class="score"><div class="w"><p class="big">${r}<span>/10</span></p><h1>${r===10?'Perfect score.':r>=7?'Strong work.':'Now you know what to practise.'}</h1>${weak.length?`<p>Go over these again:</p><div class="two">${weak.map(l=>`<button class="btn gl" data-go="#${LESSONS[l].id}">${LESSONS[l].name}</button>`).join('')}</div>`:''}</div></section>
+  <section class="w rev"><h2>Your answers</h2>${Q.map((q,i)=>{const g=ans[i]===q.a;return`<details><summary><b class="${g?'g':'r'}">${g?tick:'×'}</b><span>${T(q.t)}</span></summary><p>${ans[i]==null?'You did not answer.':`You chose ${T(q.c[ans[i]])}.`}${g?'':` The answer is ${T(q.c[q.a])}.`}</p><p>${T(q.w)}</p></details>`}).join('')}<button class="btn" data-go="#home">Back to all tricks</button></section>`,true);
+}
+function free(){show(`<div class="w free"><h1>Free calculator</h1><div id="calc"></div></div>`,true);Keys.abc(false);calc=new Calc(document.getElementById('calc'))}
+function about(){
+  show(`<section class="band"><div class="w"><h1>About this app</h1></div></section><section class="w idea"><p>SimuLearn teaches you to solve SAT Math questions with a graphing calculator. The lessons are free and work without internet after the first visit.</p>
+  <p>The calculator in this app is our own practice tool. It covers what these lessons need, and the real one has more features. On test day you will use the Desmos calculator inside the testing app, so practise there too.</p>
+  <h2>Your privacy</h2><p>There is no account and no tracking. Your scores stay on this phone.</p><button class="btn li" id="rs">Erase my progress</button>
+  <p class="fine">Desmos is a trademark of Desmos Studio PBC. SAT is a trademark of the College Board. Neither is connected with SimuLearn or endorses it.</p></section>`,true);
+  document.getElementById('rs').onclick=e=>{const b=e.target;if(b.dataset.s){S={best:{},seen:{},exam:null};save();b.textContent='Progress erased';b.disabled=true}else{b.dataset.s=1;b.textContent='Tap again to erase'}};
+}
+route();
+if('serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+}
+</script>
 </body>
 </html>
