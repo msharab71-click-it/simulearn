@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SimuLearn</title>
+<meta name="description" content="SimuLearn. Practice it like it's real.">
+<meta name="theme-color" content="#00966E">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#fff;color:#10212B;display:grid;place-items:center;padding:24px}
+h1{margin:0;line-height:0}
+.logo{width:min(280px,76vw);height:auto}
+</style>
+</head>
+<body>
+<main id="app">
+<h1><img class="logo" src="logo.png" width="1065" height="855" alt="SimuLearn"></h1>
+<!-- Lessons will be added here later -->
+</main>
+<script>if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>
