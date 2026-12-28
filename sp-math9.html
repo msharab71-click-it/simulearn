@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SimuLearn · Grade 9 Math Simulator</title>
+<style>
+:root{--navy:#14325c;--teal:#0f8b8d;--teal2:#e3f4f4;--gold:#f2a541;--red:#d64545;--green:#2e9e5b;--bg:#f5f7fb;--ink:#1d2433;--mut:#5b6577;--line:#dfe4ee;--card:#fff;--purple:#7b4fc9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:linear-gradient(120deg,var(--navy),#1e4f8a 60%,var(--teal));color:#fff;padding:14px 16px;position:sticky;top:0;z-index:20;box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.hwrap{max-width:980px;margin:auto;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;letter-spacing:.5px;font-size:20px;cursor:pointer}
+.logo span{color:var(--gold)}
+.sub{opacity:.85;font-size:13px}
+.hright{margin-left:auto;display:flex;gap:8px;align-items:center}
+main{max-width:980px;margin:auto;padding:16px 14px 80px}
+h1{font-size:24px;margin:.2em 0 .4em;color:var(--navy)}
+h2{font-size:20px;color:var(--navy);margin:.6em 0 .4em}
+h3{font-size:17px;margin:.4em 0;color:var(--navy)}
+h4{margin:.2em 0 .5em;color:var(--navy);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(20,50,92,.05)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.ocard{cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;margin:0}
+.ocard:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(20,50,92,.12)}
+.onum{display:inline-block;background:var(--teal);color:#fff;border-radius:8px;padding:1px 9px;font-weight:700;font-size:13px}
+.badge{display:inline-block;font-size:12px;border-radius:20px;padding:2px 9px;background:var(--teal2);color:var(--teal);font-weight:600}
+.badge.gold{background:#fff1dc;color:#a8620b}
+.badge.red{background:#fde6e6;color:var(--red)}
+.badge.green{background:#e2f5ea;color:var(--green)}
+.btn{appearance:none;border:0;background:var(--teal);color:#fff;font-weight:600;border-radius:10px;padding:9px 14px;font-size:15px;cursor:pointer;font-family:inherit;touch-action:manipulation}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:#fff;color:var(--teal);border:1.5px solid var(--teal)}
+.btn.navy{background:var(--navy)}
+.btn.gold{background:var(--gold);color:#3b2600}
+.btn.small{padding:5px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin:6px 0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.tab{flex:0 0 auto;border:1.5px solid var(--line);background:#fff;border-radius:22px;padding:7px 13px;font-weight:600;color:var(--mut);cursor:pointer;font-size:14px;font-family:inherit}
+.tab.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.lvls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:620px}
+.lvl{border:2px solid var(--line);border-radius:12px;padding:6px 12px;cursor:pointer;background:#fff;font-weight:600;font-size:14px;font-family:inherit;color:var(--ink)}
+.lvl.on.l1{border-color:var(--green);background:#e9f7ef}
+.lvl.on.l2{border-color:var(--teal);background:var(--teal2)}
+.lvl.on.l3{border-color:var(--purple);background:#f0e9fb}
+.instr{border-left:5px solid var(--teal);background:#f7fbfb}
+.instr.l1{border-color:var(--green)}.instr.l3{border-color:var(--purple)}
+.instr ol{margin:.3em 0 .2em;padding-left:1.3em}
+.tip{background:#fff8ea;border:1px solid #f5d9a6;border-radius:12px;padding:10px 14px;margin:10px 0}
+.tip b{color:#8a5208}
+.tip ul{margin:.3em 0;padding-left:1.2em}
+/* ---------- math typesetting ---------- */
+.m{font-family:"Cambria Math","Cambria","STIX Two Math","Times New Roman",Times,serif;font-size:1.12em;white-space:nowrap}
+.m i,.q i,.sl i,.cap i{font-family:"Cambria Math","Cambria","Times New Roman",serif;font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em 0 .2em;font-size:.95em;line-height:1.15}
+.fr>.nu{border-bottom:1.3px solid currentColor;padding:0 .2em .06em}
+.fr>.de{padding:.06em .2em 0}
+.sq{white-space:nowrap;display:inline-flex;align-items:flex-end}
+.sq>.rs{font-size:1.05em;line-height:1;margin-right:-.02em;position:relative;top:.04em}
+.sq>.ri{border-top:1.3px solid currentColor;padding:.04em .12em 0 .08em;line-height:1.1}
+.bp{font-size:1.75em;font-weight:300;vertical-align:middle;line-height:1;position:relative;top:-.06em}
+sup{font-size:.68em;line-height:0}
+.dm{text-align:center;margin:10px 0;font-size:1.12em;overflow-x:auto;padding:4px 0}
+.dm .m{font-size:1.15em}
+/* ---------- questions ---------- */
+.q{font-size:16.5px}
+.qhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;margin-top:10px}
+.opt{border:2px solid var(--line);background:#fff;border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;font-size:16px;font-family:inherit;color:var(--ink);min-height:48px;display:flex;align-items:center;gap:8px;touch-action:manipulation}
+.opt:hover{border-color:#9fc9ca}
+.opt .ol{flex:0 0 26px;height:26px;border-radius:50%;background:var(--teal2);color:var(--teal);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px}
+.opt.sel{border-color:var(--navy);background:#eef3fb}
+.opt.ok{border-color:var(--green);background:#e7f6ed}
+.opt.bad{border-color:var(--red);background:#fdecec}
+.opt svg{max-width:100%}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;display:none}
+.fb.show{display:block}
+.fb.ok{background:#e7f6ed;border:1px solid #b9e3c9}
+.fb.bad{background:#fdecec;border:1px solid #f3c2c2}
+.sol{margin-top:10px;background:#f4f7fc;border:1px dashed #b8c5dc;border-radius:10px;padding:10px 12px;display:none;overflow-x:auto}
+.sol.show{display:block}
+.hint{margin-top:8px;background:#fffbe9;border:1px solid #f0dc92;border-radius:10px;padding:8px 12px;display:none}
+.hint.show{display:block}
+.ctx{background:#eef6ff;border:1px solid #c9ddf5;border-radius:12px;padding:12px 14px}
+table.tb{border-collapse:collapse;margin:8px auto;font-family:"Cambria Math","Cambria","Times New Roman",serif;font-size:17px}
+table.tb th,table.tb td{border:1.5px solid #6a7894;padding:5px 14px;text-align:center;min-width:52px}
+table.tb th{background:#eef2f9;font-weight:600}
+/* ---------- discover ---------- */
+.disc{border-left:5px solid var(--gold)}
+.disc.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+.stepno{display:inline-block;background:var(--gold);color:#3b2600;font-weight:800;border-radius:50%;width:26px;height:26px;text-align:center;line-height:26px;margin-right:6px;font-size:14px}
+/* ---------- animations ---------- */
+.anim svg{width:100%;height:auto;max-height:420px;max-width:560px;display:block;margin:auto;background:#fcfdff;border:1px solid var(--line);border-radius:12px}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;font-size:15px}
+.ctrl input[type=range]{width:120px;vertical-align:middle;accent-color:var(--teal)}
+.ctrl select{font-size:15px;padding:4px;border-radius:8px}
+.cap{margin-top:8px;text-align:center;font-size:16px;min-height:1.6em}
+.stl .sl{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s;max-height:0;overflow:hidden;padding:0 4px}
+.stl .sl.on{opacity:1;transform:none;max-height:200px;padding:5px 4px;border-bottom:1px dotted #d7deea}
+.stl .sl.on:last-child{border-bottom:0}
+.digits{display:flex;justify-content:center;align-items:flex-end;gap:3px;font-family:"Cambria Math","Times New Roman",serif;font-size:30px;margin:14px 0;flex-wrap:wrap}
+.digits .dg{width:30px;height:44px;border:1.5px solid #b8c5dc;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#fff}
+.digits .dg.fade{color:#b9c1cf;border-style:dashed}
+.digits .pt{color:var(--red);font-weight:900;font-size:36px;width:12px;text-align:center;animation:hop .45s ease}
+@keyframes hop{0%{transform:translateY(0)}45%{transform:translateY(-22px)}100%{transform:translateY(0)}}
+svg text{font-family:"Cambria Math","Cambria","Times New Roman",serif}
+.gl{stroke:#d5dcea;stroke-width:1}
+.ax{stroke:#26324a;stroke-width:1.6}
+.tk{font-size:11px;fill:#40495c}
+.ln{stroke:var(--teal);stroke-width:2.6;fill:none}
+/* ---------- tests ---------- */
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:64px;z-index:10;background:var(--bg);padding:8px 0}
+.timer{font-weight:800;font-size:20px;font-variant-numeric:tabular-nums;background:var(--navy);color:#fff;border-radius:10px;padding:4px 12px}
+.timer.warn{background:var(--red);animation:pulse 1s infinite}
+@keyframes pulse{50%{opacity:.7}}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dot{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:600;color:var(--mut)}
+.dot.done{background:var(--teal2);border-color:var(--teal);color:var(--teal)}
+.dot.cur{background:var(--navy);color:#fff;border-color:var(--navy)}
+.score{font-size:42px;font-weight:800;color:var(--navy)}
+.bar{height:12px;background:#e8edf5;border-radius:8px;overflow:hidden}
+.bar>div{height:100%;background:linear-gradient(90deg,var(--teal),var(--green));border-radius:8px}
+.rev{border-left:5px solid var(--line)}
+.rev.ok{border-color:var(--green)}.rev.bad{border-color:var(--red)}
+.partlbl{font-weight:800;color:var(--purple);font-size:13px;letter-spacing:.5px;text-transform:uppercase}
+input.name{font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit;width:220px;max-width:100%}
+.mut{color:var(--mut);font-size:14px}
+footer{text-align:center;color:var(--mut);font-size:13px;padding:20px}
+@media (max-width:560px){
+ body{font-size:15.5px}
+ h1{font-size:21px}
+ .opts{grid-template-columns:1fr}
+ .card{padding:12px 12px}
+ .tbar{top:58px}
+ .logo{font-size:18px}
+ .sub{display:none}
+ .digits{font-size:24px}.digits .dg{width:24px;height:38px}
+}
+@media print{header,.tabs,.btn,.tbar{display:none!important}.card{break-inside:avoid}}
+
+/* ---------- organisation ---------- */
+main{padding-bottom:120px}
+footer{padding-bottom:100px}
+.crumb{font-size:14px;color:var(--mut);margin:2px 0 4px}
+.crumb a{color:var(--teal);font-weight:700;text-decoration:none}
+.ohead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.ohead h1{margin:.1em 0}
+.lvchip{border:2px solid var(--line);border-radius:20px;padding:5px 12px;font-weight:700;font-size:13px;background:#fff;cursor:pointer;font-family:inherit;color:var(--ink)}
+.lvchip.l1{border-color:var(--green);color:var(--green)}.lvchip.l2{border-color:var(--teal);color:var(--teal)}.lvchip.l3{border-color:var(--purple);color:var(--purple)}
+.stepper{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin:14px 0 4px;position:relative}
+.stepper:before{content:'';position:absolute;top:21px;left:10%;right:10%;height:3px;background:var(--line)}
+.stp{background:none;border:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-family:inherit;position:relative;padding:0}
+.stp .sc{width:44px;height:44px;border-radius:50%;background:#fff;border:2.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--ink)}
+.stp .sl2{font-size:13px;font-weight:600;color:var(--mut)}
+.stp.done .sc{border-color:var(--green);background:#e7f6ed;color:var(--green);font-weight:800}
+.stp.cur .sc{border-color:var(--navy);background:var(--navy);color:#fff;box-shadow:0 0 0 4px rgba(20,50,92,.15)}
+.stp.cur .sl2{color:var(--navy);font-weight:800}
+.sthead h2{margin:.6em 0 .35em}
+.todo{background:#fff8ea;border:1px solid #f5d9a6;border-radius:12px;padding:9px 12px;font-size:15px;margin-bottom:6px}
+#bnav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 -3px 12px rgba(20,50,92,.08)}
+#bnav:empty,body.testing #bnav{display:none}
+.bn{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.start{border-top:5px solid var(--gold)}
+.srow{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.sn{flex:0 0 30px;height:30px;border-radius:50%;background:var(--gold);color:#3b2600;font-weight:800;display:flex;align-items:center;justify-content:center}
+.srow .lvls{margin-top:6px}
+.ministeps{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:14px}
+.ministeps span:not(.arr){background:var(--teal2);color:var(--navy);border-radius:14px;padding:2px 9px;font-weight:600}
+.ministeps .arr{color:var(--mut)}
+.btn.big{font-size:17px;padding:13px 18px;width:100%;margin-top:6px}
+.path{position:relative}
+.path:before{content:'';position:absolute;left:34px;top:20px;bottom:20px;width:3px;background:var(--line)}
+.prow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0;cursor:pointer;position:relative;transition:box-shadow .15s}
+.prow:hover{box-shadow:0 6px 18px rgba(20,50,92,.12)}
+.prow.fin{border:2px solid var(--purple)}
+.pnum{flex:0 0 40px;height:40px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:18px}
+.pnum.full{background:var(--green)}
+.pbody{flex:1;min-width:0}
+.sds{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.sd{width:22px;height:7px;border-radius:4px;background:var(--line)}.sd.on{background:var(--green)}
+.parr{font-size:30px;color:var(--mut);line-height:1}
+.qprog{display:flex;gap:5px;align-items:center;margin:6px 0 2px;flex-wrap:wrap}
+.qp{width:30px;height:8px;border-radius:4px;background:var(--line)}.qp.ok{background:var(--green)}.qp.bad{background:var(--gold)}.qp.cur{background:var(--navy)}
+.qprog .mut{margin-left:6px}
+.can{border-left:5px solid var(--teal)}.can ul,.sum ol{margin:.4em 0 0;padding-left:1.3em}.sum li{margin:6px 0}
+.sum{border-left:5px solid var(--green)}
+.locked{opacity:.45;pointer-events:none;filter:grayscale(.6)}
+@media (max-width:560px){.lvl{font-size:12.5px;padding:6px 5px}.lvl .mut{font-size:11px}.stp .sc{width:38px;height:38px;font-size:16px}.stepper:before{top:18px}.stp .sl2{font-size:11.5px}.bnmid{display:none}.bn .btn{padding:10px 12px;font-size:14.5px}.path:before{left:32px}}
+</style>
+<style>.op{grid-template-columns:minmax(0,1fr)}.op button span{min-width:0}@media(max-width:520px){header .top{flex-wrap:wrap}header .top h1{flex:1 1 70%}}#slb{background:#0B1B33;color:#fff;font:500 15px/1.45 system-ui,sans-serif;padding:10px max(14px,calc(50vw - 540px))}#slb a{color:#fff}#slb .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#slb .k{font-weight:700;text-decoration:none;border:1.5px solid #ffffff66;border-radius:10px;padding:7px 12px;min-height:24px}#slb p{margin:0}#slb details{flex:1 1 230px;border:0;padding:0}#slb summary{cursor:pointer;display:list-item;font-weight:600;color:#fff;font-size:15px;padding:4px 0}#slb ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}#slb li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff26;padding:4px 0;margin:0}#slb li b{white-space:nowrap;color:#8FF0B9}#slb li.x b{color:#FFC94A}.slu{display:inline-block;background:#FFC02E;color:#16213A!important;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px}.slk{max-width:560px;margin:26px auto;background:#fff;color:#16213A;border:2px solid #D8DEEA;border-radius:20px;padding:24px 22px;font:400 17px/1.55 system-ui,sans-serif;text-align:center}.slk h2{font:700 24px/1.3 system-ui,sans-serif;color:#16213A;margin:8px 0}.slk p{margin:0 0 14px;color:#33405C}.slk .i{font-size:44px;line-height:1}</style></head>
+<body><script>const SPN=["Fractions, powers, radicals & identities","The form m√3 & scientific notation","Proportional (linear) relations","Factorizing, equations & rational expressions","Tangents, Pythagoras & the circle"];function SPL(i){return '<div class="slk"><div class="i" aria-hidden="true">🔒</div><h2>'+(i<0?'Final assessment':(i+1)+'. '+SPN[i])+'</h2><p>3 objectives are free. 2 objectives and the final assessment are locked.</p><p>This is the free edition. The locked part is not inside it.</p><a class="slu" href="index.html#special">Other simulators</a></div>'}</script><div id="slb"><div class="r"><a class="k" href="index.html#special">‹ SimuLearn</a><details><summary>5 objectives: 3 free, 2 locked 🔒 · Final assessment: locked 🔒</summary><ul><li><span>1. Fractions, powers, radicals &amp; identities</span><b>Free</b></li><li><span>2. The form m√3 &amp; scientific notation</span><b>Free</b></li><li><span>3. Proportional (linear) relations</span><b>Free</b></li><li class="x"><span>4. Factorizing, equations &amp; rational expressions</span><b>🔒</b></li><li class="x"><span>5. Tangents, Pythagoras &amp; the circle</span><b>🔒</b></li><li class="x"><span>Final assessment</span><b>🔒</b></li></ul></details></div></div>
+<header><div class="hwrap">
+ <div class="logo" onclick="go('home')">Simu<span>Learn</span></div>
+ <div class="sub">Grade 9 · Lebanese Curriculum · Interactive Simulator</div>
+ <div class="hright"><button class="btn small gold" onclick="go('home')">⌂ Home</button></div>
+</div></header>
+<main id="app"></main>
+<nav id="bnav"></nav>
+<footer>© SimuLearn · Grade 9 Lebanese Curriculum · New questions are generated every time you open a section.</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $=s=>document.querySelector(s);
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+const MI='−';
+const neg=n=>n<0?MI+Math.abs(n):''+n;
+const fmt=n=>String(+(+n).toFixed(6)).replace('-',MI);
+const M=s=>`<span class="m">${s}</span>`;
+const F=(n,d)=>`<span class="fr"><span class="nu">${n}</span><span class="de">${d}</span></span>`;
+const S=x=>`<span class="sq"><span class="rs">√</span><span class="ri">${x}</span></span>`;
+const bp=c=>`<span class="bp">${c}</span>`;
+const par=x=>bp('(')+x+bp(')');
+const pw=(b,e)=>`${b}<sup>${neg(e)}</sup>`;
+const ten=e=>pw('10',e);
+const sci=(m,e)=>`${fmt(m)} × ${ten(e)}`;
+const X='<i>x</i>';
+const V=v=>`<i>${v}</i>`;
+function Q(n,d){if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;const s=n<0?MI:'';n=Math.abs(n);return d===1?s+n:s+F(n,d)}
+function kS(k,c){return k===1?S(c):k===-1?MI+S(c):neg(k)+S(c)}
+function term(c,v,first){if(c===0)return'';const sg=c<0?(first?MI:' '+MI+' '):(first?'':' + ');const a=Math.abs(c);return sg+(v?(a===1?v:a+v):a)}
+function poly(cs){let o='',f=true;for(const[c,v]of cs){if(c===0)continue;o+=term(c,v,f);f=false}return o||'0'}
+const lin=(a,b)=>poly([[a,X],[b,'']]);
+function smallDec(ms,e){const z=-e-1;const s='0'.repeat(z)+ms;return '0.'+s.match(/.{1,3}/g).join('\u2009')}
+function bigInt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u2009')}
+const strip=h=>h.replace(/\s+/g,'');
+let STORE={};try{STORE=JSON.parse(localStorage.getItem('sm_g9')||'{}')}catch(e){STORE={}}
+function save(){try{localStorage.setItem('sm_g9',JSON.stringify(STORE))}catch(e){}}
+
+/* question builder: correct answer first in list, shuffled after */
+function mk(lvl,q,c,w,hints,sol){const opts=[c],seen=new Set([strip(c)]);for(const x of w){const k=strip(x);if(!seen.has(k)){seen.add(k);opts.push(x)}if(opts.length>=4)break}
+ const idx=shuffle(opts.map((_,i)=>i));return{lvl,q,opts:idx.map(i=>opts[i]),ans:idx.indexOf(0),hints,sol}}
+function mkF(lvl,q,opts,ans,hints,sol){return{lvl,q,opts,ans,hints,sol}}
+
+/* =====================================================================
+   FIGURES
+   ===================================================================== */
+function gGraph(p,q,xl,yl,xu,yu,o={}){
+ const W=340,H=250,L=46,B=34,T=22,R=30,n=6;
+ const sx=(W-L-R)/(n*q),sy=(H-T-B)/(n*p);const Xc=v=>L+v*sx,Yc=v=>H-B-v*sy;
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="max-width:420px;width:100%;display:block;margin:8px auto;background:#fcfdff;border:1px solid #dfe4ee;border-radius:10px">`;
+ for(let i=1;i<=n;i++){s+=`<line x1="${Xc(i*q)}" y1="${Yc(0)}" x2="${Xc(i*q)}" y2="${Yc(n*p)}" class="gl"/><line x1="${Xc(0)}" y1="${Yc(i*p)}" x2="${Xc(n*q)}" y2="${Yc(i*p)}" class="gl"/><text x="${Xc(i*q)}" y="${H-B+15}" class="tk" text-anchor="middle">${fmt(i*q)}</text><text x="${L-6}" y="${Yc(i*p)+4}" class="tk" text-anchor="end">${fmt(i*p)}</text>`}
+ s+=`<line x1="${L}" y1="${Yc(0)}" x2="${W-8}" y2="${Yc(0)}" class="ax"/><line x1="${L}" y1="${Yc(0)}" x2="${L}" y2="8" class="ax"/><polygon points="${W-8},${Yc(0)} ${W-15},${Yc(0)-4} ${W-15},${Yc(0)+4}" fill="#26324a"/><polygon points="${L},8 ${L-4},15 ${L+4},15" fill="#26324a"/>`;
+ s+=`<text x="${L+6}" y="16" font-size="13" font-style="italic">${yl} (${yu})</text><text x="${W-10}" y="${H-6}" font-size="13" text-anchor="end" font-style="italic">${xl} (${xu})</text><text x="${L-12}" y="${Yc(0)+14}" font-size="12">O</text>`;
+ if(o.b!==undefined){s+=`<line x1="${Xc(0)}" y1="${Yc(o.b)}" x2="${Xc(n*q)}" y2="${Yc(o.b+n*p)}" class="ln"/>`}
+ else{s+=`<line x1="${Xc(0)}" y1="${Yc(0)}" x2="${Xc(n*q)}" y2="${Yc(n*p)}" class="ln"/>`;for(let i=1;i<=5;i++)s+=`<circle cx="${Xc(i*q)}" cy="${Yc(i*p)}" r="3.2" fill="#14325c"/>`}
+ return s+'</svg>'}
+function miniG(kind){const W=130,H=90;let s=`<svg viewBox="0 0 ${W} ${H}" width="130" height="90"><line x1="14" y1="80" x2="124" y2="80" class="ax"/><line x1="14" y1="80" x2="14" y2="6" class="ax"/><text x="4" y="90" font-size="10">O</text>`;
+ if(kind===0)s+=`<line x1="14" y1="80" x2="118" y2="14" class="ln"/>`;
+ if(kind===1)s+=`<line x1="14" y1="58" x2="118" y2="12" class="ln"/>`;
+ if(kind===2)s+=`<path d="M14 80 Q 80 78 118 10" class="ln"/>`;
+ if(kind===3)s+=`<polyline points="14,80 60,40 118,40" class="ln"/>`;
+ return s+'</svg>'}
+/* tangent figure: O at origin, P on x-axis */
+function tanGeom(r,h){const c=r/h,s=Math.sqrt(1-c*c);const O=[0,0],P=[h,0],T=[r*c,r*s],Sp=[r*c,-r*s];const K=[-T[0],-T[1]];
+ const d=[P[0]-T[0],P[1]-T[1]],e=[Sp[0]-P[0],Sp[1]-P[1]];
+ // K + u d = P + v e
+ const det=d[0]*(-e[1])-(-e[0])*d[1];const rx=P[0]-K[0],ry=P[1]-K[1];const u=(rx*(-e[1])-(-e[0])*ry)/det;const N=[K[0]+u*d[0],K[1]+u*d[1]];
+ return{O,P,T,S:Sp,K,N}}
+function tanFig(r,h,o={}){const g=tanGeom(r,h);const W=o.W||340,H=o.H||240;
+ let pts=[[-r,-r],[r,r],g.P];if(o.trap)pts.push(g.N,g.K);if(o.circ)pts.push([h/2,h/2],[h/2,-h/2]);
+ let box=o.box;if(!box){const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);box=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)]}
+ const m=26,sc=Math.min((W-2*m)/(box[1]-box[0]),(H-2*m)/(box[3]-box[2]));const ox=m+(W-2*m-(box[1]-box[0])*sc)/2-box[0]*sc,oy=m+(H-2*m-(box[3]-box[2])*sc)/2+box[3]*sc;
+ const Z=p=>[ox+p[0]*sc,oy-p[1]*sc];const [O,P,T,Sx,K,N]=[g.O,g.P,g.T,g.S,g.K,g.N].map(Z);
+ const ext=(A,B,f)=>[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f];
+ let s=`<svg viewBox="0 0 ${W} ${H}" style="max-width:440px;width:100%;display:block;margin:8px auto;background:#fcfdff;border:1px solid #dfe4ee;border-radius:10px">`;
+ if(o.circ)s+=`<circle cx="${(O[0]+P[0])/2}" cy="${O[1]}" r="${h/2*sc}" fill="rgba(123,79,201,.06)" stroke="#7b4fc9" stroke-width="1.6" stroke-dasharray="6 4"/>`;
+ s+=`<circle cx="${O[0]}" cy="${O[1]}" r="${r*sc}" fill="rgba(15,139,141,.06)" stroke="#0f8b8d" stroke-width="2"/>`;
+ const T2=ext(P,T,1.25),S2=ext(P,Sx,1.25);
+ s+=`<line x1="${P[0]}" y1="${P[1]}" x2="${T2[0]}" y2="${T2[1]}" stroke="#14325c" stroke-width="2"/><line x1="${P[0]}" y1="${P[1]}" x2="${S2[0]}" y2="${S2[1]}" stroke="#14325c" stroke-width="2"/>`;
+ s+=`<line x1="${O[0]}" y1="${O[1]}" x2="${T[0]}" y2="${T[1]}" stroke="#d64545" stroke-width="2"/><line x1="${O[0]}" y1="${O[1]}" x2="${Sx[0]}" y2="${Sx[1]}" stroke="#d64545" stroke-width="2"/><line x1="${O[0]}" y1="${O[1]}" x2="${P[0]}" y2="${P[1]}" stroke="#555" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+ if(o.trap){const KN1=ext(K,N,-0.25),KN2=ext(K,N,1.2);s+=`<polygon points="${T} ${P} ${N} ${K}" fill="rgba(242,165,65,.18)" stroke="none"/><line x1="${KN1[0]}" y1="${KN1[1]}" x2="${KN2[0]}" y2="${KN2[1]}" stroke="#a8620b" stroke-width="2"/><line x1="${T[0]}" y1="${T[1]}" x2="${K[0]}" y2="${K[1]}" stroke="#d64545" stroke-width="1.6"/>`;
+  const S3=ext(P,N,1.1);s+=`<line x1="${P[0]}" y1="${P[1]}" x2="${S3[0]}" y2="${S3[1]}" stroke="#14325c" stroke-width="2"/>`}
+ if(o.marks!==false){const mark=(A,B,C)=>{const u=[B[0]-A[0],B[1]-A[1]],v=[C[0]-A[0],C[1]-A[1]];const lu=Math.hypot(...u),lv=Math.hypot(...v);const k=9;const a=[A[0]+u[0]/lu*k,A[1]+u[1]/lu*k],b=[a[0]+v[0]/lv*k,a[1]+v[1]/lv*k],c=[A[0]+v[0]/lv*k,A[1]+v[1]/lv*k];return`<polyline points="${a} ${b} ${c}" fill="none" stroke="#2e9e5b" stroke-width="1.6"/>`};
+  s+=mark(T,O,P)+mark(Sx,O,P);if(o.trap)s+=mark(K,T,N)}
+ const lab=(p,t,dx,dy)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="#14325c"/><text x="${p[0]+dx}" y="${p[1]+dy}" font-size="15" font-style="italic" font-weight="600">${t}</text>`;
+ s+=lab(O,'O',-16,5)+lab(P,'P',7,5)+lab(T,'T',-4,-9)+lab(Sx,'S',-4,19);
+ if(o.trap)s+=lab(K,'K',-16,14)+lab(N,'N',6,14);
+ if(o.vals){s+=`<text x="${(O[0]+T[0])/2-16}" y="${(O[1]+T[1])/2}" font-size="13" fill="#d64545">${o.vals[0]}</text><text x="${(O[0]+P[0])/2}" y="${O[1]+16}" font-size="13" fill="#555">${o.vals[1]}</text>`;if(o.vals[2])s+=`<text x="${(T[0]+P[0])/2+4}" y="${(T[1]+P[1])/2-6}" font-size="13" fill="#14325c">${o.vals[2]}</text>`}
+ return s+'</svg>'}
+
+/* =====================================================================
+   OBJECTIVE 1 — fractions, powers, radicals, rationalizing, identities
+   ===================================================================== */
+const G1=[
+function(){const[a,b]=pick([[2,3],[3,4],[2,5],[3,5],[1,2],[5,7]]);const n=pick([2,3]);const ex=`${par(MI+F(a,b))}<sup>${n}</sup>`;const pos=n%2===0;const sg=pos?'':MI;const v=F(a**n,b**n);
+ return mk(1,`Which number is equal to ${M(ex)} ?`,M(sg+v),[M((pos?MI:'')+v),M(sg+F(n*a,n*b)),M(sg+F(a**n,b))],
+ [`${M(ex)} means ${n} equal factors ${M(par(MI+F(a,b)))} multiplied together. How many minus signs do you get?`,`An <b>even</b> power of a negative number is positive; an <b>odd</b> power is negative. Then raise the numerator <u>and</u> the denominator to the power ${n}.`],
+ `${M(ex+' = '+sg+F(pw(a,n),pw(b,n))+' = '+sg+v)}<br>The exponent ${n} is ${pos?'even, so the result is positive.':'odd, so the result is negative.'}`)},
+function(){const k=ri(2,6),c=pick([2,3,5,6,7]);const N=k*k*c;
+ return mk(1,`Simplify ${M(S(N))}.`,M(k+S(c)),[M(c+S(k)),M(k*k+S(c)),M(S(k*c))],
+ [`Look for the biggest perfect square that divides ${N}: try 4, 9, 16, 25, 36 …`,`${N} = ${k*k} × ${c} and ${M(S(V('a')+' × '+V('b'))+' = '+S(V('a'))+' × '+S(V('b')))}.`],
+ M(`${S(N)} = ${S(k*k+' × '+c)} = ${S(k*k)} × ${S(c)} = ${k}${S(c)}`))},
+function(){const a=pick([2,3,5,6,7,10,11]),b=ri(1,3);const v=a-b*b;const ex=`(${S(a)} ${MI} ${b})(${S(a)} + ${b})`;
+ return mk(1,`Calculate ${M(ex)}.`,M(neg(v)),[M(neg(a+b*b)),M(neg(a-2*b)),M(`${a} ${MI} ${2*b}${S(a)}`)],
+ [`Do you recognise the form ${M('('+V('a')+' '+MI+' '+V('b')+')('+V('a')+' + '+V('b')+')')} ? It equals ${M(pw(V('a'),2)+' '+MI+' '+pw(V('b'),2))}.`,`Remember: ${M(par(S(a))+'<sup>2</sup> = '+a)}.`],
+ M(`${ex} = ${par(S(a))}<sup>2</sup> ${MI} ${b}<sup>2</sup> = ${a} ${MI} ${b*b} = ${neg(v)}`))},
+function(){const a=pick([2,3,5,6,7]),t=ri(2,4),c=a*t;
+ return mk(1,`Write ${M(F(c,S(a)))} with a denominator <b>without a radical</b>.`,M(t+S(a)),[M(c+S(a)),M(neg(t*a)),M(F(S(a),t))],
+ [`Multiply the numerator and the denominator by ${M(S(a))}.`,`${M(S(a)+' × '+S(a)+' = '+a)}. Then simplify ${M(F(c,a))}.`],
+ M(`${F(c,S(a))} = ${F(c+' × '+S(a),S(a)+' × '+S(a))} = ${F(c+S(a),a)} = ${t}${S(a)}`))},
+function(){const[a,b]=pick([[2,1],[5,2],[10,3],[3,1],[6,2],[7,2],[11,3]]);const k=a-b*b;const top=`${S(a)} + ${b}`,topm=`${S(a)} ${MI} ${b}`;const res=k===1?top:F(top,k);
+ return mk(2,`Rationalize the denominator of ${M(F(1,S(a)+' '+MI+' '+b))}.`,M(res),[M(k===1?topm:F(topm,k)),M(F(top,a+b*b)),M(k===1?F(top,2):top)],
+ [`Multiply the numerator and the denominator by the <b>conjugate</b> of the denominator: ${M(S(a)+' + '+b)}.`,`In the denominator use ${M('('+V('a')+' '+MI+' '+V('b')+')('+V('a')+' + '+V('b')+') = '+pw(V('a'),2)+' '+MI+' '+pw(V('b'),2))}.`],
+ M(`${F(1,S(a)+' '+MI+' '+b)} = ${F(top,`(${topm})(${top})`)} = ${F(top,a+' '+MI+' '+b*b)} = ${res}`))},
+function(){const[a,b]=pick([[3,1],[6,2],[7,2],[11,3],[11,1],[13,3]]);const k=a-b*b;const t=ri(1,3),c=k*t;const ra=t===1?S(a):t+S(a);const res=`${ra} + ${t*b}`;const den=S(a)+' '+MI+' '+b;
+ return mk(3,`Let ${M('A = '+F(c,den))}. Write ${M('A')} in the form ${M(V('a')+S(a)+' + '+V('b'))}, where ${M(V('a'))} and ${M(V('b'))} are integers.`,M('A = '+res),[M(`A = ${ra} ${MI} ${t*b}`),M(`A = ${c}${S(a)} + ${c*b}`),M('A = '+F(S(a)+' + '+b,t))],
+ [`Multiply the numerator and the denominator by the conjugate ${M(S(a)+' + '+b)}.`,`The denominator becomes ${M(a+' '+MI+' '+b*b+' = '+k)}. Then divide each term of the numerator by ${k}.`],
+ M(`A = ${F(c+'('+S(a)+' + '+b+')',`(${den})(${S(a)} + ${b})`)} = ${F(c+'('+S(a)+' + '+b+')',k)} = ${t===1?'':t}(${S(a)} + ${b}) = ${res}`))},
+function(){const p=ri(1,3),q=pick([2,3,5]),r=ri(1,4);const A=p*p*q+r*r,B=2*p*r;const L=(p===1?'':p)+S(q);const ex=`(${L} ${MI} ${r})<sup>2</sup>`;
+ return mk(2,`Expand and reduce ${M(ex)}.`,M(`${A} ${MI} ${B}${S(q)}`),[M(neg(p*p*q-r*r)),M(''+A),M(`${A} + ${B}${S(q)}`)],
+ [`Use the remarkable identity ${M('('+V('a')+' '+MI+' '+V('b')+')<sup>2</sup> = '+pw(V('a'),2)+' '+MI+' 2'+V('ab')+' + '+pw(V('b'),2))}.`,`Here ${M(V('a')+' = '+L)} and ${M(V('b')+' = '+r)}. Note: ${M('('+L+')<sup>2</sup> = '+(p*p)+' × '+q+' = '+p*p*q)}.`],
+ M(`${ex} = (${L})<sup>2</sup> ${MI} 2 × ${L} × ${r} + ${r}<sup>2</sup> = ${p*p*q} ${MI} ${B}${S(q)} + ${r*r} = ${A} ${MI} ${B}${S(q)}`))},
+function(){const p=ri(1,3),q=pick([2,3,5]),r=ri(1,3);const A=p*p*q+r*r,B=2*p*r;const L=(p===1?'':p)+S(q);const cor=`${A} ${MI} ${B}${S(q)}`;const ci=ri(0,2);const claim=[cor,neg(p*p*q-r*r),''+A][ci];
+ const qq=`<b>True or false?</b> Justify.<div class="dm">${M(`(${L} ${MI} ${r})<sup>2</sup> = ${claim}`)}</div>`;
+ const sol=M(`(${L} ${MI} ${r})<sup>2</sup> = ${p*p*q} ${MI} ${B}${S(q)} + ${r*r} = ${cor}`)+(ci===0?'<br>So the statement is <b>true</b>.':'<br>So the statement is <b>false</b>. A common mistake is to write (a − b)² = a² − b² and forget the middle term −2ab.');
+ const hints=[`Expand with ${M('('+V('a')+' '+MI+' '+V('b')+')<sup>2</sup> = '+pw(V('a'),2)+' '+MI+' 2'+V('ab')+' + '+pw(V('b'),2))}. Don't forget the middle term!`,`${M('('+L+')<sup>2</sup> = '+p*p*q)}`];
+ if(ci===0)return mkF(3,qq,['True',`False, it equals ${M(`${A} + ${B}${S(q)}`)}`,`False, it equals ${M(neg(p*p*q-r*r))}`],0,hints,sol);
+ return mkF(3,qq,['True',`False, it equals ${M(cor)}`,`False, it equals ${M(`${A} + ${B}${S(q)}`)}`],1,hints,sol)},
+function(){const[a,b]=pick([[2,3],[3,4],[2,5],[3,5],[4,5]]);const n=pick([2,3]),m=pick([1,2,3]);const num=(n%2?-1:1)*a**n*b**m,den=b**n*a**m;const ex=`${par(MI+F(a,b))}<sup>${n}</sup> × ${par(F(b,a))}<sup>${m}</sup>`;const sg=n%2?MI:'';
+ return mk(2,`Calculate and give the result as an <b>irreducible fraction</b>:<div class="dm">${M(ex)}</div>`,M(Q(num,den)),[M(Q(-num,den)),M(Q(den,num)),M(Q(-den,num))],
+ [`Sign first: the exponent ${n} is ${n%2?'odd → the result is negative':'even → the result is positive'}.`,`${M(par(F(V('a'),V('b')))+'<sup>'+V('n')+'</sup> = '+F(pw(V('a'),V('n')),pw(V('b'),V('n'))))}. Multiply, then simplify by common factors.`],
+ M(`${ex} = ${sg}${F(pw(a,n),pw(b,n))} × ${F(pw(b,m),pw(a,m))} = ${sg}${F(a**n*b**m,b**n*a**m)} = ${Q(num,den)}`))}
+];
+const W1=function(){const p=ri(2,3),q=pick([2,3,5]),r=ri(1,3);const A=p*p*q+r*r,B=2*p*r;const L=p+S(q);const per=4*p;
+ const val=A-B*Math.sqrt(q);
+ return{ctx:`A square tile has a side of length ${M(`(${L} ${MI} ${r})`)} dm. Lina wants to know its perimeter and its area.`,parts:[
+ mk(1,'What is the perimeter of the tile?',M(`${per}${S(q)} ${MI} ${4*r} dm`),[M(`${per}${S(q)} + ${4*r} dm`),M(`${2*p}${S(q)} ${MI} ${2*r} dm`),M(`${A} ${MI} ${B}${S(q)} dm`)],[`Perimeter of a square = 4 × side.`,`Distribute: ${M('4('+L+' '+MI+' '+r+')')}.`],M(`Perimeter = 4(${L} ${MI} ${r}) = ${per}${S(q)} ${MI} ${4*r} dm`)),
+ mk(2,'What is the exact area of the tile?',M(`${A} ${MI} ${B}${S(q)} dm<sup>2</sup>`),[M(`${p*p*q-r*r} dm<sup>2</sup>`),M(`${A} + ${B}${S(q)} dm<sup>2</sup>`),M(`${p*p*q+r*r} dm<sup>2</sup>`)],[`Area of a square = side<sup>2</sup>.`,`Use ${M('('+V('a')+' '+MI+' '+V('b')+')<sup>2</sup> = '+pw(V('a'),2)+' '+MI+' 2'+V('ab')+' + '+pw(V('b'),2))}.`],M(`Area = (${L} ${MI} ${r})<sup>2</sup> = ${p*p*q} ${MI} ${B}${S(q)} + ${r*r} = ${A} ${MI} ${B}${S(q)} dm<sup>2</sup>`)),
+ mk(3,`Is the area greater than ${Math.floor(val)} dm² ? (Use ${M(S(q)+' ≈ '+({2:1.414,3:1.732,5:2.236})[q])}.)`,`Yes, the area ≈ ${fmt(Math.round(val*100)/100)} dm²`,[`No, the area ≈ ${fmt(Math.round((val-1)*100)/100)} dm²`,`No, the area ≈ ${fmt(Math.round((A+B*Math.sqrt(q))*100)/100)} dm²`,`Yes, the area ≈ ${fmt(p*p*q-r*r)} dm²`],[`Replace ${M(S(q))} by its approximate value in the exact area.`],M(`${A} ${MI} ${B} × ${({2:1.414,3:1.732,5:2.236})[q]} ≈ ${fmt(Math.round((A-B*({2:1.414,3:1.732,5:2.236})[q])*100)/100)}`)+` dm², which is greater than ${Math.floor(val)} dm².`)
+ ]}};
+
+/* =====================================================================
+   OBJECTIVE 2 — m√3 form & scientific notation
+   ===================================================================== */
+const t3=(k,c)=>k===1?S(c):S(k*k*c);
+const G2=[
+function(){const c=pick([2,3,5]);const k1=ri(1,4),k2=ri(2,5);const m=k1+k2;
+ return mk(1,`Write ${M(t3(k1,c)+' + '+t3(k2,c))} in the form ${M(V('m')+S(c))}.`,M(m+S(c)),[M(S(k1*k1*c+k2*k2*c)),M(k1*k2+S(c)),M(m+S(2*c))],
+ [`Simplify each radical first: find a perfect square in ${k2*k2*c}.`,`${M(S(k2*k2*c)+' = '+k2+S(c))}. Now add like terms, as in ${M('2'+V('a')+' + 3'+V('a')+' = 5'+V('a'))}.`],
+ M(`${t3(k1,c)} + ${t3(k2,c)} = ${k1===1?'':k1}${S(c)} + ${k2}${S(c)} = ${m}${S(c)}`))},
+function(){let k1,k2,k3,m;do{k1=ri(2,6);k2=ri(2,6);k3=ri(1,5);m=k1-k2+k3}while(m<1||k1===k2);
+ const ex=`${S(k1*k1*3)} ${MI} ${S(k2*k2*3)} + ${t3(k3,3)}`;const res=m===1?S(3):m+S(3);
+ return mk(2,`Let ${M('P = '+ex)}. Write ${M('P')} in the form ${M(V('m')+S(3))}, where ${M(V('m'))} is a natural number.`,M('P = '+res),[M('P = '+(k1+k2+k3)+S(3)),M('P = '+(m+1)+S(3)),M('P = '+S(3*Math.abs(k1*k1-k2*k2+k3*k3)))],
+ [`Decompose: ${k1*k1*3} = ${k1*k1} × 3, ${k2*k2*3} = ${k2*k2} × 3 …`,`Each radical becomes a multiple of ${M(S(3))}. Then add and subtract the coefficients.`],
+ M(`P = ${k1}${S(3)} ${MI} ${k2}${S(3)} + ${k3===1?'':k3}${S(3)} = (${k1} ${MI} ${k2} + ${k3})${S(3)} = ${res}`))},
+function(){const c=pick([2,3,5]);let al,k1,k2,be,k3,m;do{al=ri(2,3);k1=ri(2,4);k2=ri(2,6);be=ri(1,2);k3=ri(2,5);m=al*k1-k2+be*k3}while(m<1||m>25);
+ const ex=`${al}${S(k1*k1*c)} ${MI} ${S(k2*k2*c)} + ${be===1?'':be}${S(k3*k3*c)}`;
+ return mk(3,`Write ${M('B = '+ex)} in the form ${M(V('m')+S(c))}.`,M('B = '+m+S(c)),[M('B = '+(al*k1+k2+be*k3)+S(c)),M('B = '+(k1-k2+k3>0?k1-k2+k3:m+2)+S(c)),M('B = '+(m+al)+S(c))],
+ [`Simplify each radical: ${M(S(k1*k1*c)+' = '+k1+S(c))}, then multiply by the coefficient ${al}.`,`${M(al+S(k1*k1*c)+' = '+al+' × '+k1+S(c)+' = '+al*k1+S(c))}`],
+ M(`B = ${al} × ${k1}${S(c)} ${MI} ${k2}${S(c)} + ${be===1?'':be+' × '}${k3}${S(c)} = ${al*k1}${S(c)} ${MI} ${k2}${S(c)} + ${be*k3}${S(c)} = ${m}${S(c)}`))},
+function(){const d1=ri(1,9),d2=ri(1,9),e=-ri(3,6);const m=d1+d2/10;const dec=smallDec(''+d1+d2,e);
+ return mk(1,`Which is the <b>scientific notation</b> of ${M(dec)} ?`,M(sci(m,e)),[M(sci(m,e+1)),M(sci(m,-e)),M(`${d1}${d2} × ${ten(e-1)}`)],
+ [`Scientific notation: ${M(V('a')+' × '+pw('10',V('n')))} with ${M('1 ≤ '+V('a')+' &lt; 10')}. Here ${M(V('a')+' = '+fmt(m))}.`,`Count how many places the decimal point moves to the <b>right</b> to reach ${fmt(m)}. Moving right ⇒ negative exponent.`],
+ `${M(dec+' = '+sci(m,e))}: the point moves ${-e} places to the right, so the exponent is ${M(neg(e))}.<br>Note: ${M(d1+''+d2+' × '+ten(e-1))} has the same value but is <b>not</b> scientific notation because ${d1}${d2} ≥ 10.`)},
+function(){const d1=ri(1,9),d2=ri(1,9),e0=-ri(3,5);let n;do{n=ri(4,8)}while(n+e0===0);const m=d1+d2/10;const dec=smallDec(''+d1+d2,e0);
+ return mk(2,`Write ${M(dec+' × '+ten(n))} in scientific notation.`,M(sci(m,e0+n)),[M(sci(m,e0-n)),M(sci(m,n)),M(`${d1}${d2} × ${ten(e0+n-1)}`)],
+ [`First write ${M(dec)} in scientific notation.`,`${M(dec+' = '+sci(m,e0))}. Then use ${M(pw('10',V('a'))+' × '+pw('10',V('b'))+' = '+pw('10',V('a')+' + '+V('b')))}.`],
+ M(`${dec} × ${ten(n)} = ${fmt(m)} × ${ten(e0)} × ${ten(n)} = ${fmt(m)} × ${pw('10',neg(e0)+' + '+n)} = ${sci(m,e0+n)}`))},
+function(){let a,b;do{a=ri(2,9);b=ri(2,9)}while(a*b<10);const p=ri(2,6),q=-ri(3,8);const pr=a*b,m=pr/10,E=p+q+1;
+ const ex=`(${a} × ${ten(p)}) × (${b} × ${ten(q)})`;
+ return mk(2,`Give the result in scientific notation:<div class="dm">${M(ex)}</div>`,M(sci(m,E)),[M(`${pr} × ${ten(p+q)}`),M(sci(m,p+q)),M(sci(m,p-q+1))],
+ [`Multiply the decimal parts together and the powers of 10 together.`,`${a} × ${b} = ${pr} = ${fmt(m)} × 10. Don't forget this extra 10!`],
+ M(`${ex} = ${pr} × ${pw('10',p+' + ('+neg(q)+')')} = ${pr} × ${ten(p+q)} = ${fmt(m)} × 10 × ${ten(p+q)} = ${sci(m,E)}`))},
+function(){const ctx=pick([['A human cell','diameter'],['A bacterium','length'],['A grain of pollen','diameter']]);const m=pick([1.2,1.5,2,2.5,3,4]),e=pick([5,6]);let f;do{f=ri(2,4)}while(m*f>=10);const L=fmt(m*f);const ms=String(m).replace('.','');const dec=smallDec(ms,-e);
+ return mk(3,`${ctx[0]} has a ${ctx[1]} of about ${M(dec)} m. How many of them, placed side by side, are needed to cover a length of ${M(L)} cm? Give the answer in scientific notation.`,M(sci(f,e-2)),[M(sci(f,e)),M(sci(f,2-e)),M(sci(f,e-3))],
+ [`Use the same unit! ${M('1 cm = '+ten(-2)+' m')}, so ${L} cm = ${M(L+' × '+ten(-2))} m.`,`Number of objects = total length ÷ length of one object. ${M(F(pw('10',V('a')),pw('10',V('b')))+' = '+pw('10',V('a')+' '+MI+' '+V('b')))}.`],
+ M(`${dec} m = ${sci(m,-e)} m; ${L} cm = ${L} × ${ten(-2)} m.`)+'<br>'+M(`N = ${F(L+' × '+ten(-2),fmt(m)+' × '+ten(-e))} = ${F(L,fmt(m))} × ${pw('10',MI+'2 + '+e)} = ${sci(f,e-2)}`))}
+];
+const W2=function(){const m=pick([1.2,1.5,2.5,3,4]),e=pick([5,6]);let f;do{f=ri(2,4)}while(m*f>=10);const L=fmt(m*f);const ms=String(m).replace('.','');const dec=smallDec(ms,-e);
+ return{ctx:`A red blood cell has a diameter of about ${M(dec)} m. A biology teacher draws cells side by side on a strip of length ${M(L)} cm.`,parts:[
+ mk(1,'Write the diameter of a cell in scientific notation.',M(sci(m,-e)+' m'),[M(sci(m,e)+' m'),M(sci(m,-e+1)+' m'),M(ms+' × '+ten(-e-1)+' m')],['Move the decimal point to the right until you get a number between 1 and 10.','Count the moves: that number becomes the negative exponent.'],M(`${dec} = ${sci(m,-e)}`)),
+ mk(1,`Convert ${M(L)} cm into metres.`,M(L+' × '+ten(-2)+' m'),[M(L+' × '+ten(2)+' m'),M(L+' × '+ten(-3)+' m'),M(L+' × '+ten(-1)+' m')],['1 m = 100 cm.','So 1 cm = 0.01 m = 10⁻² m.'],M(`${L} cm = ${L} × 0.01 m = ${L} × ${ten(-2)} m`)),
+ mk(2,'How many cells fit on the strip? (scientific notation)',M(sci(f,e-2)),[M(sci(f,e)),M(sci(f,2-e)),M(sci(m*f,e-2))],['Divide the length of the strip by the diameter of one cell.',`${M(F(L,fmt(m))+' = '+f)} and subtract the exponents.`],M(`N = ${F(L+' × '+ten(-2),sci(m,-e))} = ${f} × ${pw('10',MI+'2 + '+e)} = ${sci(f,e-2)}`))
+ ]}};
+
+/* =====================================================================
+   OBJECTIVE 3 — proportionality
+   ===================================================================== */
+const CTX=[
+ {who:'Karim rides his bicycle at a constant speed.',x:'t',y:'d',xn:'time',yn:'distance',xu:'min',yu:'km',kn:'his speed in kilometres per minute',ks:[[2,5],[1,2],[3,5],[1,4],[3,10],[1,5]]},
+ {who:'A tap fills a tank at a constant rate.',x:'t',y:'V',xn:'time',yn:'volume',xu:'min',yu:'L',kn:'the volume of water flowing per minute',ks:[[3,2],[5,2],[2,1],[4,1],[6,1]]},
+ {who:'A shop sells cheese; the price depends on the mass bought.',x:'m',y:'P',xn:'mass',yn:'price',xu:'kg',yu:'$',kn:'the price of one kilogram',ks:[[6,1],[8,1],[12,1],[15,2],[9,2]]}];
+function c3(){const c=pick(CTX);const[p,q]=pick(c.ks);return{c,p,q,k:p/q}}
+const G3=[
+function(){const{c,p,q}=c3();const ok='Its graph is a straight line passing through the origin O.';
+ return mk(1,`${c.who} The graph shows ${M(V(c.y))} (in ${c.yu}) in terms of ${M(V(c.x))} (in ${c.xu}).${gGraph(p,q,c.x,c.y,c.xu,c.yu)}Why is ${M(V(c.y))} proportional to ${M(V(c.x))} ?`,ok,['Its graph is a straight line.',`${c.yn[0].toUpperCase()+c.yn.slice(1)} increases when ${c.xn} increases.`,`Its graph passes through the point (${fmt(q)} ; ${fmt(p)}).`],
+ ['A proportional relation has an equation of the form y = kx. What is y when x = 0?','Being a straight line is not enough: the line must also pass through a special point.'],
+ `The representative graph is a <b>straight line passing through the origin</b>, so ${M(V(c.y))} is proportional to ${M(V(c.x))}. (A straight line that does not pass through O is not a proportional relation.)`)},
+function(){const{c,p,q,k}=c3();const j=ri(2,5);const cols=[q,j*q,(j+2)*q];const hide=ri(1,2);const tb=`<table class="tb"><tr><th>${V(c.x)} (${c.xu})</th>${cols.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr><tr><th>${V(c.y)} (${c.yu})</th>${cols.map((v,i)=>`<td>${i===hide?'?':fmt(k*v)}</td>`).join('')}</tr></table>`;const ans=k*cols[hide];
+ return mk(1,`This is a proportionality table. Find the missing number.${tb}`,M(fmt(ans)),[M(fmt(ans+p)),M(fmt(cols[hide]/k)),M(fmt(ans*2))],
+ [`Find the coefficient: divide a known ${M(V(c.y))} by its ${M(V(c.x))}: ${M(F(fmt(p),fmt(q)))}.`,`Missing number = ${M('k × '+fmt(cols[hide]))}.`],
+ M(`k = ${F(fmt(p),fmt(q))} = ${fmt(k)}; missing number = ${fmt(k)} × ${fmt(cols[hide])} = ${fmt(ans)}`))},
+function(){const{c,k}=c3();const kk=fmt(k);
+ return mk(1,`${c.who} The coefficient of proportionality is ${M('k = '+kk)}. Which relation expresses ${M(V(c.y))} in terms of ${M(V(c.x))} ?`,M(`${V(c.y)} = ${kk}${V(c.x)}`),[M(`${V(c.x)} = ${kk}${V(c.y)}`),M(`${V(c.y)} = ${V(c.x)} + ${kk}`),M(`${V(c.y)} = ${F(V(c.x),kk)}`)],
+ ['A proportional relation is always written y = kx.','Replace k by its value.'],M(`${V(c.y)} = k${V(c.x)} = ${kk}${V(c.x)}`))},
+function(){const{c,p,q,k}=c3();const j=ri(2,4);let cols=[q,j*q,(j+1)*q];const prop=Math.random()<.5;let ys=cols.map(v=>k*v);if(!prop)ys[2]=ys[2]+p;
+ const tb=`<table class="tb"><tr><th>${V(c.x)}</th>${cols.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr><tr><th>${V(c.y)}</th>${ys.map(v=>`<td>${fmt(v)}</td>`).join('')}</tr></table>`;
+ const r=ys.map((y,i)=>F(fmt(y),fmt(cols[i]))+' = '+fmt(y/cols[i])).join(' ; ');
+ const opts=prop?[`Yes, ${M('k = '+fmt(k))}`,'No, the quotients are not equal.',`Yes, ${M('k = '+fmt(q/p))}`,`Yes, because ${M(V(c.y))} increases.`]:['No, the quotients are not equal.',`Yes, ${M('k = '+fmt(k))}`,`Yes, ${M('k = '+fmt(q/p))}`,`Yes, because ${M(V(c.y))} increases.`];
+ return mk(2,`Rana says: “This table is a proportionality table.” Is she right?${tb}`,opts[0],opts.slice(1),
+ [`Compute the quotient ${M(F(V('y'),V('x')))} for <b>each</b> column.`,'If all the quotients are equal, the table is proportional and the common quotient is k.'],
+ M(r)+'<br>'+(prop?`All quotients are equal, so the table is proportional with k = ${fmt(k)}.`:'The quotients are not all equal, so the table is <b>not</b> proportional: Rana is wrong.'))},
+function(){const{c,p,q,k}=c3();
+ return mk(2,`${c.who}${gGraph(p,q,c.x,c.y,c.xu,c.yu)}Find the coefficient of proportionality ${M('k')} and its meaning.`,`${M('k = '+fmt(k))}: it is ${c.kn}.`,[`${M('k = '+fmt(q/p))}: it is ${c.kn}.`,`${M('k = '+fmt(p))}: it is the ${c.yn} at the start.`,`${M('k = '+fmt(k))}: it is the total ${c.yn}.`],
+ [`Read a point on the line, for example (${fmt(q)} ; ${fmt(p)}).`,`${M('k = '+F(V('y'),V('x')))} — and the unit of k is ${c.yu} per ${c.xu}.`],
+ M(`k = ${F(fmt(p),fmt(q))} = ${fmt(k)}`)+` ${c.yu} per ${c.xu}: ${c.kn}.`)},
+function(){const{c,p,q,k}=c3();const N=ri(7,12);const D=p*N;const T=q*N;
+ return mk(2,`${c.who} We have ${M(`${V(c.y)} = ${fmt(k)}${V(c.x)}`)}. Find ${M(V(c.x))} when ${M(V(c.y))} = ${fmt(D)} ${c.yu}.`,M(`${fmt(T)} ${c.xu}`),[M(`${fmt(D*k)} ${c.xu}`),M(`${fmt(D+k)} ${c.xu}`),M(`${fmt(T/2)} ${c.xu}`)],
+ [`Replace ${M(V(c.y))} by ${fmt(D)}: ${M(fmt(D)+' = '+fmt(k)+V(c.x))}.`,`To find ${M(V(c.x))}, divide both sides by ${fmt(k)}.`],
+ M(`${fmt(D)} = ${fmt(k)}${V(c.x)} ⇒ ${V(c.x)} = ${F(fmt(D),fmt(k))} = ${fmt(T)}`)+` ${c.xu}`)},
+function(){const[a,b,cc,res]=pick([[2,6,3,F('3'+S(2),2)],[3,2,6,F('2'+S(3),3)],[2,10,5,F('5'+S(2),2)],[4,6,2,F(S(3),2)],[3,15,5,F('5'+S(3),3)]]);const w=[[2,6,3,[F(S(18),4),S(3),'3'+S(2)]],[3,2,6,[S(12),F(S(3),3),'2'+S(3)]],[2,10,5,[S(50),F(S(2),2),'5'+S(2)]],[4,6,2,[S(12),'2'+S(3),F(S(3),4)]],[3,15,5,[S(75),F(S(3),3),'5'+S(3)]]].find(z=>z[0]===a&&z[1]===b)[3];
+ const tb=`<table class="tb"><tr><td>${M(''+a)}</td><td>${M(S(b))}</td></tr><tr><td>${M(S(cc))}</td><td>${M(V('x'))}</td></tr></table>`;
+ return mk(3,`<b>Official-exam style.</b> In the proportionality table below, calculate ${M(V('x'))} and give the answer with a rational denominator.${tb}`,M('x = '+res),w.map(z=>M('x = '+z)),
+ [`In a proportionality table, the cross products are equal: ${M(a+' × '+V('x')+' = '+S(b)+' × '+S(cc))}.`,`${M(S(b)+' × '+S(cc)+' = '+S(b*cc))}; simplify the radical, then divide by ${a}.`],
+ M(`${a}${V('x')} = ${S(b)} × ${S(cc)} = ${S(b*cc)} ⇒ ${V('x')} = ${F(S(b*cc),a)} = ${res}`))},
+function(){const order=shuffle([0,1,2,3]);
+ return mk(3,'Which graph represents a <b>proportional</b> relation?',miniG(0),[miniG(1),miniG(2),miniG(3)],['Proportional ⇒ y = kx: a straight line…','…passing through the origin O.'],'Only the straight line passing through the origin represents a proportional relation. The second line does not pass through O; the curve and the broken line are not straight lines.')}
+];
+const W3=function(){const[p,q]=pick([[2,5],[1,2],[3,5],[1,4],[3,10]]);const k=p/q;const N=ri(7,12);const D=p*N,T=q*N;
+ const tb=`<table class="tb"><tr><th>${V('t')} (min)</th><td>${fmt(q)}</td><td>${fmt(3*q)}</td><td>?</td></tr><tr><th>${V('d')} (km)</th><td>?</td><td>${fmt(3*p)}</td><td>${fmt(5*p)}</td></tr></table>`;
+ return{ctx:`Karim rides his bicycle at a constant speed. The graph shows the distance ${M(V('d'))} (in km) covered in terms of the time ${M(V('t'))} (in min).${gGraph(p,q,'t','d','min','km')}`,parts:[
+ mk(1,`Use the graph to complete the table: ${tb} The missing numbers are:`,`${M(fmt(p))} km and ${M(fmt(5*q))} min`,[`${M(fmt(q))} km and ${M(fmt(5*p))} min`,`${M(fmt(2*p))} km and ${M(fmt(4*q))} min`,`${M(fmt(p))} km and ${M(fmt(6*q))} min`],['Find t = '+fmt(q)+' on the horizontal axis, go up to the line, then read d.',`For d = ${fmt(5*p)}, start from the vertical axis.`],`From the graph: at t = ${fmt(q)} min, d = ${fmt(p)} km; d = ${fmt(5*p)} km is reached at t = ${fmt(5*q)} min.`),
+ mk(2,'What is the coefficient of proportionality and what does it represent?',`${M('k = '+fmt(k))} km/min: Karim's speed`,[`${M('k = '+fmt(q/p))} km/min: Karim's speed`,`${M('k = '+fmt(k))} km: the total distance`,`${M('k = '+fmt(p))} km/min: Karim's speed`],['k = d ÷ t for any point of the line.','Distance ÷ time is a speed.'],M(`k = ${F(fmt(p),fmt(q))} = ${fmt(k)}`)+' km per minute, which is Karim’s speed.'),
+ mk(2,`How long does Karim need to cover ${fmt(D)} km?`,M(`${fmt(T)} min`),[M(`${fmt(D*k)} min`),M(`${fmt(D/2)} min`),M(`${fmt(T+q)} min`)],[`Use d = ${fmt(k)}t and replace d by ${fmt(D)}.`,`t = ${fmt(D)} ÷ ${fmt(k)}.`],M(`${fmt(D)} = ${fmt(k)}${V('t')} ⇒ ${V('t')} = ${F(fmt(D),fmt(k))} = ${fmt(T)} min`))
+ ]}};
+
+/* =====================================================================
+   OBJECTIVE 4 — factorizing, product equations, rational expressions
+   ===================================================================== */
+
+const Eh=({a,b,c,d})=>`E(${X}) = (${lin(a,b)})<sup>2</sup> ${MI} (${lin(a,b)})(${lin(c,d)})`;
+const Fh=({a,b})=>`F(${X}) = ${poly([[a*a,X+'<sup>2</sup>'],[-b*b,'']])}`;
+const G4=[];
+const W4=0;
+
+/* =====================================================================
+   OBJECTIVE 5 — tangents, Pythagoras, areas, right trapezoid, concyclic points
+   ===================================================================== */
+
+const intro5=(r,h)=>`Let (C) be a circle of centre O and radius ${r} cm, and P a point such that OP = ${h} cm. From P, the two tangents to (C) touch (C) at T and S.`;
+const G5=[];
+const W5=0;
+
+/* =====================================================================
+   OBJECTIVES DATA (discover, tips, steppers, animations)
+   ===================================================================== */
+const OBJ=[
+{t:'Fractions, powers, radicals & identities',s:'Calculate with fractions, powers and radicals; rationalize a denominator; use remarkable identities.',G:G1,W:W1,anim:'identity',
+ disc:[
+ {q:`Calculate ${M('('+MI+'2)<sup>2</sup>')} and ${M('('+MI+'2)<sup>3</sup>')}. What do you notice about the sign?`,ch:['Both are positive.',`${M('('+MI+'2)<sup>2</sup> = 4')} is positive and ${M('('+MI+'2)<sup>3</sup> = '+MI+'8')} is negative.`,'Both are negative.'],a:1,h:`${M('('+MI+'2)<sup>2</sup> = ('+MI+'2) × ('+MI+'2)')}`,e:'An <b>even</b> number of negative factors gives a positive result; an <b>odd</b> number gives a negative result.'},
+ {q:`Is ${M(S(48))} equal to ${M('4'+S(3))} ? (Think: 48 = 16 × 3.)`,ch:['Yes','No'],a:0,h:`${M(S('16 × 3')+' = '+S(16)+' × '+S(3))}`,e:M(`${S(48)} = ${S('16 × 3')} = ${S(16)} × ${S(3)} = 4${S(3)}`)+'. To simplify a radical, look for a perfect square factor.'},
+ {q:`Calculate ${M('('+S(5)+' '+MI+' 2)('+S(5)+' + 2)')}. Is the result a radical?`,ch:['5 − 2√5 (radical)','1 (no radical!)','9'],a:1,h:`${M('('+V('a')+' '+MI+' '+V('b')+')('+V('a')+' + '+V('b')+') = '+pw(V('a'),2)+' '+MI+' '+pw(V('b'),2))}`,e:M(`(${S(5)} ${MI} 2)(${S(5)} + 2) = 5 ${MI} 4 = 1`)+'. Multiplying by the <b>conjugate</b> removes the radical: this is how we rationalize a denominator.'},
+ {q:`Which is the correct expansion of ${M('('+V('a')+' '+MI+' '+V('b')+')<sup>2</sup>')} ?`,ch:[M(pw(V('a'),2)+' '+MI+' '+pw(V('b'),2)),M(pw(V('a'),2)+' '+MI+' 2'+V('ab')+' + '+pw(V('b'),2)),M(pw(V('a'),2)+' + '+pw(V('b'),2))],a:1,h:`Try with numbers: (5 − 2)² = 9. Which formula gives 9?`,e:`(5 − 2)² = 9 and 25 − 20 + 4 = 9 ✔. Watch the animation to see why the middle term 2ab appears.`}],
+ tips:['Write <b>every step</b>; in the official exam the final answer alone does not get full marks.','Always give fractions in <b>irreducible</b> form.','To rationalize, multiply numerator and denominator by the <b>conjugate</b>.','True/False questions: “False” must be justified by a calculation.'],
+ steps:[['Rationalize the denominator of '+M(F(1,S(7)+' '+MI+' 2')),[M(`${F(1,S(7)+' '+MI+' 2')} = ${F('1 × ('+S(7)+' + 2)','('+S(7)+' '+MI+' 2)('+S(7)+' + 2)')}`)+' &nbsp;← multiply by the conjugate',M(`= ${F(S(7)+' + 2',par(S(7))+'<sup>2</sup> '+MI+' 2<sup>2</sup>')}`)+' &nbsp;← identity (a − b)(a + b)',M(`= ${F(S(7)+' + 2','7 '+MI+' 4')} = ${F(S(7)+' + 2',3)}`)+' ✔']],
+  ['Expand '+M('(2'+S(5)+' '+MI+' 3)<sup>2</sup>'),[M(`(2${S(5)} ${MI} 3)<sup>2</sup> = (2${S(5)})<sup>2</sup> ${MI} 2 × 2${S(5)} × 3 + 3<sup>2</sup>`),M(`= 4 × 5 ${MI} 12${S(5)} + 9`),M(`= 29 ${MI} 12${S(5)}`)+' ✔']]]},
+{t:'The form m√3 & scientific notation',s:'Write numbers in the form m√3 and in scientific notation.',G:G2,W:W2,anim:'hop',
+ disc:[
+ {q:`Ali has ${M(S(3)+' + '+S(3)+' + '+S(3))}. What is it equal to?`,ch:[M('3'+S(3)),M(S(9)),M(S(27)+' only')],a:0,h:'Think of √3 as an object: 1 apple + 1 apple + 1 apple = ?',e:`Like 3 apples: ${M(S(3)+' + '+S(3)+' + '+S(3)+' = 3'+S(3))}. (It is also equal to ${M(S(27))} — check: ${M(S(27)+' = '+S('9 × 3')+' = 3'+S(3))}!)`},
+ {q:`${M(S(27)+' = '+S('9 × 3'))}. So ${M(S(27))} = ?`,ch:[M('9'+S(3)),M('3'+S(3)),M('3'+S(9))],a:1,h:`${M(S(9)+' = 3')}`,e:M(`${S(27)} = ${S(9)} × ${S(3)} = 3${S(3)}`)},
+ {q:`${M('0.0045')}: move the decimal point to get 4.5. How many places, and in which direction?`,ch:['3 places to the right → '+M(ten(-3)),'3 places to the left → '+M(ten(3)),'2 places to the right → '+M(ten(-2))],a:0,h:'0.0045 → 0.045 → 0.45 → 4.5',e:M(`0.0045 = 4.5 × ${ten(-3)}`)+'. Moving the point to the right gives a <b>negative</b> exponent.'},
+ {q:`Is ${M('45 × '+ten(-4))} written in scientific notation?`,ch:['Yes','No'],a:1,h:`Scientific notation: ${M(V('a')+' × '+pw('10',V('n')))} with ${M('1 ≤ '+V('a')+' &lt; 10')}.`,e:`No, because 45 ≥ 10. Correct form: ${M('45 × '+ten(-4)+' = 4.5 × 10 × '+ten(-4)+' = 4.5 × '+ten(-3))}.`}],
+ tips:['In “write P in the form m√3”, m must be a <b>natural number</b>: check your sign.','Scientific notation: '+M(V('a')+' × '+pw('10',V('n')))+' with '+M('1 ≤ '+V('a')+' &lt; 10')+'.','In word problems, convert to the <b>same unit</b> before dividing (cm → m).','Rules: '+M(pw('10',V('a'))+' × '+pw('10',V('b'))+' = '+pw('10',V('a')+' + '+V('b')))+' and '+M(F(pw('10',V('a')),pw('10',V('b')))+' = '+pw('10',V('a')+' '+MI+' '+V('b')))+'.'],
+ steps:[['Write '+M('P = '+S(75)+' '+MI+' '+S(12)+' + '+S(27))+' in the form m√3',[M(`${S(75)} = ${S('25 × 3')} = 5${S(3)}`),M(`${S(12)} = ${S('4 × 3')} = 2${S(3)}`),M(`${S(27)} = ${S('9 × 3')} = 3${S(3)}`),M(`P = 5${S(3)} ${MI} 2${S(3)} + 3${S(3)} = (5 ${MI} 2 + 3)${S(3)} = 6${S(3)}`)+' ✔']],
+  ['Write '+M('0.000\u200936 × '+ten(8))+' in scientific notation',[M(`0.000\u200936 = 3.6 × ${ten(-4)}`)+' &nbsp;← the point moves 4 places right',M(`0.000\u200936 × ${ten(8)} = 3.6 × ${ten(-4)} × ${ten(8)}`),M(`= 3.6 × ${pw('10',MI+'4 + 8')} = 3.6 × ${ten(4)}`)+' ✔']]]},
+{t:'Proportional (linear) relations',s:'Recognize a proportional relation in a table and on a graph; find the coefficient k and write y = kx.',G:G3,W:W3,anim:'cyclist',
+ disc:[
+ {q:`A cyclist: ${M('t')} = 1, 2, 3 min and ${M('d')} = 0.4, 0.8, 1.2 km. Compute ${M(F(V('d'),V('t')))} for each column. What do you notice?`,ch:['It is always 0.4: the quotient is constant.','It increases each minute.','It is different each time.'],a:0,h:'0.4 ÷ 1 = ?, 0.8 ÷ 2 = ?, 1.2 ÷ 3 = ?',e:'All quotients equal 0.4: the table is proportional and <b>k = 0.4</b>.'},
+ {q:'What does the graph of a proportional relation look like?',ch:['Any straight line.','A straight line passing through the origin O.','A curve.'],a:1,h:'If t = 0, what is d?',e:`${M('y = k'+V('x'))}: when x = 0, y = 0. So the graph is a <b>straight line through the origin</b>.`},
+ {q:`If ${M(V('d')+' = 0.4'+V('t'))}, what is ${M(V('d'))} when ${M(V('t'))} = 10 min?`,ch:['4 km','0.4 km','25 km'],a:0,h:'Replace t by 10.',e:M('d = 0.4 × 10 = 4')+' km.'},
+ {q:`For the cyclist, k = 0.4 km per minute. What does k represent?`,ch:['The total distance.','His speed.','The time of the trip.'],a:1,h:'Look at the unit: km per minute.',e:'A distance divided by a time is a <b>speed</b>: Karim covers 0.4 km every minute.'}],
+ tips:['Justify proportionality with the key sentence: “the graph is a <b>straight line passing through the origin</b>”.','From a table: compute <b>all</b> the quotients y ÷ x and compare them.','Give k with its <b>unit</b> and its meaning (speed, price per kg…).','To find x from y = kx, divide by k.'],
+ steps:[['How long does Karim need to cover 18 km if '+M(V('d')+' = 0.4'+V('t'))+'?',[M(V('d')+' = 18')+' ← replace d',M('18 = 0.4'+V('t')),M(V('t')+' = '+F(18,'0.4')+' = '+F(180,4))+' ← divide by 0.4',M(V('t')+' = 45')+' min ✔']],
+  ['Is this table proportional? '+M(V('x')+': 2, 5, 8')+' and '+M(V('y')+': 3, 7.5, 12'),[M(F(3,2)+' = 1.5'),M(F('7.5',5)+' = 1.5'),M(F(12,8)+' = 1.5'),'All quotients are equal ⇒ proportional, '+M('k = 1.5')+' and '+M(V('y')+' = 1.5'+V('x'))+' ✔']]]},
+{t:'Factorizing, equations & rational expressions',s:'Factorize, solve product equations, and study a rational expression (domain, simplification, equation).',lk:1},
+{t:'Tangents, Pythagoras & the circle',s:'Use the tangent property and Pythagoras’ theorem; calculate areas and perimeters; recognize a right trapezoid; prove that points lie on the same circle.',lk:1}
+];
+
+/* =====================================================================
+   ANIMATIONS
+   ===================================================================== */
+let RAF=null;const stopRAF=()=>{if(RAF){cancelAnimationFrame(RAF);RAF=null}};
+const ANIM={
+identity(el){el.innerHTML=`<h3>Animation: why (a + b)² = a² + 2ab + b²</h3><div class="ctrl"><label>${M('a')} = <input type="range" min="2" max="6" value="4" id="ia"> <b id="iav">4</b></label><label>${M('b')} = <input type="range" min="1" max="4" value="2" id="ib"> <b id="ibv">2</b></label><button class="btn" id="ip">▶ Play</button></div><svg id="is" viewBox="0 0 340 330"></svg><div class="cap" id="ic"></div>`;
+ let st=0,tm=null;const draw=()=>{if(!$('#ia')){clearInterval(tm);return}const a=+$('#ia').value,b=+$('#ib').value;$('#iav').textContent=a;$('#ibv').textContent=b;const u=270/(a+b),A=a*u,B=b*u,o=30;const op=k=>st>=k?1:0;
+  let s=`<rect x="${o}" y="${o}" width="${A+B}" height="${A+B}" fill="#eef2f9" stroke="#14325c" stroke-width="2"/>`;
+  s+=`<g style="transition:opacity .7s" opacity="${op(1)}"><rect x="${o}" y="${o}" width="${A}" height="${A}" fill="#cfe6f7" stroke="#14325c"/><rect x="${o+A}" y="${o}" width="${B}" height="${A}" fill="#fde3bf" stroke="#14325c"/><rect x="${o}" y="${o+A}" width="${A}" height="${B}" fill="#fde3bf" stroke="#14325c"/><rect x="${o+A}" y="${o+A}" width="${B}" height="${B}" fill="#d7f0df" stroke="#14325c"/></g>`;
+  s+=`<g style="transition:opacity .7s" opacity="${op(2)}" font-size="18" text-anchor="middle" font-style="italic"><text x="${o+A/2}" y="${o+A/2+6}">a² = ${a*a}</text><text x="${o+A+B/2}" y="${o+A/2+6}" font-size="14">ab</text><text x="${o+A/2}" y="${o+A+B/2+6}" font-size="14">ab = ${a*b}</text><text x="${o+A+B/2}" y="${o+A+B/2+5}" font-size="13">b²</text></g>`;
+  s+=`<g font-size="14" font-style="italic" text-anchor="middle"><text x="${o+A/2}" y="${o-8}">a</text><text x="${o+A+B/2}" y="${o-8}">b</text><text x="${o-12}" y="${o+A/2}">a</text><text x="${o-12}" y="${o+A+B/2}">b</text></g>`;
+  $('#is').innerHTML=s;const caps=[`A square of side ${M('a + b')} = ${a+b}. Its area is ${M('(a + b)<sup>2</sup> = '+(a+b)*(a+b))}.`,`Cut it into 4 pieces: one square ${M('a × a')}, one square ${M('b × b')} and two rectangles ${M('a × b')}.`,`Add the pieces: ${M(`${a*a} + ${a*b} + ${a*b} + ${b*b} = ${(a+b)**2}`)}.`,`So ${M('(a + b)<sup>2</sup> = '+pw('a',2)+' + 2ab + '+pw('b',2))} ✔ &nbsp; (and the area of the two rectangles is the “middle term” 2ab).`];$('#ic').innerHTML=caps[st]};
+ $('#ia').oninput=$('#ib').oninput=draw;$('#ip').onclick=()=>{clearInterval(tm);st=0;draw();tm=setInterval(()=>{st++;draw();if(st>=3)clearInterval(tm)},1600)};draw()},
+hop(el){el.innerHTML=`<h3>Animation: the hopping decimal point</h3><div class="ctrl"><button class="btn ghost" id="hs">New small number</button><button class="btn ghost" id="hl">New large number</button><button class="btn" id="hp">▶ Play</button></div><div id="hd" class="digits"></div><div class="cap" id="hc"></div>`;
+ let ds,pt,target,dir,tm,mode;const newN=sm=>{clearInterval(tm);mode=sm;const d1=ri(1,9),d2=ri(1,9);if(sm){const z=ri(2,5);ds='0'+'0'.repeat(z)+d1+d2;pt=1;target=z+2}else{const z=ri(3,6);ds=''+d1+d2+'0'.repeat(z);pt=ds.length;target=1}render(0)};
+ const render=j=>{if(!$('#hd')){clearInterval(tm);return}let h='';const first=ds.search(/[1-9]/);for(let i=0;i<ds.length;i++){if(i===pt)h+=`<span class="pt" style="animation:${j?'hop .45s ease':'none'}">.</span>`;const fade=(i<first&&i<pt-1)||(!mode&&i>=pt&&ds.slice(i).match(/^0+$/));h+=`<span class="dg ${fade?'fade':''}">${ds[i]}</span>`}if(pt===ds.length)h+=`<span class="pt">.</span>`;$('#hd').innerHTML=h;
+  const e=mode?-j:j;const mant=ds.slice(0,pt).replace(/^0+(?=\d)/,'')+(pt<ds.length?'.'+ds.slice(pt):'');const mm=fmt(parseFloat(mant));const orig=mode?smallDec(ds.slice(ds.search(/[1-9]/)),-(target-1)):bigInt(ds);
+  $('#hc').innerHTML=j===0?`Start: ${M(orig)}. Press ▶ Play and count the hops of the point.`:`${j} hop${j>1?'s':''} to the ${mode?'right':'left'} ⇒ ${M(orig+' = '+mm+' × '+ten(e))}${pt===target?' &nbsp;✔ <b>scientific notation</b> (1 ≤ '+mm+' &lt; 10)':''}`};
+ $('#hs').onclick=()=>newN(true);$('#hl').onclick=()=>newN(false);$('#hp').onclick=()=>{clearInterval(tm);const start=mode?1:ds.length;pt=start;let j=0;render(0);tm=setInterval(()=>{j++;pt+=mode?1:-1;render(j);if(pt===target)clearInterval(tm)},800)};newN(true)},
+cyclist(el){const ks=[[1,5],[1,4],[2,5],[1,2],[3,5]];el.innerHTML=`<h3>Animation: Karim rides at a constant speed</h3><div class="ctrl"><label>Speed ${M('k')} = <select id="ck">${ks.map(([p,q],i)=>`<option value="${i}" ${i===2?'selected':''}>${fmt(p/q)} km/min</option>`).join('')}</select></label><button class="btn" id="cp">▶ Ride</button></div><svg id="cr" viewBox="0 0 340 60"></svg><div id="cg"></div><div class="cap" id="cc"></div><div id="ct"></div>`;
+ const W=340,H=240,L=44,B=32,T=20,R=20,tmax=30;let k,dmax;
+ const setup=()=>{stopRAF();k=ks[+$('#ck').value][0]/ks[+$('#ck').value][1];dmax=Math.ceil(k*tmax/2)*2;draw(0)};
+ const draw=t=>{if(!$('#cg')){stopRAF();return}const d=k*t;const sx=(W-L-R)/tmax,sy=(H-T-B)/dmax;const Xc=v=>L+v*sx,Yc=v=>H-B-v*sy;
+  let g=`<svg viewBox="0 0 ${W} ${H}">`;for(let i=5;i<=30;i+=5)g+=`<line x1="${Xc(i)}" y1="${Yc(0)}" x2="${Xc(i)}" y2="${Yc(dmax)}" class="gl"/><text x="${Xc(i)}" y="${H-B+14}" class="tk" text-anchor="middle">${i}</text>`;const ys=dmax<=8?1:2;for(let j=ys;j<=dmax;j+=ys)g+=`<line x1="${Xc(0)}" y1="${Yc(j)}" x2="${Xc(30)}" y2="${Yc(j)}" class="gl"/><text x="${L-5}" y="${Yc(j)+4}" class="tk" text-anchor="end">${j}</text>`;
+  g+=`<line x1="${L}" y1="${Yc(0)}" x2="${W-6}" y2="${Yc(0)}" class="ax"/><line x1="${L}" y1="${Yc(0)}" x2="${L}" y2="6" class="ax"/><text x="${L+5}" y="14" font-size="12" font-style="italic">d (km)</text><text x="${W-8}" y="${H-4}" font-size="12" text-anchor="end" font-style="italic">t (min)</text><text x="${L-12}" y="${Yc(0)+13}" font-size="11">O</text>`;
+  g+=`<line x1="${Xc(0)}" y1="${Yc(0)}" x2="${Xc(t)}" y2="${Yc(d)}" class="ln"/><line x1="${Xc(t)}" y1="${Yc(d)}" x2="${Xc(t)}" y2="${Yc(0)}" stroke="#f2a541" stroke-dasharray="4 3"/><line x1="${Xc(t)}" y1="${Yc(d)}" x2="${Xc(0)}" y2="${Yc(d)}" stroke="#f2a541" stroke-dasharray="4 3"/><circle cx="${Xc(t)}" cy="${Yc(d)}" r="5" fill="#d64545"/></svg>`;
+  $('#cg').innerHTML=g;const bx=20+d/dmax*290;$('#cr').innerHTML=`<rect x="0" y="40" width="340" height="14" fill="#9aa5b8"/><line x1="0" y1="47" x2="340" y2="47" stroke="#fff" stroke-dasharray="12 10" stroke-width="2"/><g transform="translate(${bx},36)"><text transform="scale(-1,1)" x="0" y="0" font-size="30" text-anchor="middle">🚴</text></g><text x="6" y="14" font-size="11" font-family="system-ui,sans-serif">Start</text>`;
+  $('#cc').innerHTML=t===0?`Press ▶ Ride. Watch the graph: is it a straight line? Does it pass through O?`:`${M(V('t')+' = '+fmt(Math.round(t*10)/10)+' min')}, ${M(V('d')+' = '+fmt(Math.round(d*100)/100)+' km')} &nbsp;⇒&nbsp; ${M(F(V('d'),V('t'))+' = '+fmt(k))} (always the same!)`;
+  const cols=[5,10,15,20,25,30];$('#ct').innerHTML=`<table class="tb"><tr><th>${V('t')} (min)</th>${cols.map(c=>`<td>${c}</td>`).join('')}</tr><tr><th>${V('d')} (km)</th>${cols.map(c=>`<td>${t>=c-1e-9?fmt(k*c):''}</td>`).join('')}</tr></table>`+(t>=tmax-1e-9?`<div class="cap">Straight line through the origin ⇒ ${M(V('d'))} is proportional to ${M(V('t'))}: ${M(V('d')+' = '+fmt(k)+V('t'))}, and ${M('k = '+fmt(k))} km/min is Karim’s <b>speed</b>.</div>`:'')};
+ $('#ck').onchange=setup;$('#cp').onclick=()=>{stopRAF();const t0=performance.now();const step=now=>{const t=Math.min(tmax,(now-t0)/1000*6);draw(t);if(t<tmax)RAF=requestAnimationFrame(step)};RAF=requestAnimationFrame(step)};setup()},
+
+};
+
+/* =====================================================================
+   UI
+   ===================================================================== */
+const app=$('#app');let TIMER=null;let LEVEL=+(STORE.level||1);STORE.done=STORE.done||{};
+const CAN=[['calculate powers of fractions with the correct sign','simplify radicals and rationalize a denominator','expand expressions with the remarkable identities'],
+ ['write a sum of radicals in the form m√3','write a number in scientific notation','solve word problems with powers of 10'],
+ ['recognize a proportional table or graph','find the coefficient k and write y = kx','use y = kx to solve a problem'],
+ ['factorize with a common factor or with a² − b²','solve a product equation','study a rational expression: where it is not defined, simplify it, solve an equation'],
+ ['use the tangent property and Pythagoras’ theorem','calculate areas and perimeters','prove that points lie on the same circle and recognize a right trapezoid']];
+OBJ.forEach((o,i)=>o.can=CAN[i]);
+const LV=[null,{n:'Level 1 · Support',c:'l1',d:'I need help step by step.'},{n:'Level 2 · Core',c:'l2',d:'I understand the basics.'},{n:'Level 3 · Challenge',c:'l3',d:'Official-exam level.'}];
+const STEPS=[['disc','🔍','Discover'],['anim','▶','Watch'],['prac','✏️','Practice'],['word','📖','Problem'],['quiz','⏱','Quiz']];
+const stepName=k=>STEPS.find(s=>s[0]===k)[2];
+const TODO={
+ disc:['Answer one question at a time. The hint is already open: read it before you choose.','Think first, then choose. Open the hint only if you are stuck.','Answer quickly without hints, then read the exam tips at the end.'],
+ anim:['Press ▶ Play and watch slowly. Then press “Next step” in each example and read every line.','Play the animation, change the numbers, and try to predict each line of the examples before it appears.','Use the step-by-step examples as model answers: notice how each step is justified.'],
+ prac:['Answer 3 easy questions, one at a time. You have 2 tries, and a hint opens after a mistake.','Answer 3 questions. Try first, then use a hint if you need it.','Answer 3 official-exam questions without hints. Write the justification on paper first.'],
+ word:['Read the story twice. Solve part a, then b, then c: each part unlocks the next. Use the hints.','Solve part a, then b, then c. Each part helps you with the next one.','Solve all the parts on paper first, then check your answers here.'],
+ quiz:['5 questions in 5 minutes, no hints. Do it after practising. You can retry with new questions.','5 questions in 5 minutes, no hints. Aim for at least 4 out of 5.','5 questions in 5 minutes, no hints. Aim for 5 out of 5.']};
+const isDone=(i,k)=>!!STORE.done[i+'-'+k];
+function markDone(i,k){STORE.done[i+'-'+k]=1;save();const d=document.querySelector(`.stp[data-s="${k}"]`);if(d)d.classList.add('done')}
+function lvlPicker(){return `<div class="lvls">${[1,2,3].map(l=>`<button class="lvl ${LV[l].c} ${LEVEL===l?'on':''}" data-lv="${l}">${LV[l].n}<br><span class="mut" style="font-weight:400">${LV[l].d}</span></button>`).join('')}</div>`}
+function bindLvl(root,cb){root.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{LEVEL=+b.dataset.lv;STORE.level=LEVEL;save();cb()})}
+function clearAll(){stopRAF();if(TIMER){clearInterval(TIMER);TIMER=null}document.body.classList.remove('testing')}
+function go(v,i,st){clearAll();window.scrollTo(0,0);$('#bnav').innerHTML='';if(v==='home')home();else if(v==='obj')objPage(i,st||'disc');else if(v==='final')finalIntro()}
+
+/* ---------------- HOME ---------------- */
+function home(){$('#bnav').innerHTML='';const last=STORE.last;const cnt=i=>STEPS.filter(([k])=>isDone(i,k)).length;
+ app.innerHTML=`<h1>Grade 9 Math Simulator</h1><p class="mut" style="margin-top:0">Lebanese curriculum · official-exam preparation · new questions every time</p>
+ <div class="card start"><h3>Start here</h3>
+ <div class="srow"><span class="sn">1</span><div style="flex:1"><b>Write your name</b><br><input class="name" id="nm" value="${(STORE.name||'').replace(/"/g,'')}" placeholder="Your name"></div></div>
+ <div class="srow"><span class="sn">2</span><div style="flex:1"><b>Choose your level</b> <span class="mut">(you can change it at any time)</span>${lvlPicker()}</div></div>
+ <div class="srow"><span class="sn">3</span><div style="flex:1"><b>Follow the learning path below.</b> Each objective has 5 steps:<div class="ministeps">${STEPS.map(s=>`<span>${s[1]} ${s[2]}</span>`).join('<span class="arr">→</span>')}</div></div></div>
+ ${last?`<button class="btn big" id="cont">▶ Continue: Objective ${last.i+1}, ${stepName(last.st)}</button>`:`<button class="btn big" id="cont">▶ Start with Objective 1</button>`}</div>
+ <h2>Your learning path</h2><div class="path">
+ ${OBJ.map((o,i)=>`<div class="prow" data-o="${i}"><span class="pnum ${cnt(i)===5?'full':''}">${cnt(i)===5?'✓':i+1}</span><div class="pbody"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.4px">${o.lk?'🔒 ':''}OBJECTIVE ${i+1}</div><b>${o.t}</b><div class="sds">${STEPS.map(([k,,n])=>`<span class="sd ${isDone(i,k)?'on':''}" title="${n}"></span>`).join('')}<span class="mut" style="font-size:13px">${cnt(i)}/5 steps</span>${STORE['q'+i]!==undefined?`<span class="badge ${STORE['q'+i]>=4?'green':STORE['q'+i]>=3?'gold':'red'}">Quiz ${STORE['q'+i]}/5</span>`:''}</div></div><span class="parr">›</span></div>`).join('')}
+ <div class="prow fin" id="fin"><span class="pnum" style="background:var(--purple)">★</span><div class="pbody"><div class="mut" style="font-size:12px;font-weight:700;letter-spacing:.4px">🔒 FINAL</div><b>Final assessment · 30 minutes</b><div class="mut" style="font-size:13px">All objectives · 20 questions · mark out of 20${STORE.fin!==undefined?` · best: ${STORE.fin}/20`:''}</div></div><span class="parr">›</span></div></div>`;
+ $('#nm').oninput=e=>{STORE.name=e.target.value;save()};bindLvl(app,home);
+ $('#cont').onclick=()=>last?objPage(last.i,last.st):objPage(0,'disc');
+ app.querySelectorAll('[data-o]').forEach(c=>c.onclick=()=>objPage(+c.dataset.o,'disc'));$('#fin').onclick=()=>go('final')}
+
+/* ---------------- OBJECTIVE PAGE ---------------- */
+function objPage(i,st){if(OBJ[i].lk){clearAll();$('#bnav').innerHTML='';app.innerHTML='<div class="crumb"><a href="#" onclick="go(\'home\');return false">⌂ Home</a></div>'+SPL(i);scrollTo(0,0);return}clearAll();STORE.last={i,st};save();window.scrollTo(0,0);const o=OBJ[i];const si=STEPS.findIndex(s=>s[0]===st);
+ app.innerHTML=`<div class="crumb"><a href="#" onclick="go('home');return false">⌂ Home</a> › Objective ${i+1} of 5</div>
+ <div class="ohead"><h1>${o.t}</h1><button class="lvchip ${LV[LEVEL].c}" id="lvc">${LV[LEVEL].n} ▾</button></div>
+ <div id="lvp" class="card" style="display:none"><b>Change your level</b>${lvlPicker()}</div>
+ <div class="stepper">${STEPS.map(([k,ic,n])=>`<button class="stp ${k===st?'cur':''} ${isDone(i,k)?'done':''}" data-s="${k}"><span class="sc">${isDone(i,k)&&k!==st?'✓':ic}</span><span class="sl2">${n}</span></button>`).join('')}</div>
+ <div class="sthead"><h2>Step ${si+1} of 5 · ${STEPS[si][2]}</h2><div class="todo">👉 <b>What to do:</b> ${TODO[st][LEVEL-1]}</div></div><div id="pane"></div>`;
+ $('#lvc').onclick=()=>{const p=$('#lvp');p.style.display=p.style.display==='none'?'block':'none'};bindLvl($('#lvp'),()=>objPage(i,st));
+ app.querySelectorAll('.stp').forEach(b=>b.onclick=()=>objPage(i,b.dataset.s));
+ const prev=si>0?`objPage(${i},'${STEPS[si-1][0]}')`:(i>0?`objPage(${i-1},'quiz')`:`go('home')`);
+ const prevL=si>0?'← '+STEPS[si-1][2]:(i>0?'← Objective '+i:'← Home');
+ const next=si<4?`objPage(${i},'${STEPS[si+1][0]}')`:(i<4?`objPage(${i+1},'disc')`:`go('final')`);
+ const nextL=si<4?STEPS[si+1][2]+' →':(i<4?'Objective '+(i+2)+' →':'Final assessment →');
+ $('#bnav').innerHTML=`<div class="bn"><button class="btn ghost" onclick="${prev}">${prevL}</button><span class="mut bnmid">Step ${si+1} of 5</span><button class="btn" onclick="${next}">${nextL}</button></div>`;
+ ({disc:discPane,anim:animPane,prac:pracPane,word:wordPane,quiz:quizIntro})[st]($('#pane'),i)}
+const qprog=(n,k,okArr)=>`<div class="qprog">${Array.from({length:n},(_,j)=>`<span class="qp ${j<k?(okArr&&okArr[j]===false?'bad':'ok'):j===k?'cur':''}"></span>`).join('')}<span class="mut">Question ${Math.min(k+1,n)} of ${n}</span></div>`;
+
+/* Step 1: Discover — one question at a time */
+function discPane(pane,i){const o=OBJ[i];let k=0;
+ const show=()=>{window.scrollTo(0,0);
+  if(k>=o.disc.length){markDone(i,'disc');pane.innerHTML=`<div class="card sum"><h3>✔ What you discovered</h3><ol>${o.disc.map(d=>`<li>${d.e}</li>`).join('')}</ol></div><div class="tip"><b>⭐ Remember for the official exam</b><ul>${o.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="row"><button class="btn ghost" id="redo">↺ Do Discover again</button></div>`;$('#redo').onclick=()=>{k=0;show()};return}
+  const d=o.disc[k];
+  pane.innerHTML=(k===0?`<div class="card can"><b>In this objective you will learn to:</b><ul>${o.can.map(c=>`<li>${c}</li>`).join('')}</ul></div>`:'')+
+  `<div class="card disc">${qprog(o.disc.length,k)}<div class="q">${d.q}</div><div class="opts">${d.ch.map((c,j)=>`<button class="opt" data-j="${j}"><span class="ol">${'ABCD'[j]}</span><span>${c}</span></button>`).join('')}</div>
+  ${LEVEL===1?`<div class="hint show">💡 ${d.h}</div>`:`<button class="btn small ghost" style="margin-top:8px" id="hb">💡 Hint</button><div class="hint" id="hd">💡 ${d.h}</div>`}<div class="fb" id="fb"></div>
+  <div class="row" id="dn" style="display:none"><button class="btn" id="dnb">${k<o.disc.length-1?'Next question →':'See what you discovered →'}</button></div></div>`;
+  const hb=$('#hb');if(hb)hb.onclick=()=>{$('#hd').classList.add('show');hb.remove()};let done=false;
+  pane.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const fb=$('#fb');
+   if(+b.dataset.j===d.a){done=true;b.classList.add('ok');fb.className='fb show ok';fb.innerHTML='✔ <b>Well done!</b> '+d.e;$('#dn').style.display='flex'}
+   else{b.classList.add('bad');b.disabled=true;fb.className='fb show bad';fb.innerHTML='✘ Not yet. Read the hint and try again.';if($('#hb'))$('#hb').click()}});
+  $('#dnb').onclick=()=>{k++;show()}};show()}
+
+/* Step 2: Watch */
+function animPane(pane,i){const o=OBJ[i];markDone(i,'anim');
+ pane.innerHTML=`<div class="card anim" id="an"></div><h3 style="margin-top:18px">Worked examples, step by step</h3>`+o.steps.filter(Boolean).map((s,k)=>`<div class="card"><h4>Example ${k+1}: ${s[0]}</h4><div class="stl" id="st${k}">${s[1].map(l=>`<div class="sl">${l}</div>`).join('')}</div><div class="row"><button class="btn small" data-sp="${k}">▶ Play</button><button class="btn small ghost" data-sn="${k}">Next step</button><button class="btn small ghost" data-sr="${k}">↺ Reset</button></div></div>`).join('');
+ ANIM[o.anim]($('#an'));const tms={};
+ const nxt=k=>{const l=[...pane.querySelectorAll('#st'+k+' .sl:not(.on)')];if(l.length){l[0].classList.add('on');return true}return false};
+ pane.querySelectorAll('[data-sn]').forEach(b=>b.onclick=()=>nxt(b.dataset.sn));
+ pane.querySelectorAll('[data-sr]').forEach(b=>b.onclick=()=>{clearInterval(tms[b.dataset.sr]);pane.querySelectorAll('#st'+b.dataset.sr+' .sl').forEach(x=>x.classList.remove('on'))});
+ pane.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{const k=b.dataset.sp;clearInterval(tms[k]);pane.querySelectorAll('#st'+k+' .sl').forEach(x=>x.classList.remove('on'));nxt(k);tms[k]=setInterval(()=>{if(!document.getElementById('st'+k)||!nxt(k))clearInterval(tms[k])},1500)})}
+
+/* question card used in Practice & Problem */
+function qCard(q,id,label){return `<div class="card" id="${id}"><div class="qhead"><span class="badge ${q.lvl===3?'red':q.lvl===2?'':'green'}">${label||LV[q.lvl].n}</span></div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt" data-j="${j}"><span class="ol">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div class="row">${q.hints.map((h,k)=>`<button class="btn small ghost" data-hh="${k}">💡 Hint ${k+1}</button>`).join('')}</div>${q.hints.map((h,k)=>`<div class="hint" data-hb="${k}">💡 <b>Hint ${k+1}.</b> ${h}</div>`).join('')}<div class="fb"></div><div class="sol"><b>Solution.</b><br>${q.sol}</div></div>`}
+function bindQ(card,q,onRes){let tries=0,done=false;
+ card.querySelectorAll('[data-hh]').forEach(b=>b.onclick=()=>{card.querySelector(`[data-hb="${b.dataset.hh}"]`).classList.add('show');b.disabled=true});
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(done)return;const j=+b.dataset.j;const fb=card.querySelector('.fb');
+  if(j===q.ans){b.classList.add('ok');done=true;fb.className='fb show ok';fb.innerHTML=tries===0?'✔ <b>Excellent!</b> Correct at the first try.':'✔ <b>Correct!</b> Read the solution to be sure you understand why.';card.querySelector('.sol').classList.add('show');onRes&&onRes(tries===0)}
+  else{tries++;b.classList.add('bad');b.disabled=true;fb.className='fb show bad';
+   if(tries>=2){done=true;card.querySelectorAll('.opt')[q.ans].classList.add('ok');fb.innerHTML='✘ Not this time. Study the solution below carefully.';card.querySelector('.sol').classList.add('show');onRes&&onRes(false)}
+   else{fb.innerHTML='✘ Not yet. Think again, and open a hint if you need it.';const h=card.querySelector('[data-hh]:not(:disabled)');if(h&&LEVEL<3)h.click()}}})}
+function pickQs(G,levels){const out=[];const used=new Set();const byL={};G.forEach((g,gi)=>{const l=g().lvl;(byL[l]=byL[l]||[]).push(gi)});
+ for(const lv of levels){const pool=byL[lv]||G.map((_,i)=>i);let cand=pool.filter(gi=>!used.has(gi));if(!cand.length)cand=pool;const gi=pick(cand);used.add(gi);let q,n=0;do{q=G[gi]();n++}while(out.some(o=>o.q===q.q)&&n<30);out.push(q)}return out}
+
+/* Step 3: Practice — one question at a time */
+function pracPane(pane,i){const o=OBJ[i];const qs=pickQs(o.G,[LEVEL,LEVEL,LEVEL]);let k=0;const res=[];
+ const show=()=>{
+  if(k>=qs.length){markDone(i,'prac');const first=res.filter(Boolean).length;
+   const adv=first===3?'Perfect! You are ready for the next level or for the problem.':first===2?'Good! Do one more set to be sure, or move on to the problem.':'Read the solutions again, then try 3 new questions.';
+   pane.innerHTML=`<div class="card" style="text-align:center"><h3>Practice finished · ${LV[LEVEL].n}</h3><div class="score">${first} / 3</div><div class="mut">correct at the first try</div><p>${adv}</p><div class="row" style="justify-content:center"><button class="btn gold" id="again">↻ 3 new questions</button>${LEVEL<3&&first===3?`<button class="btn" id="up">Go up to ${LV[LEVEL+1].n}</button>`:''}${LEVEL>1&&first<=1?`<button class="btn ghost" id="down">Practise at ${LV[LEVEL-1].n}</button>`:''}</div></div>`;
+   $('#again').onclick=()=>pracPane(pane,i);if($('#up'))$('#up').onclick=()=>{LEVEL++;STORE.level=LEVEL;save();objPage(i,'prac')};if($('#down'))$('#down').onclick=()=>{LEVEL--;STORE.level=LEVEL;save();objPage(i,'prac')};return}
+  pane.innerHTML=qprog(3,k,res)+qCard(qs[k],'pq')+`<div class="row" id="pn" style="display:none"><button class="btn" id="pnb">${k<2?'Next question →':'See my result →'}</button></div>`;
+  bindQ($('#pq'),qs[k],ok=>{res.push(ok);$('#pn').style.display='flex'});$('#pnb').onclick=()=>{k++;show();window.scrollTo(0,$('#pane').offsetTop-140)}};show()}
+
+/* Step 4: Problem — parts unlock one after the other */
+function wordPane(pane,i){const w=OBJ[i].W();
+ pane.innerHTML=`<div class="ctx"><b>📖 The situation</b><br>${w.ctx}</div>`+w.parts.map((q,k)=>`<div class="${k>0?'locked':''}" id="wp${k}">${qCard(q,'wq'+k,'Part '+'abc'[k]+(k>0?' 🔒':''))}</div>`).join('')+`<div class="row" id="wend" style="display:none"><button class="btn gold" id="neww">↻ Another problem</button></div>`;
+ w.parts.forEach((q,k)=>bindQ($('#wq'+k),q,()=>{const nx=$('#wp'+(k+1));if(nx){nx.classList.remove('locked');nx.querySelector('.badge').textContent='Part '+'abc'[k+1];setTimeout(()=>nx.scrollIntoView({behavior:'smooth',block:'start'}),900)}else{markDone(i,'word');$('#wend').style.display='flex'}}));
+ $('#neww').onclick=()=>{wordPane(pane,i);window.scrollTo(0,0)}}
+
+/* Step 5: Quiz */
+function quizIntro(pane,i){pane.innerHTML=`<div class="card" style="text-align:center"><h3>5-minute quiz · Objective ${i+1}</h3><p>5 questions, from easy to official-exam level.<br>No hints. You can go back to a question before you finish.<br>You will see all the solutions at the end.</p>${STORE['q'+i]!==undefined?`<p class="mut">Your best score so far: <b>${STORE['q'+i]} / 5</b></p>`:''}<button class="btn gold big" style="max-width:320px" id="qs">▶ Start the quiz</button></div>`;
+ $('#qs').onclick=()=>{const qs=pickQs(OBJ[i].G,[1,1,2,2,3]).map(q=>(q.part=i,q));runTest(pane,qs,5,`Objective ${i+1} quiz`,sc=>{markDone(i,'quiz');const k='q'+i;if(STORE[k]===undefined||sc>STORE[k]){STORE[k]=sc;save()}},()=>objPage(i,'quiz'))}}
+
+/* ---------------- FINAL ---------------- */
+function finalIntro(){$('#bnav').innerHTML='';app.innerHTML='<div class="crumb"><a href="#" onclick="go(\'home\');return false">⌂ Home</a></div>'+SPL(-1);return;$('#bnav').innerHTML='';app.innerHTML=`<div class="crumb"><a href="#" onclick="go('home');return false">⌂ Home</a> › Final assessment</div><div class="card" style="text-align:center;border:2px solid var(--purple)"><h1>Final assessment</h1><p><b>30 minutes · 20 questions · mark out of 20</b></p><table class="tb" style="font-family:inherit;font-size:15px"><tr><th>Part A</th><td>Calculations</td><td>4 questions</td></tr><tr><th>Part B</th><td>Numbers</td><td>4 questions</td></tr><tr><th>Part C</th><td>Proportionality</td><td>4 questions</td></tr><tr><th>Part D</th><td>Expressions & equations</td><td>4 questions</td></tr><tr><th>Part E</th><td>Geometry</td><td>4 questions</td></tr></table><p class="mut">Organised like the Grade 9 official exam. New questions every attempt. Have a pencil and paper ready!</p><button class="btn big" style="background:var(--purple);max-width:320px" id="fs">▶ Start (30 minutes)</button></div>`;
+ $('#fs').onclick=()=>{const qs=[];OBJ.forEach((o,i)=>pickQs(o.G,[1,2,2,3]).forEach(q=>{q.part=i;qs.push(q)}));runTest(app,qs,30,'Final assessment',sc=>{if(STORE.fin===undefined||sc>STORE.fin){STORE.fin=sc;save()}},finalIntro,true)}}
+
+const PARTS=['Part A · Calculations','Part B · Numbers','Part C · Proportionality','Part D · Expressions & equations','Part E · Geometry'];
+function runTest(root,qs,minutes,title,onScore,again,isFinal){clearAll();document.body.classList.add('testing');window.scrollTo(0,0);const n=qs.length;const ans=Array(n).fill(-1);let cur=0;const end=Date.now()+minutes*60000;
+ root.innerHTML=`<div class="tbar"><span class="timer" id="tmr"></span><b>${title}</b><div class="dots" id="dts"></div></div><div id="tq"></div>`;
+ const tick=()=>{const ms=Math.max(0,end-Date.now());const m=Math.floor(ms/60000),s=Math.floor(ms%60000/1000);const t=$('#tmr');if(!t)return;t.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`;t.classList.toggle('warn',ms<60000);if(ms<=0)finish(true)};
+ const render=()=>{$('#dts').innerHTML=qs.map((q,k)=>`<span class="dot ${ans[k]>=0?'done':''} ${k===cur?'cur':''}" data-d="${k}">${k+1}</span>`).join('');$('#dts').querySelectorAll('[data-d]').forEach(d=>d.onclick=()=>{cur=+d.dataset.d;warned=false;render()});
+  const q=qs[cur];$('#tq').innerHTML=`<div class="card">${isFinal?`<div class="partlbl">${PARTS[q.part]}</div>`:''}<div class="qhead"><b>Question ${cur+1} of ${n}</b><span class="badge ${q.lvl===3?'red':q.lvl===2?'':'green'}">${LV[q.lvl].n}</span></div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<button class="opt ${ans[cur]===j?'sel':''}" data-j="${j}"><span class="ol">${'ABCD'[j]}</span><span>${o}</span></button>`).join('')}</div><div class="row" style="justify-content:space-between"><button class="btn ghost" id="pv" ${cur===0?'disabled':''}>← Previous</button>${cur<n-1?`<button class="btn" id="nx">Next →</button>`:`<button class="btn gold" id="fi">✔ Finish</button>`}</div></div><div class="row"><button class="btn small ghost" id="fi2">Finish now</button><span class="mut">${ans.filter(a=>a>=0).length} / ${n} answered</span></div>`;
+  $('#tq').querySelectorAll('.opt').forEach(b=>b.onclick=()=>{ans[cur]=+b.dataset.j;render()});
+  $('#pv').onclick=()=>{cur--;render()};if($('#nx'))$('#nx').onclick=()=>{cur++;render();window.scrollTo(0,0)};let warned=false;const ask=()=>{const un=ans.filter(a=>a<0).length;if(un===0||warned){finish(false);return}warned=true;const w=document.createElement('div');w.className='fb show bad';w.innerHTML=`⚠ You have ${un} unanswered question(s). Press <b>Finish</b> again to finish anyway.`;$('#tq').appendChild(w)};if($('#fi'))$('#fi').onclick=ask;$('#fi2').onclick=ask};
+ const finish=timeUp=>{clearAll();const ok=qs.map((q,k)=>ans[k]===q.ans);const sc=ok.filter(Boolean).length;onScore(sc);const pct=Math.round(sc/n*100);
+  const msg=pct>=80?'Excellent work! 🌟':pct>=60?'Good job. Review the questions you missed.':pct>=40?'You are on the way. Go back to Practice and try again.':'Don’t give up! Watch the animations again and practise at Level 1.';
+  let per='';if(isFinal){per='<h3>Results by part</h3>'+OBJ.map((o,i)=>{const idx=qs.map((q,k)=>q.part===i?k:-1).filter(k=>k>=0);const c=idx.filter(k=>ok[k]).length;return`<div style="margin:8px 0"><div class="row" style="margin:0;justify-content:space-between"><span>${PARTS[i]}</span><b>${c} / ${idx.length}</b></div><div class="bar"><div style="width:${c/idx.length*100}%"></div></div>${c<idx.length/2?`<div class="mut">→ Review <a href="#" onclick="go('obj',${i});return false">Objective ${i+1}</a></div>`:''}</div>`}).join('')}
+  root.innerHTML=`<div class="card" style="text-align:center">${timeUp?'<div class="badge red">⏱ Time is up!</div>':''}<h2>${title} · results</h2>${STORE.name?`<div><b>${STORE.name.replace(/</g,'')}</b></div>`:''}<div class="score">${sc} / ${n}</div><div class="bar" style="max-width:360px;margin:8px auto"><div style="width:${pct}%"></div></div><p>${msg}</p><div class="row" style="justify-content:center"><button class="btn gold" id="ag">↻ Try again (new questions)</button></div></div>${per?`<div class="card">${per}</div>`:''}<h2>Review your answers</h2>`+
+  qs.map((q,k)=>`<div class="card rev ${ok[k]?'ok':'bad'}">${isFinal?`<div class="partlbl">${PARTS[q.part]}</div>`:''}<div class="qhead"><b>Question ${k+1}</b> ${ok[k]?'<span class="badge green">✔ Correct</span>':`<span class="badge red">✘ ${ans[k]<0?'Not answered':'Wrong'}</span>`}</div><div class="q">${q.q}</div><div class="opts">${q.opts.map((o,j)=>`<div class="opt ${j===q.ans?'ok':j===ans[k]?'bad':''}" style="cursor:default"><span class="ol">${'ABCD'[j]}</span><span>${o}</span></div>`).join('')}</div><div class="sol show"><b>Solution.</b><br>${q.sol}</div></div>`).join('');
+  $('#ag').onclick=()=>{again()};window.scrollTo(0,0)};
+ render();tick();TIMER=setInterval(tick,500)}
+
+
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percentage change simulator</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#16141b);--ink:light-dark(#1d1b26,#f4f1f8);--mut:light-dark(#5d5a6b,#b6b1c3);--card:light-dark(#fff8dc,#24203a);--card2:light-dark(#eef3ff,#1d2233);--line:light-dark(#e6defa,#3a3452);--red:light-dark(#6b3fd4,#8f6cf0);--redd:light-dark(#5a2fc2,#b79cff);--sun:#ffc93c;--blue:light-dark(#2f6bff,#7aa2ff);--mint:light-dark(#11995a,#3ad68a);--hero:light-dark(#6b3fd4,#4a2a9e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;line-height:1.1;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(26px,4vw,38px)}h3{font-size:22px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button.pri{background:var(--red);border-color:var(--red);color:#fff}
+button.sec{background:var(--blue);border-color:var(--blue);color:#fff}
+input,select{font:inherit;font-size:16px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.katex{font-size:1.08em}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.op{grid-template-columns:minmax(0,1fr)}.op button span{min-width:0}@media(max-width:520px){header .top{flex-wrap:wrap}header .top h1{flex:1 1 70%}}#slb{background:#0B1B33;color:#fff;font:500 15px/1.45 system-ui,sans-serif;padding:10px max(14px,calc(50vw - 540px))}#slb a{color:#fff}#slb .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#slb .k{font-weight:700;text-decoration:none;border:1.5px solid #ffffff66;border-radius:10px;padding:7px 12px;min-height:24px}#slb p{margin:0}#slb details{flex:1 1 230px;border:0;padding:0}#slb summary{cursor:pointer;display:list-item;font-weight:600;color:#fff;font-size:15px;padding:4px 0}#slb ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}#slb li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff26;padding:4px 0;margin:0}#slb li b{white-space:nowrap;color:#8FF0B9}#slb li.x b{color:#FFC94A}.slu{display:inline-block;background:#FFC02E;color:#16213A!important;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px}.slk{max-width:560px;margin:26px auto;background:#fff;color:#16213A;border:2px solid #D8DEEA;border-radius:20px;padding:24px 22px;font:400 17px/1.55 system-ui,sans-serif;text-align:center}.slk h2{font:700 24px/1.3 system-ui,sans-serif;color:#16213A;margin:8px 0}.slk p{margin:0 0 14px;color:#33405C}.slk .i{font-size:44px;line-height:1}</style></head>
+<body><script>const SPN=["Percent of a number","Increase by a percent","Decrease by a percent","The multiplier","Percent of change","Find the initial value","Two changes in a row","Real-life problems","The official exam way"];function SPL(i){return '<div class="slk"><div class="i" aria-hidden="true">🔒</div><h2>'+(i<0?'Final assessment':(i+1)+'. '+SPN[i])+'</h2><p>5 objectives are free. 4 objectives and the final assessment are locked.</p><p>This is the free edition. The locked part is not inside it.</p><a class="slu" href="index.html#special">Other simulators</a></div>'}</script><div id="slb"><div class="r"><a class="k" href="index.html#special">‹ SimuLearn</a><details><summary>9 objectives: 5 free, 4 locked 🔒 · Final assessment: locked 🔒</summary><ul><li><span>1. Percent of a number</span><b>Free</b></li><li><span>2. Increase by a percent</span><b>Free</b></li><li><span>3. Decrease by a percent</span><b>Free</b></li><li><span>4. The multiplier</span><b>Free</b></li><li><span>5. Percent of change</span><b>Free</b></li><li class="x"><span>6. Find the initial value</span><b>🔒</b></li><li class="x"><span>7. Two changes in a row</span><b>🔒</b></li><li class="x"><span>8. Real-life problems</span><b>🔒</b></li><li class="x"><span>9. The official exam way</span><b>🔒</b></li><li class="x"><span>Final assessment</span><b>🔒</b></li></ul></details></div></div>
+
+<style>
+header{background:var(--hero);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 4px 18px #0002}
+.top{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:6px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--sun);color:#1d1b26;display:grid;place-items:center;font:700 24px Fredoka,sans-serif;flex:none}
+.top h1{font-size:clamp(17px,2.6vw,24px);margin:0;flex:1}
+.top small{display:block;font:600 13px Nunito,sans-serif;opacity:.9}
+.ver{background:#fff;color:#5a2fc2;border-radius:999px;padding:4px 12px;font-weight:800;font-size:13px;white-space:nowrap}
+.rf{background:var(--sun);color:#1d1b26;border:0;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800;white-space:nowrap;flex:none}
+nav{display:flex;gap:8px;overflow-x:auto;padding:6px max(16px,4vw) 12px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;border:2px solid #ffffff66;border-radius:999px;padding:7px 14px;font-weight:700;font-size:14px;white-space:nowrap;display:flex;gap:6px;align-items:center;min-height:40px}
+nav a.on{background:#fff;color:#5a2fc2;border-color:#fff}
+nav a i{font-style:normal;background:var(--sun);color:#1d1b26;border-radius:999px;padding:0 7px;font-size:12px}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="logo">%</div>
+    <h1>Percentage increase and decrease<small>Grade 9 · Lebanese curriculum · SimuLearn</small></h1>
+    <span class="ver" id="ver">Version</span><button class="rf" id="rf" aria-label="Reset all answers and the test">↺ Reset</button>
+  </div>
+  <nav id="nav"></nav>
+</header>
+
+<style>
+.view{padding-block:clamp(22px,4vw,48px)}
+.stage{position:relative;aspect-ratio:16/9;max-height:70vh;width:100%;border-radius:22px;overflow:hidden;background:#6b3fd4;color:#fff;box-shadow:0 18px 40px #6b3fd444}
+.sc{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2cqw;text-align:center;padding:4%;opacity:0;transition:opacity .5s;container-type:inline-size}
+.stage{container-type:inline-size}
+.sc.on{opacity:1}
+.sc .a{opacity:0}
+.sc.on .a{animation:pop .7s cubic-bezier(.2,1.4,.4,1) var(--d,0s) both}
+.sc.on .sl{animation:slide .8s ease var(--d,0s) both}
+.sc.on .sw{animation:swing 1.6s ease var(--d,0s) both}
+.sc.on .st{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+.paused *{animation-play-state:paused!important}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@keyframes slide{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes swing{0%{opacity:0;transform:rotate(-30deg) translateY(-60px)}40%{opacity:1;transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{opacity:1;transform:rotate(0)}}
+@keyframes stamp{from{opacity:0;transform:scale(3) rotate(-20deg)}to{opacity:1;transform:rotate(-12deg)}}
+.big{font:700 15cqw/1 Fredoka,sans-serif;text-shadow:0 1cqw 0 #0002}
+.t1{font:700 6cqw/1.05 Fredoka,sans-serif}
+.t2{font:600 3cqw/1.2 Nunito,sans-serif;opacity:.95}
+.t3{font:600 4cqw/1.2 Fredoka,sans-serif}
+.tag{position:relative;background:#fff;color:#1d1b26;font:700 9cqw/1 Fredoka,sans-serif;padding:2.5cqw 5cqw 2.5cqw 7cqw;border-radius:2cqw 3cqw 3cqw 2cqw;clip-path:polygon(18% 0,100% 0,100% 100%,18% 100%,0 50%);transform-origin:top center}
+.tag::before{content:"";position:absolute;left:8%;top:50%;width:2.2cqw;height:2.2cqw;margin-top:-1.1cqw;border-radius:50%;background:#6b3fd4}
+.badge{background:var(--sun);color:#1d1b26;font:700 6cqw/1 Fredoka,sans-serif;padding:1.5cqw 3cqw;border-radius:999px}
+.stamp{border:.8cqw solid #fff;color:#fff;font:700 6cqw/1 Fredoka,sans-serif;padding:1cqw 3cqw;border-radius:2cqw}
+.fm{background:#ffffff22;border-radius:2cqw;padding:1.6cqw 3.5cqw;font-size:4.4cqw}
+.fm .katex{font-size:1em}
+.row3{display:flex;gap:2.5cqw;flex-wrap:wrap;justify-content:center}
+.chipv{background:#fff;color:#5a2fc2;border-radius:999px;padding:1cqw 2.6cqw;font:700 2.6cqw Fredoka,sans-serif}
+.mrow{display:flex;align-items:center;gap:2cqw;font:600 3.6cqw Fredoka,sans-serif;background:#ffffff1f;border-radius:2cqw;padding:1.2cqw 3cqw;width:70%}
+.mrow .katex{font-size:1.1em}.mrow b{margin-left:auto}
+.vbar{position:absolute;left:0;right:0;bottom:0;height:6px;background:#ffffff40}
+.vbar div{height:100%;width:0;background:var(--sun)}
+.play{position:absolute;inset:0;display:grid;place-items:center;background:#0000;border:0;border-radius:0;z-index:3}
+.play span{width:92px;height:92px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px #0004}
+.play span::before{content:"";border-left:30px solid #6b3fd4;border-top:19px solid transparent;border-bottom:19px solid transparent;margin-left:8px}
+.vctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.vctl small{color:var(--mut);font-weight:600}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:860px){.intro-grid{grid-template-columns:minmax(0,1fr)}}
+.howto{background:var(--card);border-radius:20px;padding:20px}
+.howto ol{margin:0;padding-left:22px}.howto li{margin-bottom:8px}
+.sumg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:14px}
+.sumc{border-radius:18px;padding:18px;background:var(--card2)}
+.sumc h4{margin:0 0 8px;font-size:18px}
+.sumc .katex-display{margin:.3em 0}
+</style>
+<main>
+<section class="view wrap" id="v-intro">
+  <div class="intro-grid">
+    <div>
+      <div class="stage" id="stage">
+        <div class="sc" data-s="0">
+          <div class="big a" style="--d:.1s">%</div>
+          <div class="t1 sl" style="--d:.6s">Percentage increase<br>and decrease</div>
+          <div class="t2 sl" style="--d:1.2s">Prices go up, prices go down</div>
+          <div class="chipv a" style="--d:1.9s">SimuLearn · Grade 9</div>
+        </div>
+        <div class="sc" data-s="1">
+          <div class="t3 sl">The price goes up</div>
+          <div class="tag sw" style="--d:.3s">$<span id="c1">60</span></div>
+          <div class="badge a" style="--d:1.4s">+15%</div>
+          <div class="fm sl" style="--d:2.6s" data-tex="60\times 1.15 = 69"></div>
+        </div>
+        <div class="sc" data-s="2">
+          <div class="t3 sl">The price goes down</div>
+          <div class="tag sw" style="--d:.3s">$<span id="c2">320</span></div>
+          <div class="stamp st" style="--d:1.4s">SALE −25%</div>
+          <div class="fm sl" style="--d:2.6s" data-tex="320\times 0.75 = 240"></div>
+        </div>
+        <div class="sc" data-s="3">
+          <div class="t3 sl">The multiplier tells you</div>
+          <div class="mrow sl" style="--d:.6s"><span data-tex="m>1"></span><b>bigger ↑</b></div>
+          <div class="mrow sl" style="--d:1.4s"><span data-tex="m<1"></span><b>smaller ↓</b></div>
+          <div class="mrow sl" style="--d:2.2s"><span data-tex="m=1"></span><b>same</b></div>
+        </div>
+        <div class="sc" data-s="4">
+          <div class="t3 sl">Go back, or change twice</div>
+          <div class="fm a" style="--d:.7s" data-tex="\text{initial value}=\dfrac{56}{0.8}=70"></div>
+          <div class="fm a" style="--d:2s" data-tex="1.1\times 0.9 = 0.99"></div>
+        </div>
+        <div class="sc" data-s="5">
+          <div class="t1 a">Let's start!</div>
+          <div class="row3">
+            <span class="chipv a" style="--d:.5s">9 lessons</span>
+            <span class="chipv a" style="--d:.8s">90 examples</span>
+            <span class="chipv a" style="--d:.95s">90 questions</span>
+            <span class="chipv a" style="--d:1.1s">Tutorial animations</span>
+            <span class="chipv a" style="--d:1.4s">30-minute test</span>
+          </div>
+        </div>
+        <button class="play" id="vplay" aria-label="Play the intro video"><span></span></button>
+        <div class="vbar"><div id="vprog"></div></div>
+      </div>
+      <div class="vctl">
+        <button class="pri" id="vpp">Play intro</button>
+        <button id="vre">Replay</button>
+        <button id="vmu">Sound on</button>
+        <small>About 32 seconds, with music</small>
+      </div>
+    </div>
+    <div class="howto">
+      <h3>How to use this simulator</h3>
+      <ol>
+        <li>Watch the video.</li>
+        <li>Open the lessons in order, 1 to 9.</li>
+        <li>In each lesson: read, watch the animation, look at the 10 examples, then answer the 10 questions.</li>
+        <li>Start with <b>Easy steps</b>. Then read <b>The rule</b>. Then try <b>Go further</b>.</li>
+        <li>Your questions are not the same as your friends'. You get new questions every time you open the page.</li>
+        <li>At the end, do the 30-minute test. It is marked out of 20.</li>
+      </ol>
+      <button class="pri" style="width:100%;margin-top:8px" onclick="location.hash='idea-1'">Start lesson 1</button>
+    </div>
+  </div>
+  <h2 style="margin-top:36px">The four main rules</h2>
+  <div class="sumg" id="sumg"></div>
+</section>
+
+<style>
+.ihead{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between;margin-bottom:18px}
+.ihead p{margin:0;color:var(--mut);max-width:60ch}
+.kick{display:inline-block;background:var(--sun);color:#1d1b26;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-bottom:8px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:18px;border-bottom:2px solid var(--line)}
+.tabs button{border:0;border-radius:12px 12px 0 0;background:transparent;flex:none;color:var(--mut)}
+.tabs button.on{background:var(--red);color:#fff}
+.lv{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.lv button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{background:var(--card);border-radius:20px;padding:clamp(16px,3vw,28px)}
+.note p,.note li{max-width:72ch}
+.rule{background:var(--bg);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:14px 0;overflow-x:auto}
+.rule h4{margin:0;color:var(--redd);font-size:17px}
+.warn{border-left:6px solid var(--sun);background:var(--bg);border-radius:12px;padding:10px 14px;margin:14px 0}
+.exam{border-left:6px solid var(--blue);background:var(--bg);border-radius:12px;padding:10px 14px;margin:14px 0}
+.steps{counter-reset:s;list-style:none;padding:0;margin:12px 0}
+.steps li{counter-increment:s;position:relative;padding:8px 0 8px 46px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:6px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font:700 17px Fredoka,sans-serif}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--bg);border-radius:12px;overflow:hidden}
+td,th{padding:8px 12px;border-bottom:1px solid var(--line);text-align:left}
+th{font-family:Fredoka,sans-serif;font-weight:600;background:var(--card2)}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+</style>
+<section class="view wrap" id="v-idea" hidden>
+  <div class="ihead">
+    <div><span class="kick" id="ikick">Idea</span><h2 id="ititle">Idea</h2><p id="isub"></p></div>
+    <div id="iscore" style="font:600 18px Fredoka,sans-serif"></div>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-tab="learn" class="on">Lesson</button>
+    <button data-tab="anim">Animation</button>
+    <button data-tab="ex">10 examples</button>
+    <button data-tab="quiz">10 questions</button>
+  </div>
+  <div id="t-learn"></div>
+  <div id="t-anim" hidden></div>
+  <div id="t-ex" hidden></div>
+  <div id="t-quiz" hidden></div>
+  <div style="display:flex;justify-content:space-between;gap:10px;margin-top:26px;flex-wrap:wrap">
+    <button id="prevI">Previous lesson</button><button class="pri" id="nextI">Next lesson</button>
+  </div>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lbox{background:var(--card2);border-radius:20px;padding:clamp(14px,2.5vw,24px)}
+.vis{min-height:220px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.ctl{display:grid;gap:12px;margin-bottom:14px}
+.ctl label{display:grid;gap:2px;font-weight:700}
+.ctl label span{display:flex;justify-content:space-between}
+.ctl label b{color:var(--redd)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px;border:0;padding:0}
+.lbtn{display:flex;gap:8px;flex-wrap:wrap}
+.caps{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}
+.caps li{background:var(--bg);border-radius:12px;padding:8px 12px;border:2px solid transparent;overflow-x:auto;animation:slide .5s ease both}
+.caps li.cur{border-color:var(--red)}
+.br{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center}
+.bl{font-weight:800;font-size:14px;text-align:right}
+.bt{display:flex;height:46px;border-radius:10px;background:var(--bg);overflow:hidden}
+.sg{height:100%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px;white-space:nowrap;overflow:hidden;border-right:2px solid var(--bg)}
+.sg.b{background:var(--blue)}.sg.u{background:var(--mint)}.sg.r{background:#8a63ff}.sg.k{background:var(--sun);color:#1d1b26}
+.sg.x{color:#1d1b26;background:repeating-linear-gradient(45deg,var(--sun) 0 8px,#ffe9a6 8px 16px)}
+.nw{animation:grow 1s cubic-bezier(.3,.9,.4,1) both;transform-origin:left}
+@keyframes grow{from{transform:scaleX(0)}to{transform:none}}
+.grid100{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;max-width:300px;margin:auto;width:100%}
+.grid100 div{aspect-ratio:1;border-radius:3px;background:var(--bg);border:1px solid var(--line)}
+.grid100 div.on{background:var(--red);border-color:var(--red)}
+.grid100 div.on.nw{animation:popc .4s ease both}
+@keyframes popc{from{transform:scale(0)}to{transform:none}}
+.nl{position:relative;height:120px;margin:10px 14px}
+.nl .ax{position:absolute;left:0;right:0;top:60px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--sun) 0 40%,var(--ink) 40% 40.4%,var(--mint) 40.4%)}
+.nl .tk{position:absolute;top:74px;transform:translateX(-50%);font-weight:800;font-size:14px}
+.nl .zl{position:absolute;top:14px;font-weight:800;font-size:14px}
+.nl .mk{position:absolute;top:34px;width:0;transform:translateX(-50%);left:var(--to)}
+.nl .mk.nw{animation:mv 1.4s cubic-bezier(.3,.9,.4,1) both;transform-origin:center}
+@keyframes mv{from{left:var(--fr)}to{left:var(--to)}}
+.nl .mk span{position:absolute;left:50%;transform:translateX(-50%);bottom:0;background:var(--sun);color:#1d1b26;border-radius:10px;padding:2px 10px;font-weight:800;white-space:nowrap}
+.nl .mk::after{content:"";position:absolute;left:-8px;top:0;border:8px solid transparent;border-top:14px solid var(--sun)}
+.blks{display:flex;gap:2px;height:42px}
+.blks div{border-radius:4px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;overflow:hidden}
+.blks .k{background:var(--blue)}.blks .o{background:var(--mint)}.blks .x{color:#1d1b26;background:repeating-linear-gradient(45deg,var(--sun) 0 6px,#ffe9a6 6px 12px)}
+.blks .nw{animation:popc .5s ease both}
+.wcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.wcards div{background:var(--bg);border-radius:12px;padding:10px;font-weight:700;font-size:14px;border:2px solid var(--line);opacity:.45}
+.wcards div.on{opacity:1;border-color:var(--red)}
+.wcards b{display:block;font:600 17px Fredoka,sans-serif;color:var(--redd)}
+.ptxt{background:var(--bg);border-radius:12px;padding:12px;font-weight:600}
+</style>
+
+<style>
+.exs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px}
+.exc{background:var(--card);border-radius:20px;padding:20px}
+.exc h4{font-size:18px;margin-bottom:6px;color:var(--redd)}
+.exc .sl{background:var(--bg);border-radius:10px;padding:6px 12px;margin:6px 0;overflow-x:auto;animation:slide .5s ease both}
+.exc .cc{font-weight:800;color:var(--mint);margin-top:8px}
+.qlist{display:grid;gap:16px}
+.qc{background:var(--card);border-radius:20px;padding:18px;border:3px solid transparent}
+.qc.ok{border-color:var(--mint)}.qc.no{border-color:var(--sun)}
+.qn{display:inline-block;font:600 15px Fredoka,sans-serif;background:var(--ink);color:var(--bg);border-radius:999px;padding:2px 12px;margin-bottom:8px}
+.qn em{font-style:normal;opacity:.75;font-size:13px}
+.qq{font-weight:600;margin-bottom:10px;max-width:75ch}
+.ai{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ai b{font:700 20px Fredoka,sans-serif}
+.ai input{width:min(220px,100%)}
+.op{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px}
+.ob{text-align:left;background:var(--bg)}
+.ob.sel{border-color:var(--blue);background:var(--card2)}
+.ob.good{border-color:var(--mint);background:color-mix(in srgb,var(--mint) 16%,var(--bg))}
+.qa{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.hn{background:var(--bg);border-left:5px solid var(--sun);border-radius:10px;padding:8px 12px;margin-top:10px}
+.fb{margin-top:12px;background:var(--bg);border-radius:12px;padding:10px 14px}
+.fb .sl{padding:3px 0;overflow-x:auto}
+.fb h5{margin:0 0 6px;font:600 17px Fredoka,sans-serif}
+.fb.ok h5{color:var(--mint)}.fb.no h5{color:var(--redd)}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.meter{height:12px;border-radius:6px;background:var(--line);overflow:hidden;flex:1;min-width:140px}
+.meter div{height:100%;background:var(--mint);transition:width .4s}
+</style>
+
+<style>
+.fhead{background:var(--hero);color:#fff;border-radius:22px;padding:clamp(18px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center}
+@media(max-width:700px){.fhead{grid-template-columns:minmax(0,1fr)}}
+.fhead p{margin:.3em 0;opacity:.95}
+.clock{font:700 clamp(40px,8vw,64px)/1 Fredoka,sans-serif;background:#fff;color:#5a2fc2;border-radius:18px;padding:12px 22px;text-align:center}
+.clock small{display:block;font:700 13px Nunito,sans-serif;color:#5d5a6b}
+.sticky{position:sticky;top:112px;z-index:5;background:var(--bg);padding:8px 0;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:2px solid var(--line)}
+.exh{margin:28px 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exh span{background:var(--sun);color:#1d1b26;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+.ctx{background:var(--card2);border-radius:16px;padding:14px 18px;margin-bottom:12px;font-weight:600}
+.res{background:var(--card);border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin:20px 0}
+@media(max-width:600px){.res{grid-template-columns:minmax(0,1fr)}}
+.wa{display:inline-flex;align-items:center;min-height:48px;padding:10px 18px;border-radius:12px;background:var(--mint);color:#fff;font-weight:800;text-decoration:none;margin:6px 6px 6px 0}.wa:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.score{font:700 64px/1 Fredoka,sans-serif;color:var(--redd)}
+.score small{font-size:26px;color:var(--mut)}
+.dlg{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:50;padding:16px}
+.dlg div{background:var(--bg);border-radius:20px;padding:22px;max-width:420px;width:100%}
+.pts{font-size:13px;font-weight:800;color:var(--mut);margin-left:6px}
+footer{border-top:2px solid var(--line);color:var(--mut);font-size:14px}
+footer .wrap{padding-block:22px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+footer details summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+</style>
+<section class="view wrap" id="v-final" hidden>
+  <div class="fhead">
+    <div>
+      <span class="kick">Final assessment</span>
+      <h2 style="color:#fff">30-minute test</h2>
+      <p>4 exercises. The test is marked out of 20, like the official exam. Work on paper first, then type your answers.</p>
+      <p>If the answer is not a whole number, keep 2 digits after the point. Use a calculator only if your teacher says yes.</p>
+    </div>
+    <div class="clock" id="clock">30:00<small>time left</small></div>
+  </div>
+  <div id="fstart" style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+    <input id="sname" placeholder="Your full name" autocomplete="name" style="flex:1;min-width:200px">
+    <button class="pri" id="fgo">Start the test</button>
+  </div>
+  <div id="fbody"></div>
+</section>
+<section class="view wrap" id="slk" hidden></section></main>
+
+<footer>
+  <div class="wrap">
+    <span>SimuLearn · Percentage increase and decrease</span>
+    <button class="pri" id="rf2">Reset all answers and the test</button>
+  </div>
+</footer>
+<div class="dlg" id="dlg" hidden><div><h3 id="dlgt">Submit?</h3><p id="dlgp"></p><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button id="dlgn">Keep working</button><button class="pri" id="dlgy">Submit</button></div></div></div>
+
+<script src="sp-katex.js"></script><script>
+{
+const T=String.raw;
+const m=(t,d)=>{try{return window.katex?katex.renderToString(t,{throwOnError:false,displayMode:!!d}):'<code>'+t+'</code>'}catch(e){return t}};
+const M=t=>m(t,true);
+const $=id=>document.getElementById(id);
+const r6=x=>Math.round(x*1e6)/1e6;
+const th=s=>s.length>3?s.replace(/\B(?=(\d{3})+(?!\d))/g,'\\,'):s;
+function F(x){x=r6(x);const n=x<0;x=Math.abs(x);let s=String(Math.round(x*10000)/10000);let [i,d]=s.split('.');return (n?'-':'')+th(i)+(d?'.'+d:'')}
+function D(x){x=Math.round(x*100)/100;const n=x<0;x=Math.abs(x);let s=Number.isInteger(x)?String(x):x.toFixed(2);let [i,d]=s.split('.');return (n?'-':'')+'\\$'+th(i)+(d?'.'+d:'')}
+const Pc=x=>F(x)+'\\%';
+const tN=x=>F(x).replace(/\\,/g,' ');
+const tD=x=>D(x).replace('\\$','$').replace(/\\,/g,' ');
+const S=(...l)=>l.map(x=>`<div class="sl">${m(x)}</div>`).join('');
+const H=(...l)=>l.join('');
+
+function mul(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+let R=Math.random;
+const ri=(a,b)=>a+Math.floor(R()*(b-a+1));
+const pk=a=>a[Math.floor(R()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function mc(q,cor,wr,h,s){const all=[cor];for(const w of wr)if(!all.includes(w)&&all.length<4)all.push(w);const o=sh(all);return{q,t:'m',o,a:o.indexOf(cor),h,s}}
+const N=(q,a,u,h,s,tol)=>({q,t:'n',a:r6(a),u,h,s,tol});
+const inc=p=>r6(1+p/100),dec=p=>r6(1-p/100);
+
+let SEED;
+SEED=10000+Math.floor(Math.random()*90000);
+
+/* ---------- worked-example builders ---------- */
+const X={
+pct:(t,A,q,c)=>({q:q||`Find ${t}% of ${tN(A)}.`,s:[T`${F(t)}\%\text{ of }${F(A)}=${F(A)}\times\frac{${F(t)}}{100}`,T`=${F(A*t/100)}`],c:c||`${t}% of ${tN(A)} is ${tN(A*t/100)}.`}),
+asp:(a,b,q,c)=>({q,s:[T`\frac{${F(a)}}{${F(b)}}\times 100`,T`=${F(a/b)}\times 100`,T`=${F(a/b*100)}\%`],c}),
+inc:(A,t,q,c)=>({q:q||`Increase ${tN(A)} by ${t}%.`,s:[T`\text{Multiplier}=1+\frac{${t}}{100}=${F(inc(t))}`,T`\text{Final value}=${F(A)}\times ${F(inc(t))}`,T`=${F(A*inc(t))}`],c:c||`The answer is ${tN(A*inc(t))}.`}),
+inc2:(A,t,q,c)=>({q,s:[T`\text{Increase}=${F(A)}\times\frac{${t}}{100}=${F(A*t/100)}`,T`\text{New price}=${F(A)}+${F(A*t/100)}`,T`=${F(A*inc(t))}`,T`\text{Check: }${F(A)}\times ${F(inc(t))}=${F(A*inc(t))}`],c}),
+dec:(A,t,q,c)=>({q:q||`Decrease ${tN(A)} by ${t}%.`,s:[T`\text{Multiplier}=1-\frac{${t}}{100}=${F(dec(t))}`,T`\text{Final value}=${F(A)}\times ${F(dec(t))}`,T`=${F(A*dec(t))}`],c:c||`The answer is ${tN(A*dec(t))}.`}),
+dec2:(A,t,q,c)=>({q,s:[T`\text{Discount}=${F(A)}\times\frac{${t}}{100}=${F(A*t/100)}`,T`\text{New price}=${F(A)}-${F(A*t/100)}`,T`=${F(A*dec(t))}`,T`\text{Check: }${F(A)}\times ${F(dec(t))}=${F(A*dec(t))}`],c}),
+mw:(t,up)=>({q:`Write the multiplier for ${up?'an increase':'a decrease'} of ${t}%.`,s:[T`1${up?'+':'-'}\frac{${t}}{100}`,T`=${F(up?inc(t):dec(t))}`],c:`The multiplier is ${tN(up?inc(t):dec(t))}.`}),
+mr:k=>({q:`A number is multiplied by ${tN(k)}. Does it go up or down? By how much?`,s:k>1?[T`${F(k)}>1\ \Rightarrow\ \text{it goes up}`,T`(${F(k)}-1)\times 100=${F((k-1)*100)}`]:k<1?[T`${F(k)}<1\ \Rightarrow\ \text{it goes down}`,T`(1-${F(k)})\times 100=${F((1-k)*100)}`]:[T`1=1\ \Rightarrow\ \text{it stays the same}`],c:k>1?`It goes up by ${tN((k-1)*100)}%.`:k<1?`It goes down by ${tN((1-k)*100)}%.`:'No change.'}),
+mf:(a,b,q)=>({q,s:[T`\text{Multiplier}=\frac{\text{final value}}{\text{initial value}}=\frac{${F(b)}}{${F(a)}}`,T`=${F(b/a)}`,b>a?T`(${F(b/a)}-1)\times 100=${F((b/a-1)*100)}`:T`(1-${F(b/a)})\times 100=${F((1-b/a)*100)}`],c:`The multiplier is ${tN(b/a)}: ${b>a?'an increase':'a decrease'} of ${tN(Math.abs(b/a-1)*100)}%.`}),
+chg:(a,b,q)=>{const p=(b-a)/a*100;return{q,s:[T`\frac{\text{final value}-\text{initial value}}{\text{initial value}}\times 100`,T`=\frac{${F(b)}-${F(a)}}{${F(a)}}\times 100`,T`=\frac{${F(b-a)}}{${F(a)}}\times 100`,T`=${F(p)}\%`],c:p>0?`Positive: an increase of ${tN(p)}%.`:`Negative: a decrease of ${tN(-p)}%.`}},
+org:(b,t,up,q,c)=>({q,s:[T`\text{Multiplier}=1${up?'+':'-'}\frac{${t}}{100}=${F(up?inc(t):dec(t))}`,T`\text{Initial value}=\frac{\text{final value}}{\text{multiplier}}=\frac{${F(b)}}{${F(up?inc(t):dec(t))}}`,T`=${F(b/(up?inc(t):dec(t)))}`],c}),
+suc:(A,ts,q,c)=>{const ms=ts.map(t=>inc(t));const k=ms.reduce((x,y)=>x*y,1);return{q,s:[T`${F(A)}\times ${ms.map(F).join(T`\times `)}`,T`=${F(A)}\times ${F(k)}`,T`=${F(A*k)}`],c}}
+};
+
+/* ================= LESSONS ================= */
+const IDEAS=[
+{name:'Percent of a number',short:'Percent of',sub:'What a percent means, and how to find t% of a number.',
+notes:{
+sup:()=>H(`<h3>Think of 100 small squares</h3><p><b>Percent</b> means <b>out of 100</b>. ${m(T`25\%`)} means 25 squares out of 100.</p>`,
+M(T`50\%=\frac{50}{100}=\frac{1}{2} \qquad 25\%=\frac{25}{100}=\frac{1}{4} \qquad 10\%=\frac{10}{100}=\frac{1}{10}`),
+`<h4>3 easy steps</h4><ol class="steps"><li>Write the percent over 100: ${m(T`t\%=\frac{t}{100}`)}</li><li>Multiply by the number.</li><li>Write the answer.</li></ol>`,
+`<p><b>Try it:</b> ${m(T`10\%\text{ of }60=60\times\frac{10}{100}=6`)}.</p>`),
+core:()=>H(`<div class="rule"><h4>Rule</h4>${M(T`t\%\ \text{of a number } A = A\times\frac{t}{100}`)}</div>`,
+`<h4>Percent to decimal: divide by 100</h4>`,M(T`35\%=0.35 \qquad 7\%=0.07 \qquad 12.5\%=0.125`),
+`<div class="rule"><h4>Rule</h4>${M(T`a\ \text{out of}\ b\ \text{as a percent} = \frac{a}{b}\times 100`)}</div>`,
+`<div class="warn"><b>Be careful:</b> ${m(T`7\%=0.07`)}, not ${m('0.7')}.</div>`),
+ch:()=>H(`<h3>Quick tricks</h3><ul><li>${m(T`10\%`)}: divide by 10. ${m(T`5\%`)}: half of ${m(T`10\%`)}. ${m(T`1\%`)}: divide by 100.</li><li>${m(T`15\%\text{ of }80 = 8+4 = 12`)}</li><li>${m(T`150\%\text{ of }40 = 1.5\times 40 = 60`)}: more than ${m(T`100\%`)} gives a bigger number.</li></ul>`,
+`<div class="exam"><b>Exam tip:</b> always write the line ${m(T`A\times\frac{t}{100}=\dots`)}. A number alone can lose marks.</div>`)},
+ex:[X.pct(10,60),X.pct(50,46),X.pct(25,80),X.pct(15,60),X.pct(18,350),X.pct(12.5,640),
+X.pct(35,40,'In a class of 40 students, 35% wear glasses. How many students wear glasses?','14 students wear glasses.'),
+X.pct(20,1500,'Ali earns $1 500. He saves 20% of it. How much does he save?','He saves $300.'),
+X.asp(34,40,'Rana got 34 out of 40 in a test. Write her mark as a percent.','Her mark is 85%.'),
+X.asp(9,25,'9 out of 25 students walk to school. What percent is this?','36% of the students walk to school.')],
+gen(){const L=[];let p,Q,a,k,b,n,t;
+p=pk([10,20,25,30,40,50,60,75]);Q=ri(2,30)*20;a=p*Q/100;
+L.push(N(`Find ${m(Pc(p))} of ${m(F(Q))}.`,a,'',`${m(T`${F(Q)}\times\frac{${p}}{100}`)}`,S(T`${F(Q)}\times\frac{${p}}{100}=${F(a)}`)));
+p=pk([3,7,9,12,35,45,8,4]);
+L.push(mc(`${m(Pc(p))} as a decimal is:`,m(F(p/100)),[m(F(p/10)),m(F(p/1000)),m(F(p))],'Divide by 100.',S(T`${p}\%=\frac{${p}}{100}=${F(p/100)}`)));
+Q=ri(12,90)*10;k=pk([2,3,4,6,7,9]);
+L.push(N(`${m(T`10\%`)} of ${m(F(Q))} is ${m(F(Q/10))}. Now find ${m(Pc(k*10))} of ${m(F(Q))}.`,Q*k/10,'',`${m(Pc(k*10))} is ${k} times ${m(T`10\%`)}.`,S(T`${k}\times ${F(Q/10)}=${F(Q*k/10)}`)));
+const fr=[[25,1,4],[50,1,2],[20,1,5],[75,3,4],[10,1,10],[40,2,5]];const f=pk(fr);
+L.push(mc(`Which fraction is equal to ${m(Pc(f[0]))}?`,m(T`\frac{${f[1]}}{${f[2]}}`),sh(fr.filter(x=>x!==f).map(x=>m(T`\frac{${x[1]}}{${x[2]}}`))).concat([m(T`\frac{1}{${f[0]}}`)]),`Write ${m(T`\frac{${f[0]}}{100}`)} and simplify.`,S(T`\frac{${f[0]}}{100}=\frac{${f[1]}}{${f[2]}}`)));
+n=pk([20,25,30,40,50]);do{p=pk([10,20,30,40,60,80,50,70,90,24,36,44])}while((p*n)%100);
+L.push(N(`In a class of ${m(F(n))} students, ${m(Pc(p))} are girls. How many girls are there?`,p*n/100,'',`Find ${m(Pc(p))} of ${m(F(n))}.`,S(T`${n}\times\frac{${p}}{100}=${F(p*n/100)}`)));
+b=pk([20,25,40,50,80,200]);do{k=pk([10,15,20,30,35,40,60,75,80,45,65])}while((b*k)%100);a=b*k/100;
+L.push(N(`${m(F(a))} out of ${m(F(b))} is what percent?`,k,'%',`${m(T`\frac{a}{b}\times 100`)}`,S(T`\frac{${F(a)}}{${F(b)}}\times 100=${k}\%`)));
+[p,Q]=pk([[12.5,640],[12.5,480],[2.5,400],[17.5,200],[7.5,120],[37.5,160]]);
+L.push(N(`Find ${m(Pc(p))} of ${m(F(Q))}.`,p*Q/100,'',`${m(Pc(p))} = ${m(F(p/100))}`,S(T`${F(Q)}\times ${F(p/100)}=${F(p*Q/100)}`)));
+Q=ri(12,60)*100;p=ri(2,9);
+L.push(N(`${m(T`1\%`)} of ${m(F(Q))} is ${m(F(Q/100))}. Find ${m(Pc(p))} of ${m(F(Q))}.`,p*Q/100,'',`Multiply by ${p}.`,S(T`${p}\times ${F(Q/100)}=${F(p*Q/100)}`)));
+p=pk([20,25,40,50]);Q=ri(4,20)*20;a=p*Q/100;
+L.push(mc(`Choose the correct answer: ${m(Pc(p))} of ${m(F(Q))} is`,m(F(a)),[m(F(Q/p)),m(F(p*Q/10)),m(F(Q-p)),m(F(a*2))],`${m(T`\frac{${p}}{100}`)}`,S(T`${Q}\times\frac{${p}}{100}=${F(a)}`)));
+t=pk([20,40,50,25]);do{k=pk([60,65,70,75,80,85,90,95])}while((t*k)%100);
+L.push(N(`Rana got ${m(F(t*k/100))} out of ${m(F(t))} in a test. Write her mark as a percent.`,k,'%',`${m(T`\frac{\text{mark}}{\text{total}}\times 100`)}`,S(T`\frac{${F(t*k/100)}}{${t}}\times 100=${k}\%`)));
+return L}},
+
+{name:'Increase by a percent',short:'Increase',sub:'The price goes up. Multiply by 1 + t/100.',
+notes:{
+sup:()=>H(`<h3>Going up: add a piece on top</h3><p>When a price goes up, you pay the old price <b>plus</b> an extra piece.</p>`,
+`<ol class="steps"><li>Find the extra piece: ${m(T`A\times\frac{t}{100}`)}</li><li>Add it to the old price.</li><li>Write the answer with ${m(T`\$`)}.</li></ol>`,
+`<p><b>Try it:</b> a jacket costs ${m(D(60))} and goes up by ${m(T`10\%`)}. Extra piece ${m(T`=60\times\frac{10}{100}=6`)}. New price ${m(T`=60+6=\$66`)}.</p>`,
+`<div class="warn"><b>Shortcut:</b> just multiply by ${m('1.10')}: ${m(T`60\times 1.10=66`)}.</div>`),
+core:()=>H(`<div class="rule"><h4>Rule</h4><p style="margin:0">To increase a number ${m('A')} by ${m(T`t\%`)}:</p>${M(T`\text{Final value}=A\times\left(1+\frac{t}{100}\right)`)}<p style="margin:0">${m(T`1+\frac{t}{100}`)} is called the <b>multiplier</b>.</p></div>`,
+M(T`+12\%\to\times 1.12 \qquad +5\%\to\times 1.05 \qquad +40\%\to\times 1.40`),
+`<div class="warn"><b>Be careful:</b> ${m(T`+5\%`)} means ${m(T`\times 1.05`)}, not ${m(T`\times 1.5`)}.</div>`),
+ch:()=>H(`<h3>Why one step is enough</h3>`,M(T`A+A\times\frac{t}{100}=A\times\left(1+\frac{t}{100}\right)`),
+`<ul><li>${m(T`+100\%`)}: the number doubles (${m(T`\times 2`)}).</li><li>${m(T`+150\%`)}: ${m(T`\times 2.5`)}.</li></ul>`,
+`<div class="exam"><b>Exam tip:</b> "Show that the new price is ${m(D(69))}". Write: ${m(T`60\times 1.15=69`)}.</div>`)},
+ex:[X.inc2(60,15,'A jacket costs $60. Its price goes up by 15%. Find the increase and the new price.','The new price is $69.'),
+X.inc(450,8,'A monthly rent of $450 goes up by 8%. Find the new rent.','The new rent is $486.'),
+X.inc(125,12,'A watch costs $125. Its price goes up by 12%. Find the new price.','The new price is $140.'),
+X.inc(80,35),
+X.inc2(40,10,'A T-shirt costs $40. Its price goes up by 10%. Find the increase and the new price.','The new price is $44.'),
+X.inc(1500,4,'Sami earns $1 500 a month. He gets a 4% raise. Find his new salary.','His new salary is $1 560.'),
+X.inc(5000,2,'A village has 5 000 people. The number of people goes up by 2%. Find the new number.','There are 5 100 people.'),
+X.inc(200,100,undefined,'The answer is 400: the number doubles.'),
+X.inc(699,11,'A phone costs $699. A tax (VAT) of 11% is added. Find the price with VAT.','The price with VAT is $775.89.'),
+X.inc(30,50,'A cinema ticket costs $30. The price goes up by 50%. Find the new price.','The new price is $45.')],
+gen(){const L=[];let p,P,a,k;
+p=ri(2,60);
+L.push(N(`Write the multiplier for an increase of ${m(Pc(p))}.`,inc(p),'',`${m(T`1+\frac{t}{100}`)}`,S(T`1+\frac{${p}}{100}=${F(inc(p))}`)));
+P=ri(4,40)*10;p=pk([5,10,15,20,25,30,40]);
+L.push(N(`A jacket costs ${m(D(P))}. The price goes up by ${m(Pc(p))}. Find the increase (the extra piece).`,P*p/100,'$',`${m(T`${P}\times\frac{${p}}{100}`)}`,S(T`${P}\times\frac{${p}}{100}=${D(P*p/100)}`)));
+P=ri(3,30)*20;p=pk([5,10,15,20,35]);
+L.push(N(`Shoes cost ${m(D(P))}. The price goes up by ${m(Pc(p))}. Find the new price.`,P*inc(p),'$',`Find the extra piece, then add it to ${m(F(P))}.`,S(T`\text{Increase}=${P}\times\frac{${p}}{100}=${F(P*p/100)}`,T`\text{New price}=${P}+${F(P*p/100)}=${D(P*inc(p))}`)));
+P=ri(30,90)*10;p=pk([2,4,5,6,8,10]);
+L.push(N(`A monthly rent is ${m(D(P))}. It goes up by ${m(Pc(p))}. Use the multiplier to find the new rent.`,P*inc(p),'$',`The multiplier is ${m(F(inc(p)))}.`,S(T`${F(P)}\times ${F(inc(p))}=${D(P*inc(p))}`)));
+p=ri(3,40);
+L.push(mc(`To increase a number by ${m(Pc(p))}, we multiply it by:`,m(F(inc(p))),[m(F(p/100)),m(F(dec(p))),m(F(1+p/10))],`Start from 1 and add ${m(F(p/100))}.`,S(T`1+\frac{${p}}{100}=${F(inc(p))}`)));
+P=ri(8,30)*100;p=pk([2,3,4,5,6,8,10]);
+L.push(N(`Sami earns ${m(D(P))} a month. He gets a ${m(Pc(p))} raise. Find his new salary.`,P*inc(p),'$',`Multiply by ${m(F(inc(p)))}.`,S(T`${F(P)}\times ${F(inc(p))}=${D(P*inc(p))}`)));
+P=ri(20,90)*100;p=pk([2,3,4,5,6,8,12,15]);
+L.push(N(`A town has ${m(F(P))} people. The number goes up by ${m(Pc(p))}. Find the new number of people.`,P*inc(p),'',`Multiplier ${m(F(inc(p)))}.`,S(T`${F(P)}\times ${F(inc(p))}=${F(P*inc(p))}`)));
+P=ri(15,250);
+L.push(N(`The number ${m(F(P))} increases by ${m(T`100\%`)}. Find the new number.`,2*P,'',`${m(T`+100\%`)} means ${m(T`\times 2`)}.`,S(T`${P}\times 2=${F(2*P)}`)));
+P=pk([40,60,80,120]);p=pk([12,15,18,25]);
+L.push(mc(`A jacket costs ${m(D(P))}. The price goes up by ${m(Pc(p))}. Which calculation gives the new price?`,m(T`${P}\times ${F(inc(p))}`),[m(T`${P}+${p}`),m(T`${P}\times ${F(p/100)}`),m(T`${P}\times ${F(1+p/10)}`)],`Multiplier ${m(T`1+\frac{${p}}{100}`)}.`,S(T`${P}\times ${F(inc(p))}=${D(P*inc(p))}`)));
+P=ri(5,20)*20;p=pk([10,15,20,25]);a=P*p/100;k=a+pk([-5,5,-3,3]);
+const A=P*inc(p),B=P+k;
+L.push(mc(`A bag costs ${m(D(P))} in two shops. Shop A adds ${m(Pc(p))}. Shop B adds ${m(D(k))}. Where is the bag more expensive now?`,A>B?'Shop A':'Shop B',A>B?['Shop B','Same price']:['Shop A','Same price'],`Find the new price in each shop.`,S(T`\text{A: }${P}\times ${F(inc(p))}=${D(A)}`,T`\text{B: }${P}+${F(k)}=${D(B)}`)));
+return L}},
+
+{name:'Decrease by a percent',short:'Decrease',sub:'The price goes down (a discount). Multiply by 1 − t/100.',
+notes:{
+sup:()=>H(`<h3>Going down: take a piece away</h3><p>In a sale, the shop takes a piece away from the price. This piece is the <b>discount</b>.</p>`,
+`<ol class="steps"><li>Find the discount: ${m(T`A\times\frac{t}{100}`)}</li><li>Take it away from the old price.</li><li>Write the answer with ${m(T`\$`)}.</li></ol>`,
+`<p><b>Try it:</b> a T-shirt costs ${m(D(40))} with ${m(T`25\%`)} off. Discount ${m(T`=40\times\frac{25}{100}=10`)}. New price ${m(T`=40-10=\$30`)}.</p>`,
+`<div class="warn"><b>Shortcut:</b> just multiply by ${m('0.75')}: ${m(T`40\times 0.75=30`)}.</div>`),
+core:()=>H(`<div class="rule"><h4>Rule</h4><p style="margin:0">To decrease a number ${m('A')} by ${m(T`t\%`)}:</p>${M(T`\text{Final value}=A\times\left(1-\frac{t}{100}\right)`)}<p style="margin:0">${m(T`1-\frac{t}{100}`)} is the <b>multiplier</b>.</p></div>`,
+M(T`-25\%\to\times 0.75 \qquad -10\%\to\times 0.90 \qquad -7\%\to\times 0.93`),
+`<div class="warn"><b>Be careful:</b> ${m(T`-7\%`)} means ${m(T`\times 0.93`)}, not ${m(T`\times 0.3`)}.</div>`),
+ch:()=>H(`<h3>Go further</h3>`,M(T`A-A\times\frac{t}{100}=A\times\left(1-\frac{t}{100}\right)`),
+`<ul><li>${m(T`-50\%`)}: half (${m(T`\times 0.5`)}).</li><li>${m(T`-100\%`)}: free (${m(T`\times 0`)}).</li><li>A car of ${m(D(18000))} loses ${m(T`12\%`)}: ${m(T`18\,000\times 0.88=15\,840`)}.</li></ul>`,
+`<div class="exam"><b>Exam tip:</b> "1) Calculate the discount. 2) Deduce the new price." In part 2, use your answer of part 1.</div>`)},
+ex:[X.dec2(320,25,'A phone costs $320. The shop gives 25% off. Find the discount and the new price.','The new price is $240.'),
+X.dec(18000,12,'A car is worth $18 000. It loses 12% of its value in one year. Find its new value.','The car is worth $15 840.'),
+X.dec(640,15),
+X.dec(1200,18,'A sofa costs $1 200. Find its price after an 18% discount.','The new price is $984.'),
+X.dec2(40,25,'A T-shirt costs $40 with 25% off. Find the discount and the new price.','The new price is $30.'),
+X.dec(250,30,'A bicycle costs $250. The shop gives 30% off. Find the new price.','The new price is $175.'),
+X.dec(90,10,'A bag costs $90. It is sold with 10% off. Find the new price.','The new price is $81.'),
+X.dec(500,50,undefined,'The answer is 250: half of 500.'),
+X.dec(1000,7,'A TV costs $1 000. It gets a 7% discount. Find the new price.','The new price is $930.'),
+X.dec(60,20,'Shoes cost $60. Find the price after 20% off.','The new price is $48.')],
+gen(){const L=[];let p,P,k,A,B;
+p=ri(2,60);
+L.push(N(`Write the multiplier for a decrease of ${m(Pc(p))}.`,dec(p),'',`${m(T`1-\frac{t}{100}`)}`,S(T`1-\frac{${p}}{100}=${F(dec(p))}`)));
+P=ri(4,50)*10;p=pk([10,15,20,25,30,40]);
+L.push(N(`A phone costs ${m(D(P))}. The shop gives ${m(Pc(p))} off. Find the discount.`,P*p/100,'$',`${m(T`${P}\times\frac{${p}}{100}`)}`,S(T`${P}\times\frac{${p}}{100}=${D(P*p/100)}`)));
+P=ri(4,50)*10;p=pk([10,15,20,25,30,40]);
+L.push(N(`A bag costs ${m(D(P))}. It is sold with ${m(Pc(p))} off. Find the new price.`,P*dec(p),'$',`Take the discount away from ${m(F(P))}.`,S(T`\text{Discount}=${P}\times\frac{${p}}{100}=${F(P*p/100)}`,T`\text{New price}=${P}-${F(P*p/100)}=${D(P*dec(p))}`)));
+P=ri(8,30)*1000;p=pk([8,10,12,15,20]);
+L.push(N(`A car is worth ${m(D(P))}. It loses ${m(Pc(p))} of its value. Find its new value.`,P*dec(p),'$',`Multiply by ${m(F(dec(p)))}.`,S(T`${F(P)}\times ${F(dec(p))}=${D(P*dec(p))}`)));
+p=ri(3,40);
+L.push(mc(`A discount of ${m(Pc(p))} means we multiply the price by:`,m(F(dec(p))),[m(F(p/100)),m(F(inc(p))),m(F(100-p))],`You pay ${m(T`(100-${p})\%`)} of the price.`,S(T`1-\frac{${p}}{100}=${F(dec(p))}`)));
+P=ri(6,60)*5;p=pk([10,20,30,40,50]);
+L.push(N(`A dress costs ${m(D(P))}. It is "${m(Pc(p))} off". How much do you pay?`,P*dec(p),'$',`Multiplier ${m(F(dec(p)))}.`,S(T`${F(P)}\times ${F(dec(p))}=${D(P*dec(p))}`)));
+p=pk([5,8,12,15,20,35,45]);
+L.push(N(`With ${m(Pc(p))} off, you pay what percent of the price?`,100-p,'%',`The full price is ${m(T`100\%`)}.`,S(T`100\%-${p}\%=${100-p}\%`)));
+P=ri(15,300)*2;
+L.push(N(`The number ${m(F(P))} decreases by ${m(T`50\%`)}. Find the new number.`,P/2,'',`${m(T`-50\%`)} means half.`,S(T`${P}\times 0.5=${F(P/2)}`)));
+P=ri(6,30)*10;p=pk([10,20,25]);k=P*p/100+pk([-4,4,-6,6]);A=P*dec(p);B=P-k;
+L.push(mc(`A coat costs ${m(D(P))}. Shop A gives ${m(Pc(p))} off. Shop B gives ${m(D(k))} off. Where is the coat cheaper?`,A<B?'Shop A':'Shop B',A<B?['Shop B','Same price']:['Shop A','Same price'],`Find both new prices.`,S(T`\text{A: }${P}\times ${F(dec(p))}=${D(A)}`,T`\text{B: }${P}-${F(k)}=${D(B)}`)));
+A=ri(3,20)*5;B=ri(3,20)*5;p=pk([10,20,25,30]);
+L.push(N(`Maya buys a book at ${m(D(A))} and a bag at ${m(D(B))}. She gets ${m(Pc(p))} off the total. How much does she pay?`,(A+B)*dec(p),'$',`Add first, then multiply.`,S(T`${A}+${B}=${A+B}`,T`${A+B}\times ${F(dec(p))}=${D((A+B)*dec(p))}`)));
+return L}},
+
+{name:'The multiplier',short:'Multiplier',sub:'One number that tells you if the value goes up, goes down or stays the same.',
+notes:{
+sup:()=>H(`<h3>The multiplier is a shortcut</h3><p>Start from ${m('1')} (that is ${m(T`100\%`)}). Going up: <b>add</b>. Going down: <b>take away</b>.</p>`,
+`<div class="tbl"><table><thead><tr><th>Change</th><th>Work</th><th>Multiplier</th></tr></thead><tbody>`+
+[['+20\\%','1+0.20','1.20'],['+5\\%','1+0.05','1.05'],['+100\\%','1+1','2'],['-30\\%','1-0.30','0.70'],['-7\\%','1-0.07','0.93'],['-50\\%','1-0.50','0.50']].map(r=>`<tr>${r.map(c=>`<td>${m(c)}</td>`).join('')}</tr>`).join('')+`</tbody></table></div>`),
+core:()=>H(`<div class="rule"><h4>Rule</h4>${M(T`\text{Increase of } t\%:\ \ 1+\frac{t}{100}\qquad\qquad \text{Decrease of } t\%:\ \ 1-\frac{t}{100}`)}</div>`,
+`<div class="rule"><h4>Rule</h4>${M(T`\text{multiplier}>1:\ \text{goes up}\qquad \text{multiplier}<1:\ \text{goes down}\qquad \text{multiplier}=1:\ \text{same}`)}</div>`,
+`<p>${m('1.35')}: goes up by ${m(T`35\%`)}. ${m('0.82')}: goes down by ${m(T`18\%`)}.</p>`,
+`<div class="warn"><b>Be careful:</b> ${m('1.5')} means up by ${m(T`50\%`)}, not ${m(T`1.5\%`)}.</div>`),
+ch:()=>H(`<h3>Find the multiplier from two numbers</h3>`,M(T`\text{Multiplier}=\frac{\text{final value}}{\text{initial value}}`),`<p>${m('80')} becomes ${m('92')}: ${m(T`\frac{92}{80}=1.15`)}, so up by ${m(T`15\%`)}.</p>`,
+`<div class="exam"><b>Exam tip:</b> in "choose the correct answer", first ask: is it bigger or smaller than 1?</div>`)},
+ex:[X.mw(9,1),X.mw(40,0),X.mw(5,1),X.mw(7,0),X.mw(100,1),X.mr(1.25),X.mr(0.85),X.mr(1),X.mr(2.5),
+X.mf(80,92,'A price goes from $80 to $92. Find the multiplier and the percent of change.')],
+gen(){const L=[];let p,m1,k,Q,A;
+p=ri(1,99);L.push(N(`Write the multiplier for an increase of ${m(Pc(p))}.`,inc(p),'',`${m(T`1+\frac{t}{100}`)}`,S(T`1+\frac{${p}}{100}=${F(inc(p))}`)));
+p=ri(1,99);L.push(N(`Write the multiplier for a decrease of ${m(Pc(p))}.`,dec(p),'',`${m(T`1-\frac{t}{100}`)}`,S(T`1-\frac{${p}}{100}=${F(dec(p))}`)));
+k=pk([5,12,25,40,60,150]);m1=inc(k);
+L.push(mc(`We multiply a price by ${m(F(m1))}. This means:`,`up by ${m(Pc(k))}`,[`up by ${m(Pc(m1))}`,`down by ${m(Pc(k))}`,`up by ${m(Pc(k*10))}`],`${m(F(m1))} is bigger than 1. Find ${m(T`(${F(m1)}-1)\times 100`)}.`,S(T`(${F(m1)}-1)\times 100=${k}`)));
+k=ri(2,70);m1=dec(k);
+L.push(N(`A number is multiplied by ${m(F(m1))}. It goes down by what percent?`,k,'%',`${m(T`(1-\text{multiplier})\times 100`)}`,S(T`(1-${F(m1)})\times 100=${k}\%`)));
+m1=pk([0.85,1.07,1,0.99,1.3,2,0.5,1.002]);
+L.push(mc(`A number is multiplied by ${m(F(m1))}. The number:`,m1>1?'goes up':m1<1?'goes down':'stays the same',['goes up','goes down','stays the same'],`Compare with 1.`,S(T`${F(m1)} ${m1>1?'>':m1<1?'<':'='} 1`)));
+m1=pk([1.5,2,2.5,3,1.75]);
+L.push(N(`A number is multiplied by ${m(F(m1))}. It goes up by what percent?`,(m1-1)*100,'%',`${m(T`(\text{multiplier}-1)\times 100`)}`,S(T`(${F(m1)}-1)\times 100=${F((m1-1)*100)}\%`)));
+p=pk([6,15,22,35,48]);
+L.push(N(`After an increase of ${m(Pc(p))}, the new number is what percent of the old number?`,100+p,'%',`The old number is ${m(T`100\%`)}.`,S(T`100\%+${p}\%=${100+p}\%`)));
+p=ri(2,9);
+L.push(mc(`Which multiplier means a decrease of ${m(Pc(p))}?`,m(F(dec(p))),[m(F(1-p/10)),m(F(inc(p))),m(F(p/100))],`${m(T`${p}\%=${F(p/100)}`)}`,S(T`1-${F(p/100)}=${F(dec(p))}`)));
+Q=ri(20,90)*10;m1=pk([1.08,0.92,1.25,0.75,1.4,0.6]);
+L.push(N(`Multiply ${m(F(Q))} by the multiplier ${m(F(m1))}.`,Q*m1,'',`Multiply.`,S(T`${F(Q)}\times ${F(m1)}=${F(Q*m1)}`)));
+A=ri(4,40)*10;m1=pk([1.1,1.2,0.8,0.9,1.25,0.75,1.05,0.95]);
+L.push(N(`A price goes from ${m(D(A))} to ${m(D(A*m1))}. Find the multiplier.`,m1,'',`${m(T`\frac{\text{final value}}{\text{initial value}}`)}`,S(T`\frac{${F(A*m1)}}{${F(A)}}=${F(m1)}`)));
+return L}},
+
+{name:'Percent of change',short:'% of change',sub:'How much did it change, compared with the start?',
+notes:{
+sup:()=>H(`<h3>Compare with the start</h3><ol class="steps"><li>Find the change: final value − initial value.</li><li>Divide by the <b>initial</b> value (the start).</li><li>Multiply by 100.</li><li>Positive: it went up. Negative: it went down.</li></ol>`,
+`<p><b>Try it:</b> a sandwich goes from ${m(D(4))} to ${m(D(5))}. ${m(T`\frac{5-4}{4}\times 100=25\%`)}: up by ${m(T`25\%`)}.</p>`),
+core:()=>H(`<div class="rule"><h4>Rule</h4>${M(T`\text{Percent of change}=\frac{\text{final value}-\text{initial value}}{\text{initial value}}\times 100`)}</div>`,
+`<p>Positive answer: an <b>increase</b>. Negative answer: a <b>decrease</b>.</p>`,
+`<div class="warn"><b>Be careful:</b> divide by the <b>initial</b> value, not the final value.</div>`),
+ch:()=>H(`<h3>Going back is not the same percent</h3><p>${m('80')} to ${m('100')}: ${m(T`+25\%`)} (we divide by 80). ${m('100')} back to ${m('80')}: ${m(T`-20\%`)} (we divide by 100).</p>`,
+`<div class="exam"><b>Exam tip:</b> "Calculate the percent of change. Is it an increase or a decrease?" Always write the word <b>increase</b> or <b>decrease</b>.</div>`)},
+ex:[X.chg(1.25,1.50,'A pack of bread went from $1.25 to $1.50. Find the percent of change.'),
+X.chg(900,765,'A laptop was $900. Now it is $765. Find the percent of change.'),
+X.chg(640,720,'A school had 640 students. Now it has 720. Find the percent of change.'),
+X.chg(20,17,'A fuel tank went from $20 to $17. Find the percent of change.'),
+X.chg(250,310,'A sports club went from 250 to 310 members. Find the percent of change.'),
+X.chg(12,10.2,'A kilogram of cheese went from $12 to $10.20. Find the percent of change.'),
+X.chg(80,100,'A number goes from 80 to 100. Find the percent of change.'),
+X.chg(100,80,'A number goes from 100 to 80. Find the percent of change.'),
+X.chg(4,5,'A sandwich went from $4 to $5. Find the percent of change.'),
+X.chg(50,100,'A price goes from $50 to $100. Find the percent of change.')],
+gen(){const L=[];let A,B,k,P,d;
+A=ri(2,30)*20;k=pk([10,20,25,30,40,50,15]);B=A*inc(k);
+L.push(N(`A price went from ${m(D(A))} to ${m(D(B))}. Find the percent of increase.`,k,'%',`${m(T`\frac{\text{final}-\text{initial}}{\text{initial}}\times 100`)}`,S(T`\frac{${F(B)}-${F(A)}}{${F(A)}}\times 100=${F(k)}\%`)));
+A=ri(2,30)*20;k=pk([10,15,20,25,30,40]);B=A*dec(k);
+L.push(N(`A price went from ${m(D(A))} to ${m(D(B))}. Find the percent of decrease.`,k,'%',`Divide the change by ${m(F(A))}.`,S(T`\frac{${F(B)}-${F(A)}}{${F(A)}}\times 100=${F(-k)}\%`,T`\text{Decrease of }${k}\%`)));
+A=ri(10,99);B=A+pk([-7,-3,4,9,12,-15]);
+L.push(mc(`A number goes from ${m(F(A))} to ${m(F(B))}. The percent of change is:`,B>A?'positive: an increase':'negative: a decrease',['positive: an increase','negative: a decrease','zero'],`Look at final − initial.`,S(T`${B}-${A}=${B-A}`)));
+L.push(mc(`Which rule gives the percent of change?`,m(T`\frac{\text{final}-\text{initial}}{\text{initial}}\times 100`),[m(T`\frac{\text{final}-\text{initial}}{\text{final}}\times 100`),m(T`\frac{\text{final}}{\text{initial}}\times 100`),m(T`\frac{\text{initial}-\text{final}}{100}`)],`We compare with the start.`,S(T`\frac{\text{final}-\text{initial}}{\text{initial}}\times 100`)));
+A=ri(5,25)*40;k=pk([5,10,12.5,15,20,25]);B=A*inc(k);
+L.push(N(`A school had ${m(F(A))} students. Now it has ${m(F(B))}. Find the percent of increase.`,k,'%',`Change ${m(T`=${F(B)}-${F(A)}`)}.`,S(T`\frac{${F(B-A)}}{${F(A)}}\times 100=${F(k)}\%`)));
+A=pk([20,25,40,50]);k=pk([10,15,20,30]);B=A*dec(k);
+L.push(N(`A fuel tank went from ${m(D(A))} to ${m(D(B))}. Find the percent of decrease.`,k,'%',`Divide by ${m(F(A))}.`,S(T`\frac{${F(B)}-${A}}{${A}}\times100=${F(-k)}\%`)));
+P=ri(4,30)*10;k=pk([5,10,15,20,25,30]);d=P*k/100;
+L.push(N(`A price of ${m(D(P))} went up by ${m(D(d))}. Find the percent of increase.`,k,'%',`${m(T`\frac{\text{change}}{\text{initial}}\times 100`)}`,S(T`\frac{${F(d)}}{${F(P)}}\times 100=${k}\%`)));
+[A,B]=pk([[80,100],[40,50],[60,75],[120,150],[200,250]]);
+L.push(N(`A price goes from ${m(D(A))} to ${m(D(B))}, then back to ${m(D(A))}. Find the percent of decrease of the second change.`,20,'%',`For the second change, the start is ${m(F(B))}.`,S(T`\frac{${A}-${B}}{${B}}\times 100=-20\%`)));
+L.push(mc(`A number doubles (it becomes 2 times bigger). The percent of increase is:`,m(T`100\%`),[m(T`200\%`),m(T`50\%`),m(T`2\%`)],`${m('Q')} becomes ${m('2Q')}.`,S(T`\frac{2Q-Q}{Q}\times 100=100\%`)));
+A=pk([2,2.5,4,5,8]);k=pk([10,20,25,50]);B=A*inc(k);
+L.push(N(`A bus ticket went from ${m(D(A))} to ${m(D(B))}. Find the percent of increase.`,k,'%',`${m(T`\frac{\text{final}-\text{initial}}{\text{initial}}\times 100`)}`,S(T`\frac{${F(B)}-${F(A)}}{${F(A)}}\times 100=${k}\%`)));
+return L}},
+
+{name:'Find the initial value',short:'Initial value',sub:'Go back to the first price: divide by the multiplier.',lk:1},
+
+{name:'Two changes in a row',short:'Two changes',sub:'One change, then another: multiply the multipliers. Do not add the percents.',lk:1},
+
+{name:'Real-life problems',short:'Real life',sub:'Tax (VAT), salaries, sales, population and bills.',lk:1},
+
+{name:'The official exam way',short:'Exam way',sub:'The words used in official exams, and how to write a full answer.',lk:1}
+];
+
+/* ================= LABS ================= */
+const bars=(rows,sc)=>`<div style="display:grid;gap:12px">${rows.map(r=>`<div class="br"><div class="bl">${r[0]}</div><div class="bt">${r[1].map(s=>`<div class="sg ${s[1]} ${s[3]?'nw':''}" style="width:${s[0]/sc*100}%">${s[0]/sc>=.13&&s[2]?s[2]:''}</div>`).join('')}</div></div>`).join('')}</div>`;
+const wc=(names,st,txt)=>`${txt?`<div class="ptxt">${txt}</div>`:''}<div class="wcards">${names.map((w,i)=>`<div class="${i<=st?'on':''}"><b>${w}</b></div>`).join('')}</div>`;
+const LABS=[
+{c:[['p','Percent t',1,100,1,35],['q','Number A',20,1000,20,240]],f:s=>{const {p,q}=s;const g=st=>`<div class="grid100">${Array.from({length:100},(_,i)=>`<div class="${i<p&&st?'on':''} ${i<p&&st==1?'nw':''}" style="animation-delay:${i*12}ms"></div>`).join('')}</div>`;
+return[{v:g(0),c:m(T`\text{100 squares: this is } 100\%`)},{v:g(1),c:m(T`${p}\% = ${p}\text{ squares out of 100} = \frac{${p}}{100}`)},{v:g(2),c:m(T`\text{One square} = \frac{${F(q)}}{100} = ${F(q/100)}`)},{v:g(2),c:m(T`${p}\%\text{ of } ${F(q)} = ${F(q)}\times\frac{${p}}{100} = ${F(p*q/100)}`)}]}},
+{c:[['P','Price ($)',10,1000,10,60],['p','Increase t (%)',1,100,1,15]],f:s=>{const {P,p}=s;const a=P*p/100,n=P+a,sc=200;
+return[{v:bars([['Start',[[100,'b','100%']]]],sc),c:m(T`\text{Initial price} = ${D(P)}\ (100\%)`)},
+{v:bars([['Start',[[100,'b','100%'],[p,'u','+'+p+'%',1]]]],sc),c:m(T`\text{Increase}=${F(P)}\times\frac{${p}}{100} = ${D(a)}`)},
+{v:bars([['Start',[[100,'b','100%'],[p,'u','+'+p+'%']]],['New',[[100+p,'r',(100+p)+'%',1]]]],sc),c:m(T`\text{New price}=${F(P)}+${F(a)}=${D(n)}`)},
+{v:bars([['Start',[[100,'b','100%'],[p,'u','+'+p+'%']]],['New',[[100+p,'r',(100+p)+'%']]]],sc),c:m(T`\text{One step: } ${F(P)}\times ${F(inc(p))} = ${D(n)}`)}]}},
+{c:[['P','Price ($)',10,1000,10,320],['p','Discount t (%)',1,90,1,25]],f:s=>{const {P,p}=s;const a=P*p/100,n=P-a,sc=100;
+return[{v:bars([['Start',[[100,'b','100%']]]],sc),c:m(T`\text{Initial price} = ${D(P)}\ (100\%)`)},
+{v:bars([['Start',[[100-p,'b',(100-p)+'%'],[p,'x','−'+p+'%',1]]]],sc),c:m(T`\text{Discount}=${F(P)}\times\frac{${p}}{100}=${D(a)}`)},
+{v:bars([['Start',[[100-p,'b',(100-p)+'%'],[p,'x','−'+p+'%']]],['New',[[100-p,'r',(100-p)+'%',1]]]],sc),c:m(T`\text{New price}=${F(P)}-${F(a)}=${D(n)}`)},
+{v:bars([['Start',[[100-p,'b',(100-p)+'%'],[p,'x','−'+p+'%']]],['New',[[100-p,'r',(100-p)+'%']]]],sc),c:m(T`\text{One step: }${F(P)}\times ${F(dec(p))}=${D(n)}`)}]}},
+{c:[['p','Change in % (minus = down)',-90,150,1,-30]],f:s=>{const {p}=s;const mm=inc(p),pos=v=>v/2.5*100;
+const nl=(to,anim)=>`<div class="nl"><span class="zl" style="left:0">down</span><span class="zl" style="right:0">up</span><div class="ax"></div>${[0,0.5,1,1.5,2,2.5].map(t=>`<span class="tk" style="left:${pos(t)}%">${m(F(t))}</span>`).join('')}<div class="mk ${anim?'nw':''}" style="--fr:${pos(1)}%;--to:${pos(to)}%"><span>${m(T`\times ${F(to)}`)}</span></div></div>`;
+return[{v:nl(1),c:m(T`\text{Start at } 1:\ \text{no change}`)},{v:nl(mm,1),c:m(T`\text{Multiplier}=1${p<0?'-':'+'}\frac{${Math.abs(p)}}{100}=${F(mm)}`)},{v:nl(mm),c:m(T`${F(mm)}${mm>1?'>':mm<1?'<':'='}1\ \Rightarrow\ \text{${mm>1?'it goes up':mm<1?'it goes down':'it stays the same'}}`)}]}},
+{c:[['O','Initial value',10,1000,5,900],['n','Final value',10,1000,5,765]],f:s=>{const O=s.O,Nn=s.n,sc=Math.max(O,Nn)*1.05,d=Nn-O,pc=d/O*100;
+const r1=[['Initial',[[O,'b',m(F(O))]]]],r2=[['Final',[[Nn,'r',m(F(Nn))]]]];
+const r3=d>=0?[['Initial',[[O,'b',m(F(O))]]],['Final',[[O,'r',m(F(O))],[d,'u','+'+F(d),1]]]]:[['Initial',[[Nn,'b',m(F(Nn))],[-d,'x','−'+F(-d),1]]],['Final',[[Nn,'r',m(F(Nn))]]]];
+return[{v:bars(r1,sc),c:m(T`\text{Initial value}=${F(O)}`)},{v:bars(r1.concat(r2),sc),c:m(T`\text{Final value}=${F(Nn)}`)},{v:bars(r3,sc),c:m(T`\text{Change}=${F(Nn)}-${F(O)}=${F(d)}`)},{v:bars(r3,sc),c:m(T`\frac{${F(d)}}{${F(O)}}\times 100=${F(Math.round(pc*100)/100)}\%\ \Rightarrow\ \text{${d>0?'an increase':d<0?'a decrease':'no change'}}`)}]}},
+0,
+0,
+0,
+0
+];
+
+/* ================= STATE ================= */
+const ST={view:'intro',idea:0,tab:'learn',lvl:'sup',round:{},vals:{},done:{},fin:null};
+const QS={};
+let curLab=null,labTimer=null;
+
+function genIdea(i){R=mul(SEED*31+i*1009+(ST.round[i]||0)*7919);const L=IDEAS[i].gen();R=Math.random;return L}
+function scoreOf(i){let ok=0,n=0;for(let j=0;j<10;j++){const d=ST.done['i'+i+'q'+j];if(d){n++;if(d.ok)ok++}}return{ok,n}}
+
+function renderNav(){const items=[['intro','Start']].concat(IDEAS.map((d,i)=>['idea-'+(i+1),(d.lk?'🔒 ':'')+(i+1)+' · '+d.short])).concat([['final-test','🔒 Final test']]);
+$('nav').innerHTML=items.map(([h,t],k)=>{let b='';if(k>0&&k<=IDEAS.length){const s=scoreOf(k-1);if(s.n)b=`<i>${s.ok}/10</i>`}const on=(ST.view==='intro'&&h==='intro')||(ST.view==='idea'&&h==='idea-'+(ST.idea+1))||(ST.view==='final'&&h==='final-test');return`<a href="#${h}" class="${on?'on':''}">${t}${b}</a>`}).join('');
+const a=$('nav').querySelector('.on');if(a&&a.scrollIntoView)a.scrollIntoView({block:'nearest',inline:'center'})}
+
+function route(){{const q=location.hash.slice(1),n=/^idea-(\d+)$/.exec(q),k=q==='final-test'?-1:n&&IDEAS[n[1]-1]&&IDEAS[n[1]-1].lk?n[1]-1:null,b=document.getElementById('slk');b.hidden=k===null;if(k!==null){if(vid.playing)vidPause();['v-intro','v-idea','v-final'].forEach(v=>$(v).hidden=true);ST.view='lock';b.innerHTML=SPL(k);renderNav();[...$('nav').children].forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+q));scrollTo(0,0);return}}const h=location.hash.slice(1);if(h.startsWith('idea-')){const n=+h.slice(5)-1;if(n>=0&&n<IDEAS.length){if(ST.view!=='idea'||ST.idea!==n){ST.view='idea';ST.idea=n;ST.tab='learn';renderIdea()}}}else if(h==='final-test'){ST.view='final';renderFinal()}else ST.view='intro';
+$('v-intro').hidden=ST.view!=='intro';$('v-idea').hidden=ST.view!=='idea';$('v-final').hidden=ST.view!=='final';if(ST.view!=='intro'&&vid.playing)vidPause();renderNav();snap()}
+
+function renderIdea(){const i=ST.idea,d=IDEAS[i];$('ikick').textContent='Lesson '+(i+1)+' of '+IDEAS.length;$('ititle').textContent=d.name;$('isub').textContent=d.sub;
+$('prevI').hidden=i===0;$('nextI').textContent=i===IDEAS.length-1?'Go to the final test':'Next lesson';
+renderLearn();renderLab();renderEx();renderQuiz();setTab(ST.tab);window.scrollTo(0,0)}
+function setTab(t){ST.tab=t;for(const b of $('tabs').children)b.classList.toggle('on',b.dataset.tab===t);for(const k of['learn','anim','ex','quiz'])$('t-'+k).hidden=k!==t;if(t!=='anim')stopLab();snap()}
+function renderLearn(){const d=IDEAS[ST.idea];$('t-learn').innerHTML=`<div class="lv">${[['sup','Easy steps'],['core','The rule'],['ch','Go further']].map(([k,t])=>`<button data-lvl="${k}" class="${ST.lvl===k?'on':''}">${t}</button>`).join('')}</div><div class="note">${d.notes[ST.lvl]()}</div><p style="color:var(--mut);font-size:14px">Start with Easy steps. Then read The rule. Then try Go further.</p>`}
+
+function renderLab(){const i=ST.idea,L=LABS[i];curLab={i,st:{},step:0,steps:[]};
+const ctl=L.c.map(c=>{if(Array.isArray(c)){const [id,lab,mn,mx,stp,v]=c;const val=ST.vals['lab'+i+id]??v;curLab.st[id]=+val;return`<label><span>${lab}<b id="lv${i}${id}">${val}</b></span><input type="range" id="lab${i}${id}" data-lab="${id}" min="${mn}" max="${mx}" step="${stp}" value="${val}"></label>`}const val=ST.vals['lab'+i+c.id]??c.val;curLab.st[c.id]=val;return`<label>${c.label}<select id="lab${i}${c.id}" data-lab="${c.id}">${c.sel.map(o=>`<option value="${o[0]}" ${o[0]===val?'selected':''}>${o[1]}</option>`).join('')}</select></label>`}).join('');
+$('t-anim').innerHTML=`<div class="lab"><div class="lbox"><div class="vis" id="lvis"></div><ul class="caps" id="lcaps"></ul></div><div class="lbox"><h3>Watch and learn</h3><p style="margin-top:0;color:var(--mut)">Press Play to see the steps. Then move the sliders to try your own numbers.</p><div class="ctl">${ctl}</div><div class="lbtn"><button class="pri" id="lplay">Play</button><button id="lprev">Back</button><button id="lnext">Next step</button></div></div></div>`;
+curLab.steps=L.f(curLab.st);showStep(curLab.steps.length-1)}
+function showStep(k){const c=curLab;c.step=k;$('lvis').innerHTML=c.steps[k].v;$('lcaps').innerHTML=c.steps.slice(0,k+1).map((s,j)=>`<li class="${j===k?'cur':''}">${s.c}</li>`).join('')}
+function stopLab(){clearTimeout(labTimer);labTimer=null;const b=$('lplay');if(b)b.textContent='Play'}
+function playLab(){stopLab();$('lplay').textContent='Playing…';let k=0;showStep(0);const go=()=>{k++;if(k<curLab.steps.length){showStep(k);labTimer=setTimeout(go,2800)}else stopLab()};labTimer=setTimeout(go,2600)}
+
+function renderEx(){const d=IDEAS[ST.idea];$('t-ex').innerHTML=`<p style="margin-top:0;color:var(--mut)">Try each example on paper first. Then press "Next step" to check, one step at a time.</p><div class="exs">${d.ex.map((e,j)=>`<div class="exc" data-n="0" data-ex="${j}"><h4>Example ${j+1}</h4><p style="font-weight:600">${e.q}</p><div class="exsteps"></div><div class="cc" hidden>${e.c}</div><div class="lbtn" style="margin-top:10px"><button class="sec" data-exn="${j}">Next step</button><button data-exa="${j}">Show all</button><button data-exr="${j}">Hide</button></div></div>`).join('')}</div>`}
+function exStep(j,mode){const card=$('t-ex').querySelector(`[data-ex="${j}"]`),e=IDEAS[ST.idea].ex[j];let n=mode==='r'?0:mode==='a'?e.s.length:+card.dataset.n+1;if(n>e.s.length)n=e.s.length;card.dataset.n=n;card.querySelector('.exsteps').innerHTML=e.s.slice(0,n).map(t=>`<div class="sl">${m(t)}</div>`).join('');card.querySelector('.cc').hidden=n<e.s.length;card.querySelector('[data-exn]').hidden=n>=e.s.length}
+
+function qCard(q,id,label,pts){const d=ST.done[id];return`<div class="qc ${d?d.ok?'ok':'no':''}" id="c-${id}"><span class="qn">${label}${pts?` <em>· ${pts} pt${pts==1?'':'s'}</em>`:''}</span><div class="qq">${q.q}</div>${q.t==='n'?`<div class="ai">${q.u==='$'?'<b>$</b>':''}<input id="${id}" inputmode="decimal" autocomplete="off" placeholder="Your answer" value="${ST.vals[id]??''}" ${d?'disabled':''}>${q.u==='%'?'<b>%</b>':''}</div>`:`<div class="op">${q.o.map((o,j)=>`<button class="ob ${ST.vals[id]==j?'sel':''} ${d&&j===q.a?'good':''}" data-q="${id}" data-j="${j}" ${d?'disabled':''}>${o}</button>`).join('')}</div>`}${pts?'':`<div class="qa" ${d?'hidden':''}><button data-hint="${id}">Help</button><button class="pri" data-chk="${id}">Check</button></div><div class="hn" hidden>${q.h}</div>`}<div class="fb ${d?d.ok?'ok':'no':''}" ${d?'':'hidden'}>${d?fbHTML(q,d.ok):''}</div></div>`}
+const ansTex=q=>q.t==='m'?q.o[q.a]:m(q.u==='$'?D(q.a):q.u==='%'?Pc(q.a):F(q.a));
+function fbHTML(q,ok){return`<h5>${ok?'Correct, well done!':'Not this time. The answer is '+ansTex(q)}</h5>${q.s}`}
+function renderQuiz(){const i=ST.idea;const L=genIdea(i);const s=scoreOf(i);
+$('t-quiz').innerHTML=`<div class="qtop"><div><b>Score: ${s.ok}/10</b> · answered ${s.n}/10</div><div class="meter"><div style="width:${s.ok*10}%"></div></div><button id="newset">New questions</button></div><p style="margin-top:0;color:var(--mut)">Your first answer counts. Press Help if you are stuck. Type only the number, for example 69 or 12.5.</p><div class="qlist">${L.map((q,j)=>{const id='i'+i+'q'+j;QS[id]=q;return qCard(q,id,'Question '+(j+1))}).join('')}</div>`;
+$('iscore').textContent=s.n?`${s.ok}/10 correct`:''}
+
+function parseNum(s){s=String(s||'').trim().replace(/[\s$%\u00a0]/g,'').replace(/[−–]/g,'-');if(!s)return null;if(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(s))s=s.replace(/,/g,'');else s=s.replace(',','.');const n=Number(s);return isFinite(n)?n:null}
+function isOk(q,v){if(q.t==='m')return v!=null&&v!==''&&+v===q.a;const n=parseNum(v);if(n==null)return false;const tol=q.tol??Math.max(0.011,Math.abs(q.a)*0.0005);return Math.abs(n-q.a)<=tol}
+function check(id){const q=QS[id];const v=ST.vals[id];if(v==null||v===''||(q.t==='n'&&parseNum(v)==null)){const fb=$('c-'+id).querySelector('.fb');fb.hidden=false;fb.className='fb no';fb.innerHTML=q.t==='n'?'<h5>Type a number first.</h5>':'<h5>Choose an answer first.</h5>';return}
+const ok=isOk(q,v);ST.done[id]={ok};$('c-'+id).outerHTML=qCard(q,id,'Question '+(+id.split('q')[1]+1));const s=scoreOf(ST.idea);$('t-quiz').querySelector('.qtop b').textContent=`Score: ${s.ok}/10`;$('t-quiz').querySelector('.meter div').style.width=s.ok*10+'%';$('iscore').textContent=`${s.ok}/10 correct`;renderNav();snap()}
+
+/* ================= FINAL ================= */
+function genFinal(){return{P:[],ctx:[]}}
+const EXN=['Exercise I · Choose the correct answer','Exercise II · Up, then down','Exercise III · Go back to the initial price','Exercise IV · The village'];
+let FIN=null,ftimer=null;
+function finKey(){return'pct9-fin2-'+SEED}
+function loadFin(){if(ST.fin)return;ST.fin={started:0,t0:0,ans:{},done:0,name:''}}
+function saveFin(){snap()}
+function renderFinal(){loadFin();FIN=FIN||genFinal();const f=ST.fin;$('sname').value=f.name||ST.vals.sname||'';
+$('fstart').hidden=!!f.started;clearInterval(ftimer);
+if(!f.started){$('fbody').innerHTML=`<div class="note" style="margin-top:16px"><h3>Before you start</h3><ul><li>You have 30 minutes. When the time ends, your answers are sent automatically.</li><li>Exercise I: 5 points. Exercises II, III and IV: 5 points each. Total: 20 points.</li><li>Your version: <b>${SEED}</b>. Your test is not the same as your friends'.</li><li>Do not close or reload the page during the test: a new test starts each time the page opens.</li><li>Not sure about an exam word? Open lesson 9, "The official exam way".</li></ul></div>`;$('clock').innerHTML='30:00<small>time left</small>';return}
+if(f.done){showResult();return}
+$('fbody').innerHTML=`<div class="sticky"><b id="fcount"></b><button class="pri" id="fsub">Submit my answers</button></div>`+[0,1,2,3].map(e=>`<div class="exh"><h3 style="margin:0">${EXN[e]}</h3><span>5 points</span></div><div class="ctx">${FIN.ctx[e]}</div><div class="qlist">${FIN.P.map((q,k)=>q.ex===e?qFin(q,k):'').join('')}</div>`).join('')+`<div style="margin-top:20px"><button class="pri" id="fsub2" style="width:100%">Submit my answers</button></div>`;
+tick();ftimer=setInterval(tick,1000)}
+function qFin(q,k){const id='fq'+k,v=ST.fin.ans[id];ST.vals[id]=v;QS[id]=q;return qCard(q,id,q.lab,q.pts)}
+function left(){return Math.max(0,1800-Math.floor((Date.now()-ST.fin.t0)/1000))}
+function tick(){const l=left();$('clock').innerHTML=`${String(Math.floor(l/60)).padStart(2,'0')}:${String(l%60).padStart(2,'0')}<small>time left</small>`;const n=Object.values(ST.fin.ans).filter(v=>v!==''&&v!=null).length;const c=$('fcount');if(c)c.textContent=`Answered ${n} of ${FIN.P.length}`;if(l<=0)submitFin()}
+function submitFin(){clearInterval(ftimer);const f=ST.fin;if(f.done)return;let sc=0;f.res=FIN.P.map((q,k)=>{const ok=isOk(q,f.ans['fq'+k]);if(ok)sc+=q.pts;return ok});f.score=sc;f.done=1;f.used=Math.min(1800,Math.floor((Date.now()-f.t0)/1000));saveFin();showResult();renderNav()}
+const TEACHER_WA='96170622491';
+function resText(f,per){return `${f.name} - Percentage test - Version ${SEED} - Score ${F(f.score)}/20 - `+per.map((p,e)=>'Ex '+['I','II','III','IV'][e]+' '+F(p)+'/5').join(', ')+` - Time used ${Math.floor(f.used/60)} min`}
+function waLink(f,per){return 'https://wa.me/'+TEACHER_WA+'?text='+encodeURIComponent(resText(f,per))}
+function showResult(){const f=ST.fin;clearInterval(ftimer);$('clock').innerHTML=`${String(Math.floor(f.used/60)).padStart(2,'0')}:${String(f.used%60).padStart(2,'0')}<small>time used</small>`;
+const per=[0,1,2,3].map(e=>FIN.P.reduce((s,q,k)=>s+(q.ex===e&&f.res[k]?q.pts:0),0));
+$('fbody').innerHTML=`<div class="res"><div class="score">${F(f.score)}<small>/20</small></div><div><h3>${f.name?f.name.replace(/[<>&"]/g,''):'Your result'}</h3><p style="margin:0">Version ${SEED} · ${per.map((p,e)=>'Exercise '+['I','II','III','IV'][e]+': '+F(p)+'/5').join(' · ')}</p><p>${f.score>=16?'Excellent work!':f.score>=12?'Good work. Look at the parts you missed below.':f.score>=10?'You passed. Go back to the lessons you found hard and practise again.':'Keep going! Read the lessons again, watch the animations, and try the questions again.'}</p><a class="wa" href="${waLink(f,per)}" target="_blank" rel="noopener">Send my result on WhatsApp</a> <button id="fcopy">Copy my result</button> <span id="fcopied" style="color:var(--mint);font-weight:800"></span></div></div>`+
+[0,1,2,3].map(e=>`<div class="exh"><h3 style="margin:0">${EXN[e]}</h3><span>${F(per[e])} / 5</span></div><div class="ctx">${FIN.ctx[e]}</div><div class="qlist">${FIN.P.map((q,k)=>{if(q.ex!==e)return'';const id='fq'+k;const ok=f.res[k];const v=f.ans[id];const yours=v==null||v===''?'no answer':q.t==='m'?q.o[+v]:String(v).replace(/[<>&"]/g,'');return`<div class="qc ${ok?'ok':'no'}"><span class="qn">${q.lab} <em>· ${q.pts} pt${q.pts==1?'':'s'}</em></span><div class="qq">${q.q}</div><div>Your answer: <b>${yours}</b></div><div class="fb ${ok?'ok':'no'}">${fbHTML(q,ok)}</div></div>`}).join('')}</div>`).join('')}
+
+/* ================= INTRO VIDEO ================= */
+const vid={t:0,playing:false,last:0,raf:0,muted:false};
+const SC=[0,5,11,17,23,28],DUR=32;
+document.querySelectorAll('[data-tex]').forEach(e=>e.innerHTML=m(e.dataset.tex));
+function vScene(t){let k=0;SC.forEach((s,i)=>{if(t>=s)k=i});document.querySelectorAll('.sc').forEach((e,i)=>{if(i===k&&!e.classList.contains('on'))e.classList.add('on');if(i!==k)e.classList.remove('on')});
+const lt=t-SC[k];if(k===1)$('c1').textContent=Math.round(60+9*Math.min(1,Math.max(0,(lt-1.6)/1.2)));if(k===2)$('c2').textContent=Math.round(320-80*Math.min(1,Math.max(0,(lt-1.6)/1.2)));$('vprog').style.width=(t/DUR*100)+'%'}
+function vLoop(now){if(!vid.playing)return;vid.t+=(now-vid.last)/1000;vid.last=now;if(vid.t>=DUR){vid.t=DUR;vScene(DUR-0.01);vidPause();return}vScene(vid.t);vid.raf=requestAnimationFrame(vLoop)}
+function vidPlay(){if(vid.t>=DUR)vidRestart(true);vid.playing=true;vid.last=performance.now();$('stage').classList.remove('paused');$('vplay').hidden=true;$('vpp').textContent='Pause';music.play();vid.raf=requestAnimationFrame(vLoop)}
+function vidPause(){vid.playing=false;cancelAnimationFrame(vid.raf);$('stage').classList.add('paused');$('vpp').textContent='Play';music.pause()}
+function vidRestart(noplay){vid.t=0;document.querySelectorAll('.sc').forEach(e=>e.classList.remove('on'));void $('stage').offsetWidth;music.reset();vScene(0);if(!noplay&&!vid.playing)vidPlay()}
+const music=(()=>{let ac,mg,nb=0,nt=0,iv=null;const bpm=104,bt=60/bpm;
+const hz=n=>440*2**((n-69)/12);
+const CH=[[60,64,67,36],[59,62,67,43],[57,60,64,45],[57,60,65,41]];
+const LEAD=[72,74,76,79,76,74,72,71, 74,71,67,71,74,76,74,71, 72,76,79,81,79,76,72,76, 77,76,74,72,74,72,69,72];
+function env(o,g,t,a,d,v){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(0.0008,t+d);o.start(t);o.stop(t+d+0.05)}
+function tone(f,t,d,type,v){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;o.connect(g);g.connect(mg);env(o,g,t,0.01,d,v)}
+function kick(t){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+0.15);o.connect(g);g.connect(mg);env(o,g,t,0.003,0.3,0.5)}
+let nbuf;function hat(t,v){if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate*0.1,ac.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf;f.type='highpass';f.frequency.value=7000;s.connect(f);f.connect(g);g.connect(mg);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.05);s.start(t);s.stop(t+0.06)}
+function beat(b,t){if(b*bt>DUR-0.5)return;const bar=Math.floor(b/4)%4,c=CH[bar],ib=b%4;const fade=Math.min(1,(DUR-b*bt)/3);
+if(ib===0){c.slice(0,3).forEach(n=>tone(hz(n),t,bt*4,'triangle',0.05*fade));tone(hz(c[3]),t,bt*1.8,'sine',0.28*fade)}
+if(ib===2)tone(hz(c[3]+7),t,bt*1.5,'sine',0.2*fade);
+if(b>=8&&(ib===0||ib===2))kick(t);
+hat(t+bt/2,0.06*fade);if(b>=4)hat(t,0.03*fade);
+for(let e=0;e<2;e++)tone(hz(c[(ib*2+e)%3]+12),t+e*bt/2,bt*0.45,'square',0.022*fade);
+if(b>=16){const n=LEAD[(b-16)%32];tone(hz(n),t,bt*0.9,'sawtooth',0.03*fade);tone(hz(n),t,bt*0.9,'sine',0.06*fade)}}
+function sched(){while(nt<ac.currentTime+0.25){beat(nb,nt);nb++;nt+=bt}}
+return{play(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=vid.muted?0:0.7;mg.connect(ac.destination);nt=ac.currentTime+0.05;nb=Math.floor(vid.t/bt)}ac.resume();if(!iv)iv=setInterval(sched,60)}catch(e){}},
+pause(){clearInterval(iv);iv=null;try{ac&&ac.suspend()}catch(e){}},
+reset(){if(!ac)return;clearInterval(iv);iv=null;try{mg.disconnect()}catch(e){}mg=ac.createGain();mg.gain.value=vid.muted?0:0.7;mg.connect(ac.destination);nb=0;nt=ac.currentTime+0.05;if(vid.playing){iv=setInterval(sched,60)}},
+mute(x){if(mg)mg.gain.value=x?0:0.7}}})();
+$('vplay').onclick=vidPlay;$('vpp').onclick=()=>vid.playing?vidPause():vidPlay();$('vre').onclick=()=>{vidRestart()};$('vmu').onclick=()=>{vid.muted=!vid.muted;music.mute(vid.muted);$('vmu').textContent=vid.muted?'Sound off':'Sound on'};
+vScene(0);$('stage').classList.add('paused');
+
+$('sumg').innerHTML=[['Increase by t%',T`\text{Final value}=A\times\left(1+\frac{t}{100}\right)`],['Decrease by t%',T`\text{Final value}=A\times\left(1-\frac{t}{100}\right)`],['Percent of change',T`\frac{\text{final value}-\text{initial value}}{\text{initial value}}\times 100`],['Initial value',T`\text{Initial value}=\frac{\text{final value}}{\text{multiplier}}`]].map(x=>`<div class="sumc"><h4>${x[0]}</h4>${M(x[1])}</div>`).join('');
+
+/* ================= EVENTS ================= */
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.tab)setTab(t.dataset.tab);
+else if(t.dataset.lvl){ST.lvl=t.dataset.lvl;renderLearn();snap()}
+else if(t.dataset.exn!=null)exStep(+t.dataset.exn);
+else if(t.dataset.exa!=null)exStep(+t.dataset.exa,'a');
+else if(t.dataset.exr!=null)exStep(+t.dataset.exr,'r');
+else if(t.dataset.hint){const h=$('c-'+t.dataset.hint).querySelector('.hn');h.hidden=!h.hidden}
+else if(t.dataset.chk)check(t.dataset.chk);
+else if(t.dataset.q){const id=t.dataset.q;ST.vals[id]=t.dataset.j;t.parentNode.querySelectorAll('.ob').forEach(b=>b.classList.toggle('sel',b===t));if(id.startsWith('fq')){ST.fin.ans[id]=t.dataset.j;saveFin();tick()}snap()}
+else if(t.id==='newset'){const i=ST.idea;ST.round[i]=(ST.round[i]||0)+1;for(let j=0;j<10;j++){delete ST.done['i'+i+'q'+j];delete ST.vals['i'+i+'q'+j]}renderQuiz();renderNav();snap()}
+else if(t.id==='lplay')playLab();
+else if(t.id==='lnext'){stopLab();showStep(Math.min(curLab.step+1,curLab.steps.length-1))}
+else if(t.id==='lprev'){stopLab();showStep(Math.max(curLab.step-1,0))}
+else if(t.id==='prevI')location.hash='idea-'+ST.idea;
+else if(t.id==='nextI')location.hash=ST.idea===IDEAS.length-1?'final-test':'idea-'+(ST.idea+2);
+else if(t.id==='fgo'){const nm=$('sname').value.trim();if(!nm){$('sname').focus();$('sname').placeholder='Please type your name first';return}ST.fin.name=nm;ST.fin.started=1;ST.fin.t0=Date.now();saveFin();renderFinal()}
+else if(t.id==='fsub'||t.id==='fsub2'){DLG='sub';$('dlgt').textContent='Submit?';$('dlgy').textContent='Submit';const n=Object.values(ST.fin.ans).filter(v=>v!==''&&v!=null).length;$('dlgp').textContent=`You answered ${n} of ${FIN.P.length} questions. After you submit, you cannot change your answers.`;$('dlg').hidden=false}
+else if(t.id==='dlgn')$('dlg').hidden=true;
+else if(t.id==='dlgy'){$('dlg').hidden=true;if(DLG==='rf')doRefresh();else submitFin()}
+else if(t.id==='fcopy'){const f=ST.fin;const per=[0,1,2,3].map(e=>FIN.P.reduce((s,q,k)=>s+(q.ex===e&&f.res[k]?q.pts:0),0));const txt=resText(f,per);navigator.clipboard?.writeText(txt).then(()=>$('fcopied').textContent='Copied',()=>$('fcopied').textContent=txt)}
+else if(t.id==='rf'||t.id==='rf2'){if(Object.keys(ST.done).length||(ST.fin&&ST.fin.started)){DLG='rf';$('dlgt').textContent='Reset everything?';$('dlgp').textContent='All your answers and your test result will be deleted. You will get new questions and a new test.';$('dlgy').textContent='Reset';$('dlg').hidden=false}else doRefresh()}
+});
+document.addEventListener('input',e=>{const t=e.target;if(t.dataset.lab!=null){const v=t.type==='range'?+t.value:t.value;curLab.st[t.dataset.lab]=v;ST.vals[t.id]=t.value;const lb=$('lv'+curLab.i+t.dataset.lab);if(lb)lb.textContent=t.value;stopLab();curLab.steps=LABS[curLab.i].f(curLab.st);showStep(curLab.steps.length-1);snap();return}
+if(t.id&&(/^i\d+q\d+$/.test(t.id)||t.id.startsWith('fq'))){ST.vals[t.id]=t.value;if(t.id.startsWith('fq')){ST.fin.ans[t.id]=t.value;saveFin();tick()}snap()}
+if(t.id==='sname'){ST.vals.sname=t.value;snap()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id&&/^i\d+q\d+$/.test(e.target.id))check(e.target.id)});
+let DLG='sub';
+function doRefresh(){clearInterval(ftimer);setSeed(10000+Math.floor(Math.random()*90000));window.scrollTo(0,0)}
+function setSeed(c){SEED=c;ST.round={};ST.done={};ST.vals={};ST.fin=null;FIN=null;$('ver').textContent='Version '+SEED;if(ST.view==='idea')renderIdea();if(ST.view==='final')renderFinal();renderNav();snap()}
+
+function snap(){try{window.claude?.hot?.snapshot(()=>({SEED,round:ST.round,done:ST.done,vals:ST.vals,lvl:ST.lvl,tab:ST.tab,fin:ST.fin}))}catch(e){}}
+function start(d){if(d&&d.SEED){SEED=d.SEED;Object.assign(ST,{round:d.round||{},done:d.done||{},vals:d.vals||{},lvl:d.lvl||'sup',fin:d.fin||null})}$('ver').textContent='Version '+SEED;window.addEventListener('hashchange',route);const want=d&&d.tab;route();if(want&&ST.view==='idea')setTab(want)}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+
+</script>
+</body>
+</html>

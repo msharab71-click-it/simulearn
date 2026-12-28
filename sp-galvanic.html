@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en" data-level="s">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galvanic cell lab</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1821);--ink:light-dark(#13222d,#e7eff4);--mute:light-dark(#506370,#9db2bf);--blue:light-dark(#1565c0,#5ea6ff);--bluebg:light-dark(#1259ad,#0f3157);--cu:light-dark(#d4561f,#ff8a50);--soft:light-dark(#eaf3fd,#122a3b);--card:light-dark(#f5f8fb,#10222e);--line:light-dark(#d3dfea,#25404f);--ok:light-dark(#18804a,#4fd38a);--bad:light-dark(#c62828,#ff7070);--yel:#f5b700}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.1;margin:0 0 .5em}h2{font-size:clamp(28px,4.5vw,42px)}h3{font-size:21px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 18px}section{padding:56px 0;scroll-margin-top:70px}
+.eq{font-family:"STIX Two Text","Cambria Math",Cambria,serif;font-size:1.12em;white-space:nowrap}.eq sup,.eq sub,sup,sub{font-size:.7em;line-height:0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .2em;font-family:"STIX Two Text",serif}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .3em}.frac>span{padding:0 .3em;line-height:1.25}
+button,select,input{font:inherit;font-size:16px}button{cursor:pointer;min-height:44px;border-radius:12px;border:2px solid transparent;padding:8px 16px;font-weight:800}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cu);outline-offset:2px}
+.btn{background:var(--cu);color:#fff}.btn2{background:transparent;border-color:var(--line);color:var(--ink)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px;align-items:start}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<style>.op{grid-template-columns:minmax(0,1fr)}.op button span{min-width:0}@media(max-width:520px){header .top{flex-wrap:wrap}header .top h1{flex:1 1 70%}}#slb{background:#0B1B33;color:#fff;font:500 15px/1.45 system-ui,sans-serif;padding:10px max(14px,calc(50vw - 540px))}#slb a{color:#fff}#slb .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#slb .k{font-weight:700;text-decoration:none;border:1.5px solid #ffffff66;border-radius:10px;padding:7px 12px;min-height:24px}#slb p{margin:0}#slb details{flex:1 1 230px;border:0;padding:0}#slb summary{cursor:pointer;display:list-item;font-weight:600;color:#fff;font-size:15px;padding:4px 0}#slb ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}#slb li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff26;padding:4px 0;margin:0}#slb li b{white-space:nowrap;color:#8FF0B9}#slb li.x b{color:#FFC94A}.slu{display:inline-block;background:#FFC02E;color:#16213A!important;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px}.slk{max-width:560px;margin:26px auto;background:#fff;color:#16213A;border:2px solid #D8DEEA;border-radius:20px;padding:24px 22px;font:400 17px/1.55 system-ui,sans-serif;text-align:center}.slk h2{font:700 24px/1.3 system-ui,sans-serif;color:#16213A;margin:8px 0}.slk p{margin:0 0 14px;color:#33405C}.slk .i{font-size:44px;line-height:1}</style></head>
+<body><script>const SPN=["Oxidation and reduction","Build a galvanic cell","Anode, cathode and half-equations","The salt bridge and changes over time"];function SPL(i){return '<div class="slk"><div class="i" aria-hidden="true">🔒</div><h2>'+(i<0?'Final assessment':(i+1)+'. '+SPN[i])+'</h2><p>2 objectives are free. 2 objectives and the final assessment are locked.</p><p>This is the free edition. The locked part is not inside it.</p><a class="slu" href="index.html#special">Other simulators</a></div>'}</script><div id="slb"><div class="r"><a class="k" href="index.html#special">‹ SimuLearn</a><details><summary>4 objectives: 2 free, 2 locked 🔒 · Final assessment: locked 🔒</summary><ul><li><span>1. Oxidation and reduction</span><b>Free</b></li><li><span>2. Build a galvanic cell</span><b>Free</b></li><li class="x"><span>3. Anode, cathode and half-equations</span><b>🔒</b></li><li class="x"><span>4. The salt bridge and changes over time</span><b>🔒</b></li><li class="x"><span>Final assessment</span><b>🔒</b></li></ul></details></div></div>
+
+<style>
+nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;align-items:center;gap:12px;min-height:60px;flex-wrap:wrap;padding-block:6px}
+.brand{font-family:Lexend;font-weight:800;font-size:18px;color:var(--blue);margin-right:auto}
+.links{display:flex;gap:4px;overflow-x:auto;flex-wrap:nowrap}.links a{flex:none;color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:8px 10px;border-radius:10px}.links a:hover{background:var(--soft)}
+#nbBtn{background:var(--blue);color:#fff;font-size:15px}
+#nbCount{display:inline-block;background:#fff;color:var(--blue);border-radius:99px;padding:0 8px;margin-left:6px;font-size:13px}
+</style>
+<nav class="top"><div class="wrap">
+ <span class="brand">Galvanic Cell Lab</span>
+ <div class="links"><a href="#hook">Hook</a><a href="#o1">1 Redox</a><a href="#o2">2 Build</a><a href="#o3">🔒 3 Electrodes</a><a href="#o4">🔒 4 Salt bridge</a><a href="#final">🔒 Final test</a></div>
+ <button id="nbBtn" aria-controls="nb">Notebook<span id="nbCount">0</span></button>
+</div></nav>
+
+<style>
+#hook{background:var(--bluebg);color:#fff;padding:44px 0 56px}
+#hook .grid2{align-items:center}
+#hook h1{font-size:clamp(34px,5.5vw,54px);line-height:1.05}
+#hook p{color:#dbe9f7;max-width:60ch}
+.hookfig{background:rgba(255,255,255,.07);border-radius:22px;padding:12px}
+.hookfig svg{width:100%;height:auto;display:block}
+#strip{transition:transform 1.6s ease}#hook.drop #strip{transform:translateY(110px)}
+#hsol{transition:fill 7s ease 1.6s}#hook.drop #hsol{fill:#b9d7f2}
+#dep{opacity:0;transition:opacity 6s ease 1.8s}#hook.drop #dep{opacity:1}
+#therm{transition:height 6s ease 1.8s,y 6s ease 1.8s}#hook.drop #therm{height:70px;y:110px}
+.predict{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.predict button{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+.predict button.sel{background:var(--cu);border-color:var(--cu)}
+#hookReveal{display:none;background:rgba(255,255,255,.1);border-left:4px solid var(--cu);padding:14px 16px;border-radius:10px;margin-top:12px}
+#hookReveal.on{display:block}
+.levels{margin-top:24px;background:rgba(0,0,0,.18);border-radius:16px;padding:16px}
+.levels .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.levels button{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}
+.levels button[aria-pressed=true]{background:#fff;color:var(--bluebg)}
+.levels small{display:block;color:#cfe1f3;margin-top:8px;font-size:14px}
+</style>
+<header id="hook"><div class="wrap grid2">
+ <div>
+  <p style="font-weight:800;color:#ffd2b8;margin:0 0 6px">Grade 9 Chemistry · Electrochemistry</p>
+  <h1>Can a strip of metal power a light bulb?</h1>
+  <p>Drop a zinc strip into blue copper(II) sulfate solution and watch carefully. Something is moving between the metal and the solution — something invisible that carries energy.</p>
+  <p style="font-weight:800;color:#fff;margin-bottom:4px">Predict first: what will you see?</p>
+  <div class="predict" id="pred">
+   <button data-p="0">Nothing happens</button><button data-p="1">The blue colour fades and a brown solid forms</button><button data-p="2">The zinc turns blue</button>
+  </div>
+  <button class="btn" id="dropBtn">Drop the zinc strip</button>
+  <div id="hookReveal">
+   <b>What happened?</b> The blue colour faded, a brown layer of copper covered the zinc and the thermometer rose. Zinc atoms gave electrons <i>directly</i> to copper ions, and the energy escaped as heat.
+   <br><br><b>The big question:</b> what if we forced those electrons to travel through a wire instead? Then the energy would become <b>electricity</b>. That device is a <b>galvanic cell</b> — the idea inside every battery.
+  </div>
+  <div class="levels">
+   <b>Choose your path</b>
+   <div class="row" id="lvRow">
+    <button data-l="e" aria-pressed="false">Explorer</button>
+    <button data-l="s" aria-pressed="true">Scientist</button>
+    <button data-l="x" aria-pressed="false">Expert</button>
+   </div>
+   <small id="lvNote">Scientist: standard steps, hints when you ask for them.</small>
+  </div>
+ </div>
+ <div class="hookfig">
+  <svg viewBox="0 0 400 360" role="img" aria-label="Zinc strip lowered into copper sulfate solution in a beaker with a thermometer">
+   <defs><clipPath id="bk"><path d="M90 120 V320 Q90 340 110 340 H290 Q310 340 310 320 V120 Z"/></clipPath></defs>
+   <g clip-path="url(#bk)"><rect id="hsol" x="80" y="170" width="240" height="180" fill="#1e78e0"/></g>
+   <g id="strip"><rect x="180" y="20" width="34" height="200" rx="3" fill="#a9b4be" stroke="#6c7884"/>
+    <rect id="dep" x="180" y="155" width="34" height="65" rx="3" fill="#b35420"/>
+    <text x="197" y="45" text-anchor="middle" font-size="16" font-weight="800" fill="#33414c">Zn</text></g>
+   <path d="M90 110 V320 Q90 340 110 340 H290 Q310 340 310 320 V110" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
+   <rect x="262" y="50" width="16" height="250" rx="8" fill="#fff" opacity=".9"/>
+   <rect id="therm" x="266" y="140" width="8" height="40" fill="#e53935"/>
+   <circle cx="270" cy="300" r="13" fill="#e53935"/>
+   <text x="200" y="300" text-anchor="middle" font-size="17" fill="#fff" font-weight="700">CuSO₄(aq)</text>
+  </svg>
+ </div>
+</div></header>
+
+<style>
+.obj{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:16px}
+.obj div{background:var(--soft);border-radius:14px;padding:14px 16px;font-weight:700}
+.obj b{display:block;font-family:Lexend;color:var(--cu);font-size:14px}
+.diff{border-left:5px solid var(--blue);background:var(--soft);border-radius:0 14px 14px 0;padding:12px 16px;margin:14px 0}
+.diff b{color:var(--blue)}
+.lv-e,.lv-s,.lv-x{display:none}
+[data-level=e] .lv-e,[data-level=s] .lv-s,[data-level=x] .lv-x{display:block}
+.xq{display:none}[data-level=x] .xq{display:block}
+.key{background:light-dark(#fff4ec,#2a1a10);border:2px dashed var(--cu);border-radius:16px;padding:16px 18px;margin-top:18px}
+.key h3{color:var(--cu);font-size:18px}
+.key ul{margin:0 0 10px;padding-left:20px}
+.key textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:16px/1.5 Nunito,sans-serif}
+.key .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.starter{display:none;font-size:15px;color:var(--mute);margin:6px 0}[data-level=e] .starter{display:block}
+.saved{color:var(--ok);font-weight:800;font-size:14px}
+</style>
+<section id="goals"><div class="wrap">
+ <h2>Today's mission</h2>
+ <p style="max-width:70ch;color:var(--mute)">Work through four objectives. Each one ends with a short check. Copy the key ideas into your paper notebook <b>and</b> the digital notebook — writing it in your own words is what makes it stick.</p>
+ <div class="obj">
+  <div><b>Objective 1</b>Define oxidation and reduction in terms of electrons.</div>
+  <div><b>Objective 2</b>Build a zinc–copper galvanic cell and measure its voltage.</div>
+  <div><b>Objective 3</b>Identify the anode and cathode and write the half-equations.</div>
+  <div><b>Objective 4</b>Explain the salt bridge and the changes over time.</div>
+ </div>
+</div></section>
+
+<style>
+.q{border-top:1px solid var(--line);padding:14px 0}.q:first-child{border-top:0}
+.qt{font-weight:800;margin:0 0 8px}
+.opts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.opt{background:var(--bg);border:2px solid var(--line);color:var(--ink);text-align:left;font-weight:600}
+.opt:hover{border-color:var(--blue)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.opt.pick{border-color:var(--blue);background:var(--soft)}
+.hint{display:none;color:var(--mute);font-size:15px;margin:8px 0 0}
+[data-level=e] .hint,.hint.on{display:block}
+.hbtn{background:none;border:0;color:var(--blue);padding:4px 0;min-height:32px;font-size:14px}[data-level=e] .hbtn{display:none}
+.fb{margin:8px 0 0;font-size:15px}.fb.ok{color:var(--ok)}.fb.no{color:var(--bad)}
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score{font-family:Lexend;font-weight:800;color:var(--blue)}
+.check{margin-top:22px}
+.check>.qhead h3{margin:0}
+.atom svg{width:100%;height:auto}
+</style>
+<section id="o1" style="background:var(--soft)"><div class="wrap">
+ <p style="color:var(--cu);font-weight:800;margin:0">Objective 1</p>
+ <h2>Electrons on the move: oxidation and reduction</h2>
+ <div class="grid2">
+  <div>
+   <div class="diff lv-e"><b>Explorer:</b> Press Play and watch only the two yellow dots. Where do they start? Where do they end? Then read the two definitions.</div>
+   <div class="diff lv-s"><b>Scientist:</b> Play the animation. Describe what happens to the zinc atom and to the copper ion, then match each change to a definition.</div>
+   <div class="diff lv-x"><b>Expert:</b> Before playing, predict which particle loses electrons and why. After, explain why the reverse reaction does not happen on its own.</div>
+   <p>In the hook, each zinc atom <b>lost 2 electrons</b> and became a zinc ion. Each copper(II) ion <b>gained 2 electrons</b> and became a copper atom.</p>
+   <div class="card" style="display:grid;gap:10px">
+    <div><b style="color:var(--cu)">Oxidation</b> = loss of electrons &nbsp; <span class="eq">Zn → Zn<sup>2+</sup> + 2e<sup>−</sup></span></div>
+    <div><b style="color:var(--blue)">Reduction</b> = gain of electrons &nbsp; <span class="eq">Cu<sup>2+</sup> + 2e<sup>−</sup> → Cu</span></div>
+    <div style="color:var(--mute);font-size:15px">Memory trick: <b>OIL RIG</b> — Oxidation Is Loss, Reduction Is Gain.</div>
+   </div>
+  </div>
+  <div class="card atom">
+   <svg id="atomSvg" viewBox="0 0 520 260" role="img" aria-label="Animation of two electrons moving from a zinc atom to a copper ion">
+    <circle cx="120" cy="130" r="70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle cx="120" cy="130" r="42" fill="#a9b4be"/>
+    <text id="znLbl" x="120" y="137" text-anchor="middle" font-size="22" font-weight="800" fill="#1d2a33">Zn</text>
+    <circle cx="400" cy="130" r="70" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 5"/>
+    <circle id="cuBall" cx="400" cy="130" r="42" fill="#3d8fe8"/>
+    <text id="cuLbl" x="400" y="137" text-anchor="middle" font-size="22" font-weight="800" fill="#fff">Cu²⁺</text>
+    <g id="e1"><circle r="11" fill="#f5b700"/><text y="5" text-anchor="middle" font-size="15" font-weight="800">−</text></g>
+    <g id="e2"><circle r="11" fill="#f5b700"/><text y="5" text-anchor="middle" font-size="15" font-weight="800">−</text></g>
+    <text id="atomCap" x="260" y="245" text-anchor="middle" font-size="16" fill="var(--mute)">Press Play</text>
+   </svg>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="atomPlay">Play</button><button class="btn2" id="atomReset">Reset</button></div>
+  </div>
+ </div>
+ <div class="key" data-k="1">
+  <h3>Notebook: key ideas, Objective 1</h3>
+  <ul><li><b>Oxidation</b> is the loss of electrons.</li><li><b>Reduction</b> is the gain of electrons.</li><li>Oxidation and reduction always happen together: a <b>redox</b> reaction.</li><li>Zinc is more reactive than copper, so zinc gives its electrons to copper ions.</li></ul>
+  <p class="starter">Sentence starter: “When zinc is oxidised it … electrons, and copper ions are … because they …”</p>
+  <textarea id="nb1" placeholder="Write it in your own words, then copy it into your paper notebook too."></textarea>
+  <div class="row"><button class="btn2 addKey">Add key ideas to my notebook</button><span class="saved"></span></div>
+ </div>
+ <div class="card check"><div class="qhead"><h3>Quick check 1</h3><span class="score" id="sc1"></span></div><div id="qz1"></div></div>
+</div></section>
+
+<style>
+#o2 .lab{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:20px;align-items:start}
+@media(max-width:860px){#o2 .lab{grid-template-columns:minmax(0,1fr)}}
+.bench{background:light-dark(#f2ece4,#1b1712);border-radius:20px;padding:10px;border:1px solid var(--line)}
+.bench svg{width:100%;height:auto;display:block}
+.slot{fill:light-dark(rgba(21,101,192,.06),rgba(94,166,255,.08));stroke:var(--blue);stroke-width:2.5;stroke-dasharray:8 6;cursor:pointer}
+.slot.ready{animation:pulse 1.2s infinite}
+.slot.filled{display:none}
+@keyframes pulse{50%{stroke:var(--cu);fill:rgba(212,86,31,.12)}}
+.tray{display:grid;gap:8px}
+.part{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);color:var(--ink);text-align:left;font-weight:700}
+.part i{flex:none;width:22px;height:22px;border-radius:6px}
+.part.sel{border-color:var(--cu);background:light-dark(#fff1e8,#2a1a10)}
+.part.used{opacity:.4;text-decoration:line-through;pointer-events:none}
+#labMsg{min-height:52px;background:var(--soft);border-radius:12px;padding:10px 14px;margin:12px 0;font-weight:600}
+#labMsg.no{background:color-mix(in srgb,var(--bad) 14%,var(--bg))}#labMsg.ok{background:color-mix(in srgb,var(--ok) 16%,var(--bg))}
+.steps{margin:0;padding-left:22px;font-size:15px}.steps li.done{color:var(--ok);text-decoration:line-through}
+.steps li.now{font-weight:800;color:var(--cu)}
+.inq{display:none;margin-top:18px}.inq.on{display:block}
+.inq .row{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.inq label{font-weight:700;font-size:14px;display:grid;gap:4px}
+.inq select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:6px 10px}
+.tog{display:flex!important;align-items:center;gap:8px;min-height:44px}.tog input{width:22px;height:22px}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:12px}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}th{font-family:Lexend;font-size:13px;color:var(--mute)}
+.qbox{border-left:4px solid var(--cu);padding:8px 14px;margin:12px 0;background:var(--card);border-radius:0 12px 12px 0}
+</style>
+<section id="o2"><div class="wrap">
+ <p style="color:var(--cu);font-weight:800;margin:0">Objective 2</p>
+ <h2>Your lab: build the galvanic cell yourself</h2>
+ <div class="diff lv-e"><b>Explorer:</b> Follow the checklist one line at a time. Tap a part in the tray, then tap the flashing dashed box on the bench where it goes.</div>
+ <div class="diff lv-s"><b>Scientist:</b> Use the checklist only if you get stuck. Think about why each part is needed before you place it.</div>
+ <div class="diff lv-x"><b>Expert:</b> Ignore the checklist. Build the cell, then design a test with the metal choices to find the pair that gives the largest voltage. Explain the pattern using the reactivity series.</div>
+ <div class="lab">
+  <div>
+   <div class="bench">
+    <svg id="cell" viewBox="0 0 600 380" role="img" aria-label="Lab bench where the galvanic cell is assembled">
+     <defs>
+      <clipPath id="cbL"><path d="M60 160 V330 Q60 350 80 350 H220 Q240 350 240 330 V160Z"/></clipPath>
+      <clipPath id="cbR"><path d="M360 160 V330 Q360 350 380 350 H520 Q540 350 540 330 V160Z"/></clipPath>
+     </defs>
+     <g id="p-bl" style="display:none" clip-path="url(#cbL)"><rect id="solL" x="50" y="205" width="200" height="160" fill="#dfe6ec" opacity=".9"/></g>
+     <g id="p-br" style="display:none" clip-path="url(#cbR)"><rect id="solR" x="350" y="205" width="200" height="160" fill="#1e78e0" opacity=".85"/></g>
+     <path d="M60 150 V330 Q60 350 80 350 H220 Q240 350 240 330 V150" fill="none" stroke="var(--mute)" stroke-width="4"/>
+     <path d="M360 150 V330 Q360 350 380 350 H520 Q540 350 540 330 V150" fill="none" stroke="var(--mute)" stroke-width="4"/>
+     <text id="solLtxt" x="150" y="372" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)"></text>
+     <text id="solRtxt" x="450" y="372" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)"></text>
+     <g id="p-sb" style="display:none"><path id="bridgePath" d="M200 290 V140 H400 V290" fill="none" stroke="light-dark(#e9e3f7,#3a3352)" stroke-width="26" stroke-linejoin="round"/><path d="M200 290 V140 H400 V290" fill="none" stroke="#8e7cc3" stroke-width="2" stroke-linejoin="round" opacity=".6"/><text x="300" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#7a68b8">salt bridge (KNO₃)</text></g>
+     <g id="p-el" style="display:none"><rect id="elL" x="136" y="118" width="28" height="190" rx="3" fill="#a9b4be" stroke="#5e6a75"/><text id="elLtxt" x="150" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#1d2a33">Zn</text></g>
+     <g id="p-er" style="display:none"><rect id="elR" x="436" y="118" width="28" height="190" rx="3" fill="#d4561f" stroke="#8a3410"/><text id="elRtxt" x="450" y="150" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">Cu</text></g>
+     <g id="p-wr" style="display:none"><path id="wirePath" d="M150 120 V52 H450 V120" fill="none" stroke="#c0392b" stroke-width="5" stroke-linejoin="round"/></g>
+     <g id="p-vm" style="display:none"><rect x="245" y="22" width="110" height="60" rx="12" fill="#222c33" stroke="#555"/><rect x="255" y="30" width="90" height="30" rx="6" fill="#bfe8c9"/><text id="vmText" x="300" y="52" text-anchor="middle" font-size="20" font-family="monospace" font-weight="700" fill="#173d22">0.00 V</text><text x="300" y="76" text-anchor="middle" font-size="11" fill="#cfd8dc">VOLTMETER</text></g>
+     <g id="poles" style="display:none" font-size="13" font-weight="800"><text id="poleL" x="104" y="112" text-anchor="middle"></text><text id="poleR" x="496" y="112" text-anchor="middle"></text></g>
+     <g id="fx"></g>
+     <rect class="slot" data-s="bl" x="66" y="200" width="168" height="144" rx="14"/>
+     <rect class="slot" data-s="br" x="366" y="200" width="168" height="144" rx="14"/>
+     <rect class="slot" data-s="el" x="126" y="110" width="48" height="90" rx="10"/>
+     <rect class="slot" data-s="er" x="426" y="110" width="48" height="90" rx="10"/>
+     <rect class="slot" data-s="sb" x="190" y="128" width="220" height="36" rx="12"/>
+     <rect class="slot" data-s="wr" x="130" y="40" width="100" height="30" rx="10"/>
+     <rect class="slot" data-s="vm" x="250" y="20" width="100" height="62" rx="12"/>
+    </svg>
+   </div>
+   <div id="labMsg" aria-live="polite">Tap a part in the tray, then tap where it belongs on the bench.</div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="closeBtn" disabled>Close the circuit</button><button class="btn2" id="labReset">Start again</button></div>
+  </div>
+  <div>
+   <div class="card"><h3>Equipment tray</h3><div class="tray" id="tray"></div></div>
+   <div class="card" style="margin-top:14px"><h3>Checklist</h3><ol class="steps" id="steps"></ol></div>
+  </div>
+ </div>
+
+ <div class="inq card" id="inq">
+  <h3>Investigate: change one thing at a time</h3>
+  <div class="qbox lv-e lv-s" style="display:block">Inquiry questions: <b>(1)</b> What happens to the reading when you remove the salt bridge? <b>(2)</b> Which pair of metals gives the largest voltage? <b>(3)</b> Which metal is always the negative pole?</div>
+  <div class="row">
+   <label>Left metal<select id="mL"></select></label>
+   <label>Right metal<select id="mR"></select></label>
+   <label class="tog"><input type="checkbox" id="sbOn" checked> Salt bridge in place</label>
+   <button class="btn" id="recBtn">Record result</button>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Left</th><th>Right</th><th>Salt bridge</th><th>Voltage</th><th>Negative pole</th></tr></thead><tbody id="log"></tbody></table></div>
+  <p style="font-size:14px;color:var(--mute);margin-top:10px">Readings are ideal values for 1 mol·L<sup>−1</sup> solutions at 25 °C.</p>
+ </div>
+
+ <div class="key" data-k="2">
+  <h3>Notebook: key ideas, Objective 2</h3>
+  <ul><li>A <b>galvanic cell</b> changes <b>chemical energy</b> into <b>electrical energy</b>.</li><li>It has two <b>half-cells</b>: each metal dips into a solution of its own ions (Zn in ZnSO<sub>4</sub>, Cu in CuSO<sub>4</sub>).</li><li>The <b>wire</b> carries electrons (external circuit); the <b>salt bridge</b> carries ions (internal circuit).</li><li>The zinc–copper cell (Daniell cell) gives about <b>1.10 V</b>. Without the salt bridge the voltage is 0.</li><li>The further apart the metals are in the reactivity series, the larger the voltage.</li></ul>
+  <p class="starter">Sentence starter: “To build a galvanic cell I need … The salt bridge is needed because …”</p>
+  <textarea id="nb2" placeholder="Draw the cell in your paper notebook and label every part. Summarise here."></textarea>
+  <div class="row"><button class="btn2 addKey">Add key ideas to my notebook</button><span class="saved"></span></div>
+ </div>
+ <div class="card check"><div class="qhead"><h3>Quick check 2</h3><span class="score" id="sc2"></span></div><div id="qz2"></div></div>
+</div></section>
+
+<style>
+.builder{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin-top:12px}
+.ans{min-height:56px;border:2px dashed var(--line);border-radius:12px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.ans.ok{border-color:var(--ok);border-style:solid}.ans.no{border-color:var(--bad)}
+.tiles{display:flex;flex-wrap:wrap;gap:6px}
+.tile{background:var(--soft);color:var(--ink);border:2px solid var(--line);font-family:"STIX Two Text",serif;font-size:19px;font-weight:600;min-width:48px;padding:4px 12px}
+.ans .tile{background:light-dark(#fff1e8,#2a1a10);border-color:var(--cu)}
+.sel3{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}
+.sel3 select{min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink);padding:4px 8px}
+.overall{display:none;text-align:center;font-size:24px;background:var(--soft);border-radius:14px;padding:16px;margin-top:14px}.overall.on{display:block}
+.flow svg{width:100%;height:auto}
+</style>
+<section id="o3"><div data-spl="2" style="padding:0 14px"></div></section>
+
+<style>
+.time svg{width:100%;height:auto}
+.time input[type=range]{width:100%;accent-color:var(--cu);height:44px}
+.meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:10px}
+.meters div{background:var(--soft);border-radius:12px;padding:10px 14px}.meters b{display:block;font-family:Lexend;font-size:24px}
+</style>
+<section id="o4"><div data-spl="3" style="padding:0 14px"></div></section>
+
+<style>
+#final{background:var(--bluebg);color:#fff}
+#final .card{background:var(--bg);color:var(--ink)}
+.timerbar{position:sticky;top:62px;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--cu);color:#fff;border-radius:14px;padding:10px 16px;margin-bottom:14px}
+#clock{font-family:Lexend;font-size:28px;font-weight:800}
+#finalBody{display:none}#finalBody.on{display:block}
+.res{display:none;text-align:center;padding:20px}.res.on{display:block}
+.res b{font-family:Lexend;font-size:52px;color:var(--cu);display:block}
+.model{display:none;margin-top:10px;background:var(--soft);border-radius:12px;padding:10px 14px}.model.on{display:block}
+#final textarea{width:100%;min-height:110px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:10px;font:16px/1.5 Nunito,sans-serif}
+</style>
+<section id="final"><div data-spl="-1" style="padding:0 14px"></div></section>
+
+<style>
+#nb{position:fixed;inset:0 0 0 auto;width:min(440px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .3s;display:flex;flex-direction:column;box-shadow:-10px 0 30px rgba(0,0,0,.2)}
+#nb.on{transform:none}
+#nb header{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:var(--blue);color:#fff}
+#nb header h3{margin:0}
+#nbList{overflow-y:auto;padding:16px 18px;flex:1;background:repeating-linear-gradient(var(--bg) 0 31px,var(--line) 31px 32px)}
+#nbList .ent{margin-bottom:16px}#nbList h4{margin:0 0 4px;font-family:Lexend;color:var(--cu)}
+#nbList ul{margin:0;padding-left:20px}#nbList .own{font-style:italic;color:var(--mute);margin-top:4px}
+#nb footer{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap}
+footer.site{padding:26px 0;color:var(--mute);font-size:14px;text-align:center}
+</style>
+<aside id="nb" aria-label="My notebook">
+ <header><h3>My notebook</h3><button class="btn2" id="nbClose" style="color:#fff;border-color:rgba(255,255,255,.5)">Close</button></header>
+ <div id="nbList"><p style="color:var(--mute)">Nothing here yet. Use “Add key ideas to my notebook” at the end of each objective.</p></div>
+ <footer><button class="btn" id="nbCopy">Copy all text</button><button class="btn2" id="nbClear">Clear</button><span id="nbMsg" class="saved"></span></footer>
+</aside>
+<footer class="site">Galvanic cell simulator · Grade 9 Chemistry, Lebanese curriculum</footer>
+
+<script>
+document.querySelectorAll("[data-spl]").forEach(e=>e.innerHTML=SPL(+e.dataset.spl));
+{
+const $=id=>document.getElementById(id);
+const root=document.documentElement;
+const fr=(a,b)=>`<span class="frac"><span>${a}</span><span>${b}</span></span>`;
+const E=n=>`e<sup>−</sup>`;
+
+/* ---------- level ---------- */
+const notes={e:'Explorer: extra hints are always shown and each step is broken down.',s:'Scientist: standard steps, hints when you ask for them.',x:'Expert: fewer hints, plus a challenge question in every check.'};
+function setLevel(l){root.dataset.level=l;document.querySelectorAll('#lvRow button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));$('lvNote').textContent=notes[l];try{localStorage.setItem('gc-lv',l)}catch(e){}}
+document.querySelectorAll('#lvRow button').forEach(b=>b.onclick=()=>setLevel(b.dataset.l));
+try{const l=localStorage.getItem('gc-lv');if(l)setLevel(l)}catch(e){}
+
+/* ---------- hook ---------- */
+document.querySelectorAll('#pred button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#pred button').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')});
+$('dropBtn').onclick=()=>{$('hook').classList.add('drop');$('dropBtn').disabled=true;setTimeout(()=>$('hookReveal').classList.add('on'),6500)};
+
+/* ---------- atom animation ---------- */
+const e1=$('e1'),e2=$('e2');
+function atomPos(t){const pts=[];[0,1].forEach(i=>{const a=i?Math.PI*1.25:Math.PI*.25;const sx=120+70*Math.cos(a),sy=130-70*Math.sin(a);const ex=400+70*Math.cos(Math.PI-a),ey=130-70*Math.sin(Math.PI-a);const x=sx+(ex-sx)*t,y=sy+(ey-sy)*t-Math.sin(Math.PI*t)*60*(i?-1:1);pts.push([x,y])});return pts}
+function atomDraw(t){const p=atomPos(t);e1.setAttribute('transform',`translate(${p[0][0]},${p[0][1]})`);e2.setAttribute('transform',`translate(${p[1][0]},${p[1][1]})`)}
+atomDraw(0);
+let atomRun=false;
+$('atomPlay').onclick=()=>{if(atomRun)return;atomRun=true;let s=null;$('atomCap').textContent='Zinc loses 2 electrons…';
+ const step=ts=>{if(!s)s=ts;const t=Math.min((ts-s)/2200,1);atomDraw(t);if(t<1)requestAnimationFrame(step);else{$('znLbl').textContent='Zn²⁺';$('cuLbl').textContent='Cu';$('cuBall').setAttribute('fill','#d4561f');$('atomCap').textContent='Zn is oxidised (loses e⁻) · Cu²⁺ is reduced (gains e⁻)';atomRun=false}};requestAnimationFrame(step)};
+$('atomReset').onclick=()=>{atomDraw(0);$('znLbl').textContent='Zn';$('cuLbl').textContent='Cu²⁺';$('cuBall').setAttribute('fill','#3d8fe8');$('atomCap').textContent='Press Play'};
+
+/* ---------- quizzes ---------- */
+const Q={
+1:[{q:`The change <span class="eq">Zn → Zn<sup>2+</sup> + 2${E()}</span> is:`,o:['an oxidation','a reduction','neither'],a:0,h:'Look at which side the electrons are on: they are produced (lost).',w:'Electrons are lost, so zinc is oxidised.'},
+ {q:'A particle that gains electrons is:',o:['oxidised','reduced','neutralised'],a:1,h:'OIL RIG.',w:'Reduction Is Gain of electrons.'},
+ {q:`In <span class="eq">Zn + Cu<sup>2+</sup> → Zn<sup>2+</sup> + Cu</span>, which species is reduced?`,o:['Zn','Cu<sup>2+</sup>','Zn<sup>2+</sup>'],a:1,h:'Which particle receives the two electrons?',w:'Cu<sup>2+</sup> gains 2 electrons and becomes Cu.'},
+ {q:'Challenge: why does zinc give electrons to copper ions, and not the reverse?',o:['Copper is more reactive','Zinc is more reactive, so it loses electrons more easily','Zinc is heavier'],a:1,x:1,w:'Zinc is above copper in the reactivity series.'}],
+2:[{q:'Why is each metal placed in a solution of its own ions, in separate beakers?',o:['So the electrons must travel through the wire','So the solutions do not evaporate','So the metals do not rust'],a:0,h:'Think back to the hook: what happened when zinc touched Cu<sup>2+</sup> directly?',w:'If zinc touched Cu<sup>2+</sup>, the electrons would jump directly and give only heat.'},
+ {q:'What did the voltmeter read for the zinc–copper cell?',o:['0.34 V','1.10 V','2.00 V'],a:1,h:'Check your results table.',w:'The Daniell cell gives about 1.10 V.'},
+ {q:'What happened when you removed the salt bridge?',o:['The voltage doubled','The voltage dropped to 0 V','Nothing changed'],a:1,h:'Untick the salt bridge in your investigation and look.',w:'Without the salt bridge the circuit is open, so no current flows.'},
+ {q:'Challenge: which pair of metals gave the largest voltage?',o:['Zn and Cu','Fe and Cu','Mg and Ag'],a:2,x:1,w:'Mg and Ag are furthest apart in the reactivity series (3.17 V).'}],
+3:[],
+4:[]
+};
+function quiz(k){const box=$('qz'+k),items=Q[k];
+ box.innerHTML=items.map((it,i)=>`<div class="q ${it.x?'xq':''}" data-i="${i}"><p class="qt">${it.x?'★ ':''}${it.q}</p><div class="opts">${it.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join('')}</div>${it.h?`<button class="hbtn">Show hint</button><p class="hint">Hint: ${it.h}</p>`:''}<p class="fb"></p></div>`).join('');
+ const upd=()=>{const done=box.querySelectorAll('.q[data-done]'),ok=box.querySelectorAll('.q[data-done="1"]');$('sc'+k).textContent=done.length?`${ok.length} / ${done.length} correct`:''};
+ box.querySelectorAll('.q').forEach(qe=>{const it=items[qe.dataset.i];
+  const hb=qe.querySelector('.hbtn');if(hb)hb.onclick=()=>qe.querySelector('.hint').classList.add('on');
+  qe.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(qe.dataset.done)return;const j=+b.dataset.j,good=j===it.a;qe.dataset.done=good?'1':'0';b.classList.add(good?'right':'wrong');qe.querySelectorAll('.opt')[it.a].classList.add('right');const fb=qe.querySelector('.fb');fb.className='fb '+(good?'ok':'no');fb.innerHTML=(good?'Correct. ':'Not quite. ')+it.w;upd()})});
+}
+[1,2].forEach(quiz);
+
+/* ---------- lab ---------- */
+const METALS={Mg:{E:-2.37,c:'#d6d9de',ion:'Mg²⁺',sol:'MgSO₄',sc:'#e8edf1',st:'#1d2a33'},Zn:{E:-0.76,c:'#a9b4be',ion:'Zn²⁺',sol:'ZnSO₄',sc:'#dfe6ec',st:'#1d2a33'},Fe:{E:-0.44,c:'#6f625a',ion:'Fe²⁺',sol:'FeSO₄',sc:'#cfe8c8',st:'#fff'},Cu:{E:0.34,c:'#d4561f',ion:'Cu²⁺',sol:'CuSO₄',sc:'#1e78e0',st:'#fff'},Ag:{E:0.80,c:'#e3e7ea',ion:'Ag⁺',sol:'AgNO₃',sc:'#eef2f5',st:'#1d2a33'}};
+const PARTS=[{id:'znso4',n:'Zinc sulfate solution, ZnSO₄',s:'bl',t:'sol',c:'#dfe6ec'},{id:'cuso4',n:'Copper(II) sulfate solution, CuSO₄',s:'br',t:'sol',c:'#1e78e0'},{id:'zn',n:'Zinc strip, Zn',s:'el',t:'met',c:'#a9b4be'},{id:'cu',n:'Copper strip, Cu',s:'er',t:'met',c:'#d4561f'},{id:'sb',n:'Salt bridge (KNO₃)',s:'sb',t:'sb',c:'#b9a8e6'},{id:'wr',n:'Connecting wires',s:'wr',t:'wr',c:'#c0392b'},{id:'vm',n:'Voltmeter',s:'vm',t:'vm',c:'#222c33'}];
+const SLOTT={bl:'sol',br:'sol',el:'met',er:'met',sb:'sb',wr:'wr',vm:'vm'};
+const TLBL={sol:'a solution (a beaker)',met:'a metal strip (an electrode)',sb:'the salt bridge',wr:'the wires',vm:'the voltmeter'};
+const NEED={el:['bl'],er:['br'],sb:['bl','br'],wr:['el','er'],vm:['wr']};
+const STEPS=[['bl','Pour ZnSO₄ solution into the left beaker'],['br','Pour CuSO₄ solution into the right beaker'],['el','Dip the zinc strip into ZnSO₄'],['er','Dip the copper strip into CuSO₄'],['sb','Join the two beakers with the salt bridge'],['wr','Connect the two strips with wires'],['vm','Add the voltmeter to the wire']];
+const NEEDMSG={el:'First pour the solution into the left beaker — the strip has to dip into something.',er:'First pour the solution into the right beaker.',sb:'The salt bridge must dip into two solutions. Fill both beakers first.',wr:'Wires connect the two metal strips. Place both strips first.',vm:'The voltmeter goes on the wire. Connect the wires first.'};
+let filled={},sel=null,mL='Zn',mR='Cu',running=false;
+function renderTray(){$('tray').innerHTML=PARTS.map(p=>`<button class="part ${filled[p.s]?'used':''} ${sel===p.id?'sel':''}" data-p="${p.id}"><i style="background:${p.c}"></i>${p.n}</button>`).join('');
+ $('tray').querySelectorAll('.part').forEach(b=>b.onclick=()=>{sel=sel===b.dataset.p?null:b.dataset.p;renderTray();hiSlots();msg(sel?'Now tap the dashed box on the bench where it belongs.':'Tap a part in the tray.','')})}
+function renderSteps(){const next=STEPS.find(s=>!filled[s[0]]);$('steps').innerHTML=STEPS.map(s=>`<li class="${filled[s[0]]?'done':(next&&next[0]===s[0]?'now':'')}">${s[1]}</li>`).join('')}
+function hiSlots(){const p=PARTS.find(x=>x.id===sel);document.querySelectorAll('.slot').forEach(r=>{const s=r.dataset.s;r.classList.toggle('filled',!!filled[s]);r.classList.toggle('ready',root.dataset.level==='e'&&!!p&&p.s===s)})}
+function msg(t,c){const m=$('labMsg');m.innerHTML=t;m.className=c||''}
+function place(s){if(!sel){msg('Choose a part from the tray first.','no');return}
+ const p=PARTS.find(x=>x.id===sel);
+ if(SLOTT[s]!==p.t){msg(`That place is for ${TLBL[SLOTT[s]]}.`,'no');return}
+ if(p.s!==s){msg(p.t==='met'?'Each metal must dip into a solution of <b>its own ions</b>: zinc into ZnSO<sub>4</sub>, copper into CuSO<sub>4</sub>. Zinc in CuSO<sub>4</sub> would react directly, as in the hook.':'Keep zinc ions on the left and copper ions on the right, so each strip has its own ions.','no');return}
+ const miss=(NEED[s]||[]).filter(x=>!filled[x]);if(miss.length){msg(NEEDMSG[s],'no');return}
+ filled[s]=p.id;$('p-'+s).style.display='';sel=null;
+ const why={bl:'Left half-cell started.',br:'Right half-cell started.',el:'Zinc half-cell complete: Zn in Zn<sup>2+</sup> ions.',er:'Copper half-cell complete: Cu in Cu<sup>2+</sup> ions.',sb:'The salt bridge will let ions move between the beakers.',wr:'The wire is the path for electrons.',vm:'The voltmeter will measure the voltage of the cell.'}[s];
+ const all=STEPS.every(x=>filled[x[0]]);
+ msg(why+(all?' <b>Your cell is built. Press “Close the circuit”.</b>':''),'ok');
+ $('closeBtn').disabled=!all;drawCell();renderTray();renderSteps();hiSlots()}
+document.querySelectorAll('.slot').forEach(r=>r.addEventListener('click',()=>place(r.dataset.s)));
+function volt(){if(!$('sbOn').checked||mL===mR)return 0;return Math.abs(METALS[mR].E-METALS[mL].E)}
+function drawCell(){const L=METALS[mL],R=METALS[mR];
+ $('elL').setAttribute('fill',L.c);$('elR').setAttribute('fill',R.c);$('elLtxt').textContent=mL;$('elRtxt').textContent=mR;$('elLtxt').setAttribute('fill',L.st);$('elRtxt').setAttribute('fill',R.st);
+ $('solL').setAttribute('fill',L.sc);$('solR').setAttribute('fill',R.sc);
+ $('solLtxt').textContent=filled.bl?L.sol+'(aq)':'';$('solRtxt').textContent=filled.br?R.sol+'(aq)':'';
+ $('p-sb').style.display=filled.sb&&$('sbOn').checked?'':'none';
+ const v=running?volt():0;$('vmText').textContent=v.toFixed(2)+' V';
+ if(running&&v>0){const lAn=L.E<R.E;$('poles').style.display='';$('poleL').textContent=lAn?'− anode':'+ cathode';$('poleR').textContent=lAn?'+ cathode':'− anode';$('poleL').setAttribute('fill',lAn?'var(--bad)':'var(--ok)');$('poleR').setAttribute('fill',lAn?'var(--ok)':'var(--bad)')}else $('poles').style.display='none'}
+/* particles */
+const NS='http://www.w3.org/2000/svg',fx=$('fx');
+function mk(r,fill,txt){const g=document.createElementNS(NS,'g');const c=document.createElementNS(NS,'circle');c.setAttribute('r',r);c.setAttribute('fill',fill);g.appendChild(c);if(txt){const t=document.createElementNS(NS,'text');t.setAttribute('y',r*.45);t.setAttribute('text-anchor','middle');t.setAttribute('font-size',r*1.3);t.setAttribute('font-weight','800');t.setAttribute('fill','#fff');t.textContent=txt;g.appendChild(t)}fx.appendChild(g);return g}
+let elec=[],cat=[],ani=[],ionA=[],ionC=[];
+function buildFx(){fx.innerHTML='';elec=Array.from({length:12},()=>mk(6,'#f5b700'));cat=Array.from({length:4},()=>mk(8,'#8e5bd6','+'));ani=Array.from({length:4},()=>mk(8,'#18804a','−'));ionA=Array.from({length:6},()=>mk(7,'#7b8794','+'));ionC=Array.from({length:6},()=>mk(7,'#0d47a1','+'))}
+const at=(g,x,y,o)=>{g.setAttribute('transform',`translate(${x},${y})`);g.style.opacity=o}
+let raf=0,t0=0;
+function loop(ts){if(!running)return;const v=volt(),on=v>0,t=(ts-t0)/1000,sp=on?Math.min(.12+v*.05,.32):0;
+ const wp=$('wirePath'),wl=wp.getTotalLength(),bp=$('bridgePath'),bl=bp.getTotalLength();
+ const lAn=METALS[mL].E<METALS[mR].E;
+ elec.forEach((g,i)=>{let u=((i/elec.length)+t*sp)%1;if(!lAn)u=1-u;const p=wp.getPointAtLength(u*wl);at(g,p.x,p.y,on?1:0)});
+ const sbOk=$('sbOn').checked;
+ cat.forEach((g,i)=>{let u=((i/4)+t*sp*.5)%1;u=.08+u*.84;if(!lAn)u=1-u;const p=bp.getPointAtLength(u*bl);at(g,p.x,p.y,on&&sbOk?1:0)});
+ ani.forEach((g,i)=>{let u=((i/4)+.12+t*sp*.5)%1;u=.08+u*.84;if(lAn)u=1-u;const p=bp.getPointAtLength(u*bl);at(g,p.x,p.y,on&&sbOk?1:0)});
+ const ax=lAn?150:450,cx=lAn?450:150;
+ ionA.forEach((g,i)=>{const u=((i/6)+t*sp*.6)%1,d=i%2?1:-1;at(g,ax+d*(18+u*55),230+(i*17)%90,on?Math.min(1,u*4)*(1-u*.5):0)});
+ ionC.forEach((g,i)=>{const u=((i/6)+t*sp*.6)%1,d=i%2?1:-1;at(g,cx+d*(73-u*55),230+(i*17)%90,on?Math.min(1,(1-u)*4):0)});
+ raf=requestAnimationFrame(loop)}
+function fill(sid,opts){$(sid).innerHTML=Object.keys(METALS).map(k=>`<option ${k===opts?'selected':''}>${k}</option>`).join('')}
+fill('mL','Zn');fill('mR','Cu');
+$('closeBtn').onclick=()=>{running=true;buildFx();t0=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);drawCell();$('inq').classList.add('on');$('closeBtn').disabled=true;msg('The circuit is closed. Electrons (yellow) flow through the wire; ions move through the salt bridge. Reading: <b>1.10 V</b>. Now investigate below.','ok')};
+['mL','mR','sbOn'].forEach(id=>$(id).onchange=()=>{mL=$('mL').value;mR=$('mR').value;drawCell();const v=volt();msg(v>0?`Reading: <b>${v.toFixed(2)} V</b>. The negative pole is <b>${METALS[mL].E<METALS[mR].E?mL:mR}</b>.`:(!$('sbOn').checked?'Reading: <b>0.00 V</b>. Without the salt bridge the circuit is open: no ions can move, so no electrons flow.':'Reading: <b>0.00 V</b>. Two identical metals have no difference in tendency to lose electrons.'),v>0?'ok':'no')});
+$('recBtn').onclick=()=>{const v=volt(),neg=v>0?(METALS[mL].E<METALS[mR].E?mL:mR):'—';$('log').insertAdjacentHTML('beforeend',`<tr><td>${mL}</td><td>${mR}</td><td>${$('sbOn').checked?'Yes':'No'}</td><td>${v.toFixed(2)} V</td><td>${neg}</td></tr>`)};
+$('labReset').onclick=()=>{filled={};sel=null;running=false;cancelAnimationFrame(raf);fx.innerHTML='';mL='Zn';mR='Cu';fill('mL','Zn');fill('mR','Cu');$('sbOn').checked=true;PARTS.forEach(p=>$('p-'+p.s).style.display='none');$('inq').classList.remove('on');$('log').innerHTML='';$('closeBtn').disabled=true;drawCell();renderTray();renderSteps();hiSlots();msg('Tap a part in the tray, then tap where it belongs on the bench.','')};
+new MutationObserver(hiSlots).observe(root,{attributes:true,attributeFilter:['data-level']});
+renderTray();renderSteps();hiSlots();drawCell();
+
+/* ---------- notebook ---------- */
+const TITLES={1:'Oxidation and reduction',2:'Building a galvanic cell',3:'Anode, cathode, half-equations',4:'Salt bridge and changes over time'};
+let nb={};try{nb=JSON.parse(localStorage.getItem('gc-nb')||'{}')}catch(e){nb={}}
+function saveNb(){try{localStorage.setItem('gc-nb',JSON.stringify(nb))}catch(e){}}
+function renderNb(){const ks=Object.keys(nb).sort();$('nbCount').textContent=ks.length;
+ $('nbList').innerHTML=ks.length?ks.map(k=>`<div class="ent"><h4>${k}. ${TITLES[k]}</h4><ul>${nb[k].ideas}</ul>${nb[k].own?`<div class="own"></div>`:''}</div>`).join(''):'<p style="color:var(--mute)">Nothing here yet. Use “Add key ideas to my notebook” at the end of each objective.</p>';
+ $('nbList').querySelectorAll('.own').forEach((d,i)=>{d.textContent='In my words: '+nb[ks.filter(k=>nb[k].own)[i]].own})}
+document.querySelectorAll('.key').forEach(kb=>{const k=kb.dataset.k,ta=kb.querySelector('textarea');if(nb[k]&&nb[k].own&&!ta.value)ta.value=nb[k].own;
+ kb.querySelector('.addKey').onclick=()=>{nb[k]={ideas:kb.querySelector('ul').innerHTML,own:ta.value.trim()};saveNb();renderNb();kb.querySelector('.saved').textContent='Added. Now copy it into your paper notebook too.'}});
+renderNb();
+$('nbBtn').onclick=()=>$('nb').classList.add('on');$('nbClose').onclick=()=>$('nb').classList.remove('on');
+$('nbCopy').onclick=async()=>{const txt=$('nbList').innerText;try{await navigator.clipboard.writeText(txt);$('nbMsg').textContent='Copied'}catch(e){$('nbMsg').textContent='Copy not allowed here'}};
+$('nbClear').onclick=()=>{nb={};saveNb();renderNb();$('nbMsg').textContent='Cleared'};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('nb').classList.remove('on')});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Electromagnetic Induction Simulator · Grade 12 LS · SimuLearn</title>
+<script src="sp-katex.js"></script>
+<style>
+:root{
+  --bg:#f5f6fa; --card:#ffffff; --ink:#1b2333; --mut:#5d6779; --line:#e3e6ee;
+  --brand:#1f3c88; --brand2:#2f6fed; --acc:#f2a900;
+  --I:#e5484d; --B:#2f6fed; --F:#159a55; --n:#8e44ad; --v:#e07b00;
+  --ok:#159a55; --bad:#d93c3c; --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:16px}
+header.top{background:linear-gradient(135deg,#14275c,#1f3c88 55%,#2f6fed);color:#fff;padding:18px 18px 14px}
+header.top .brand{font-weight:800;letter-spacing:.14em;font-size:.78rem;opacity:.85}
+header.top h1{margin:.2rem 0 .1rem;font-size:1.55rem;line-height:1.2}
+header.top p{margin:0;opacity:.85;font-size:.92rem}
+.lvlbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.lvlbar span{font-size:.85rem;opacity:.9}
+.lvlbtn{border:1px solid rgba(255,255,255,.45);background:transparent;color:#fff;border-radius:999px;padding:6px 12px;font-size:.85rem;cursor:pointer}
+.lvlbtn.on{background:#fff;color:var(--brand);font-weight:700}
+nav.tabs{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px 10px;scrollbar-width:thin}
+nav.tabs button{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-size:.86rem;cursor:pointer;color:var(--ink);white-space:nowrap}
+nav.tabs button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+nav.tabs button .ck{color:var(--ok);font-weight:800;margin-left:4px}
+main{max-width:980px;margin:0 auto;padding:16px 12px 60px}
+.sec{display:none}.sec.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 16px;margin:14px 0;box-shadow:0 1px 2px rgba(20,30,60,.04)}
+h2{font-size:1.35rem;margin:.3rem 0 .2rem;color:var(--brand)}
+h3{font-size:1.08rem;margin:.2rem 0 .5rem}
+h4{font-size:.98rem;margin:.8rem 0 .3rem}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.12em;color:var(--brand2);text-transform:uppercase}
+.obj{border-left:5px solid var(--acc)}
+.obj ol{margin:.3rem 0 0;padding-left:1.2rem}
+.objhead{display:flex;align-items:center;gap:8px;margin-top:14px}
+.objhead .num{background:var(--brand);color:#fff;border-radius:8px;font-weight:800;font-size:.8rem;padding:2px 8px}
+.key{background:#eef3ff;border:1px solid #d3e0ff;border-radius:10px;padding:10px 12px;margin:10px 0}
+.warn{background:#fff7e6;border:1px solid #ffe1a3;border-radius:10px;padding:10px 12px;margin:10px 0}
+.formula{background:#fafbff;border:1px dashed #c9d4f2;border-radius:10px;padding:6px 10px;margin:10px 0;overflow-x:auto}
+.support,.extend{display:none;border-radius:var(--r);padding:14px 16px;margin:14px 0}
+.support{background:#eefaf3;border:1px solid #bfe8cf}
+.extend{background:#f6efff;border:1px solid #dccbf5}
+body.lvl-1 .support{display:block}
+body.lvl-3 .extend{display:block}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 7px;margin-right:6px;vertical-align:middle}
+.tag.s{background:#d7f3e2;color:#0c6b39}.tag.e{background:#eadcff;color:#5b2a9a}
+.sim canvas{width:100%;display:block;border-radius:10px;background:#fbfcff;border:1px solid var(--line);touch-action:none}
+.ctrls{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px 16px;margin-top:12px}
+.ctrl label{display:flex;justify-content:space-between;font-size:.88rem;color:var(--mut)}
+.ctrl label b{color:var(--ink)}
+input[type=range]{width:100%;accent-color:var(--brand2)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn{border:1px solid var(--brand2);background:#fff;color:var(--brand2);border-radius:9px;padding:7px 12px;font-size:.88rem;cursor:pointer;font-weight:600}
+.btn.solid{background:var(--brand2);color:#fff}
+.btn.on{background:var(--brand2);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.readout{margin-top:12px;background:#0f1b3d;color:#eaf0ff;border-radius:10px;padding:10px 14px;font-size:1rem;overflow-x:auto}
+.readout .row{margin:4px 0;white-space:nowrap}
+.readout .hl{color:#ffd166;font-weight:700}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;font-size:.92em}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px 1px}
+.fr>span:last-child{padding:1px 4px 0}
+.vec{position:relative;display:inline-block}
+.vec::before{content:"→";position:absolute;top:-.85em;left:0;right:0;text-align:center;font-size:.75em}
+.it{font-style:italic;font-family:"Times New Roman",Times,serif;font-size:1.08em}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;vertical-align:middle;margin-right:4px}
+.ex{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0;background:#fff}
+.ex .exh{font-weight:800;color:var(--brand);margin-bottom:4px}
+.ex ol.steps{margin:.5rem 0;padding-left:1.3rem}
+.ex ol.steps li{margin:6px 0;display:none}
+.ex ol.steps li.shown{display:list-item;animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1}}
+.quiz .qitem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0}
+.quiz .qitem.hidden{display:none}
+.tier{font-size:.72rem;font-weight:800;border-radius:6px;padding:2px 8px;margin-right:6px}
+.t1{background:#e3f6ea;color:#0c6b39}.t2{background:#e6eeff;color:#1f3c88}.t3{background:#f1e6ff;color:#5b2a9a}
+.opts{display:grid;gap:8px;margin-top:8px}
+.opt{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:8px 10px;cursor:pointer;background:#fff}
+.opt:hover{border-color:#b9c8ee}
+.opt.sel{border-color:var(--brand2);background:#f2f6ff}
+.opt.right{border-color:var(--ok);background:#ecfaf2}
+.opt.wrong{border-color:var(--bad);background:#fdeeee}
+.numin{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.numin input{width:140px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;font-size:1rem}
+.fb{margin-top:8px;border-radius:9px;padding:8px 12px;display:none}
+.fb.ok{display:block;background:#ecfaf2;border:1px solid #bfe8cf}
+.fb.no{display:block;background:#fdeeee;border:1px solid #f4c4c4}
+.hint{margin-top:8px;display:none;background:#fff7e6;border:1px solid #ffe1a3;border-radius:9px;padding:8px 12px}
+.hint.on{display:block}
+body.lvl-1 .hint{display:block}
+.score{font-weight:700;color:var(--brand)}
+table.t{border-collapse:collapse;width:100%;margin:8px 0;font-size:.93rem}
+table.t th,table.t td{border:1px solid var(--line);padding:6px 8px;text-align:center}
+table.t th{background:#f1f4fb}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+.timer{position:sticky;top:52px;z-index:15;background:#0f1b3d;color:#fff;border-radius:12px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.timer .clock{font-size:1.4rem;font-weight:800;font-variant-numeric:tabular-nums}
+.timer.low .clock{color:#ff8a8a}
+.pbar{height:8px;background:#e7ebf5;border-radius:6px;overflow:hidden;margin-top:6px}
+.pbar>div{height:100%;background:var(--brand2);width:0}
+.fsheet td{text-align:left}
+footer{text-align:center;color:var(--mut);font-size:.82rem;padding:20px}
+@media (max-width:600px){header.top h1{font-size:1.25rem}.card{padding:13px}main{padding:10px 8px 50px}}
+</style>
+<style>.op{grid-template-columns:minmax(0,1fr)}.op button span{min-width:0}@media(max-width:520px){header .top{flex-wrap:wrap}header .top h1{flex:1 1 70%}}#slb{background:#0B1B33;color:#fff;font:500 15px/1.45 system-ui,sans-serif;padding:10px max(14px,calc(50vw - 540px))}#slb a{color:#fff}#slb .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#slb .k{font-weight:700;text-decoration:none;border:1.5px solid #ffffff66;border-radius:10px;padding:7px 12px;min-height:24px}#slb p{margin:0}#slb details{flex:1 1 230px;border:0;padding:0}#slb summary{cursor:pointer;display:list-item;font-weight:600;color:#fff;font-size:15px;padding:4px 0}#slb ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}#slb li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff26;padding:4px 0;margin:0}#slb li b{white-space:nowrap;color:#8FF0B9}#slb li.x b{color:#FFC94A}.slu{display:inline-block;background:#FFC02E;color:#16213A!important;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px}.slk{max-width:560px;margin:26px auto;background:#fff;color:#16213A;border:2px solid #D8DEEA;border-radius:20px;padding:24px 22px;font:400 17px/1.55 system-ui,sans-serif;text-align:center}.slk h2{font:700 24px/1.3 system-ui,sans-serif;color:#16213A;margin:8px 0}.slk p{margin:0 0 14px;color:#33405C}.slk .i{font-size:44px;line-height:1}</style></head>
+<body class="lvl-2"><script>const SPN=["Magnetic field","Right-hand rule","Laplace force","Magnetic flux","Faraday & Lenz","Varying the flux","Induced circuit"];function SPL(i){return '<div class="slk"><div class="i" aria-hidden="true">🔒</div><h2>'+(i<0?'Final assessment':(i+1)+'. '+SPN[i])+'</h2><p>4 objectives are free. 3 objectives and the final assessment are locked.</p><p>This is the free edition. The locked part is not inside it.</p><a class="slu" href="index.html#special">Other simulators</a></div>'}</script><div id="slb"><div class="r"><a class="k" href="index.html#special">‹ SimuLearn</a><details><summary>7 objectives: 4 free, 3 locked 🔒 · Final assessment: locked 🔒</summary><ul><li><span>1. Magnetic field</span><b>Free</b></li><li><span>2. Right-hand rule</span><b>Free</b></li><li><span>3. Laplace force</span><b>Free</b></li><li><span>4. Magnetic flux</span><b>Free</b></li><li class="x"><span>5. Faraday &amp; Lenz</span><b>🔒</b></li><li class="x"><span>6. Varying the flux</span><b>🔒</b></li><li class="x"><span>7. Induced circuit</span><b>🔒</b></li><li class="x"><span>Final assessment</span><b>🔒</b></li></ul></details></div></div>
+<header class="top">
+  <div class="brand">SIMULEARN · PHYSICS · GRADE 12 LS</div>
+  <h1>Electromagnetic Induction: Interactive Simulator</h1>
+  <p>Chapter 8 · Lebanese curriculum · fields, the right-hand rule, Laplace force, flux, Faraday and Lenz, the induced circuit</p>
+  <div class="lvlbar">
+    <span>Learning path:</span>
+    <button class="lvlbtn" data-l="1">★ Support</button>
+    <button class="lvlbtn on" data-l="2">★★ Core</button>
+    <button class="lvlbtn" data-l="3">★★★ Extension</button>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-s="home" class="on">Start</button>
+  <button data-s="s1">1 · Magnetic field</button>
+  <button data-s="s2">2 · Right-hand rule</button>
+  <button data-s="s3">3 · Laplace force</button>
+  <button data-s="s4">4 · Magnetic flux</button>
+  <button data-s="s5">🔒 5 · Faraday &amp; Lenz</button>
+  <button data-s="s6">🔒 6 · Varying the flux</button>
+  <button data-s="s7">🔒 7 · Induced circuit</button>
+  <button data-s="final">🔒 Final assessment</button>
+  <button data-s="sheet">Formula sheet</button>
+</nav>
+
+<main>
+
+<!-- ===================== HOME ===================== -->
+<section class="sec on" id="home">
+  <div class="card">
+    <div class="kicker">How to use this simulator</div>
+    <h2>Welcome</h2>
+    <p>Each lesson follows the same path: <b>objectives → explanation → simulation → worked examples → check your understanding</b>. Work through the lessons in order, then sit the 30-minute final assessment.</p>
+    <div class="grid2">
+      <div class="mini"><span class="tag s">★ Support</span><p style="margin:.4rem 0 0">Extra step-by-step guides, key vocabulary, hints always visible, and questions at levels ★ and ★★.</p></div>
+      <div class="mini"><span class="tier t2">★★ Core</span><p style="margin:.4rem 0 0">The standard path: all three question levels, hints on request.</p></div>
+      <div class="mini"><span class="tag e">★★★ Extension</span><p style="margin:.4rem 0 0">Challenge problems and deeper questions; level ★ questions are skipped.</p></div>
+    </div>
+    <p style="margin-top:12px">Choose your path with the buttons at the top. You can change it at any time.</p>
+  </div>
+  <div class="card">
+    <h3>Colour code used in every diagram</h3>
+    <div class="legend" style="font-size:.95rem">
+      <span><i style="background:var(--I)"></i>current <span class="it">I</span></span>
+      <span><i style="background:var(--B)"></i>magnetic field <span class="vec it">B</span></span>
+      <span><i style="background:var(--F)"></i>force <span class="vec it">F</span></span>
+      <span><i style="background:var(--n)"></i>normal <span class="vec it">n</span></span>
+      <span><i style="background:var(--v)"></i>velocity <span class="vec it">v</span></span>
+    </div>
+    <p style="margin-bottom:0">Symbols: ⊙ means a vector pointing <b>out of the page</b> (you see the arrow tip); ⊗ means a vector pointing <b>into the page</b> (you see the arrow tail).</p>
+  </div>
+  <div class="card">
+    <h3>Your progress</h3>
+    <table class="t" id="progTable"><tr><th>Lesson</th><th>Best quiz score</th></tr></table>
+  </div>
+</section>
+
+<!-- ===================== S1 ===================== -->
+<section class="sec" id="s1">
+  <div class="card obj">
+    <div class="kicker">Lesson 1</div>
+    <h2>Magnetic field created by an electric current</h2>
+    <b>By the end of this lesson you will be able to:</b>
+    <ol>
+      <li>describe the field lines of a long straight wire and calculate the field at a distance \(d\);</li>
+      <li>calculate the field at the centre of a flat circular coil and name its faces;</li>
+      <li>calculate the uniform field inside a long solenoid and explain why it does not depend on the radius.</li>
+    </ol>
+  </div>
+
+  <div class="support"><span class="tag s">Support</span><b>Key vocabulary</b>
+    <ul style="margin:.4rem 0 0">
+      <li><b>Field line</b>: a curve that is tangent to \(\vec{B}\) at every point.</li>
+      <li><b>Tesla (T)</b>: the unit of magnetic field. The Earth's field is about \(5\times10^{-5}\ \text{T}\).</li>
+      <li><b>Turn</b>: one complete loop of wire in a coil.</li>
+      <li><b>Proportional</b>: if one quantity doubles, the other doubles too.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="objhead"><span class="num">Objective 1</span><h3 style="margin:0">Long straight wire</h3></div>
+    <p>A current \(I\) in a long straight wire creates a magnetic field all around it. The field lines are <b>circles centred on the wire</b>, in planes perpendicular to the wire. At a point \(M\), the field \(\vec{B}\) is tangent to the circle through \(M\); its sense is given by the right-hand grip rule (Lesson 2).</p>
+    <div class="formula">\[ B = 2\times10^{-7}\,\frac{I}{d} \qquad \begin{array}{l} B \text{ in tesla (T)}\\ I \text{ in amperes (A)}\\ d \text{ in metres (m)} \end{array} \]</div>
+    <div class="key"><b>Key idea.</b> \(B\) is proportional to \(I\) and inversely proportional to \(d\): doubling the distance halves the field.</div>
+  </div>
+
+  <div class="card sim">
+    <h3>Simulation 1.1 · Field around a straight wire (top view)</h3>
+    <p style="margin-top:0;color:var(--mut);font-size:.9rem">The wire is perpendicular to the page. Drag the point \(M\) or use the sliders. The moving arrows show the sense of the field lines; they move faster where the field is stronger.</p>
+    <canvas id="cWire"></canvas>
+    <div class="ctrls">
+      <div class="ctrl"><label>Current <span class="it">I</span> <b id="wIv">5 A</b></label><input type="range" id="wI" min="1" max="20" step="1" value="5"></div>
+      <div class="ctrl"><label>Distance <span class="it">d</span> <b id="wdv">4 cm</b></label><input type="range" id="wd" min="1" max="10" step="0.5" value="4"></div>
+    </div>
+    <div class="btns"><button class="btn on" id="wOut">Current out of the page ⊙</button><button class="btn" id="wIn">Current into the page ⊗</button></div>
+    <div class="readout" id="wRead"></div>
+  </div>
+
+  <div class="card">
+    <div class="objhead"><span class="num">Objective 2</span><h3 style="margin:0">Flat circular coil</h3></div>
+    <p>A current in a flat coil of \(N\) turns and radius \(R\) creates, at its centre \(C\), a field directed <b>along the axis</b> of the coil. Curl the fingers of your right hand along the current: your thumb gives \(\vec{B}\).</p>
+    <div class="formula">\[ B = 2\pi\times10^{-7}\,\frac{N\,I}{R} \]</div>
+    <p>The coil behaves like a thin magnet: the field <b>leaves through the North face</b> and enters through the South face.</p>
+    <div class="objhead"><span class="num">Objective 3</span><h3 style="margin:0">Long solenoid</h3></div>
+    <p>Inside a long solenoid of length \(L\), the field is <b>uniform</b>, parallel to the axis, with sense given by the right-hand rule:</p>
+    <div class="formula">\[ B = 4\pi\times10^{-7}\,\frac{N}{L}\,I = 4\pi\times10^{-7}\,n\,I\]\[n=\frac{N}{L}\ \text{(turns per metre)} \]</div>
+    <div class="warn"><b>Note.</b> The radius does not appear in the formula: changing the radius of a solenoid does <b>not</b> change \(B\) inside it.</div>
+  </div>
+
+  <div class="card sim">
+    <h3>Simulation 1.2 · Coil and solenoid</h3>
+    <div class="btns" style="margin-top:0"><button class="btn on" id="cMcoil">Flat coil</button><button class="btn" id="cMsol">Solenoid</button><button class="btn" id="cRev">Reverse the current</button></div>
+    <canvas id="cCoil" style="margin-top:10px"></canvas>
+    <div class="ctrls">
+      <div class="ctrl"><label>Turns <span class="it">N</span> <b id="cNv"></b></label><input type="range" id="cN" min="10" max="200" step="10" value="50"></div>
+      <div class="ctrl"><label>Current <span class="it">I</span> <b id="cIv"></b></label><input type="range" id="cI" min="0.5" max="5" step="0.5" value="2"></div>
+      <div class="ctrl" id="cRbox"><label>Radius <span class="it">R</span> <b id="cRv"></b></label><input type="range" id="cR" min="2" max="20" step="1" value="10"></div>
+      <div class="ctrl" id="cLbox" style="display:none"><label>Length <span class="it">L</span> <b id="cLv"></b></label><input type="range" id="cL" min="10" max="100" step="5" value="50"></div>
+    </div>
+    <div class="readout" id="cRead"></div>
+  </div>
+
+  <div class="card">
+    <h3>Worked examples</h3>
+    <div class="ex"><div class="exh">Example 1 · Field of a straight wire</div>
+      <p>A long straight wire carries a current \(I = 5\ \text{A}\). Calculate the magnetic field at a point 2 cm from the wire.</p>
+      <ol class="steps">
+        <li>Convert the distance to metres: \(d = 2\ \text{cm} = 0.02\ \text{m}\).</li>
+        <li>Apply the formula: \(B = 2\times10^{-7}\,\dfrac{I}{d} = 2\times10^{-7}\times\dfrac{5}{0.02}\).</li>
+        <li>\(B = 5\times10^{-5}\ \text{T}\), about the size of the Earth's field.</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+    <div class="ex"><div class="exh">Example 2 · Finding the distance</div>
+      <p>At what distance from a wire carrying \(I = 2\ \text{A}\) is the field equal to \(4\times10^{-6}\ \text{T}\)?</p>
+      <ol class="steps">
+        <li>Isolate \(d\): \(d = 2\times10^{-7}\,\dfrac{I}{B}\).</li>
+        <li>\(d = 2\times10^{-7}\times\dfrac{2}{4\times10^{-6}} = 0.1\ \text{m} = 10\ \text{cm}\).</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+    <div class="ex"><div class="exh">Example 3 · Centre of a flat coil</div>
+      <p>A flat coil has \(N = 50\) turns and radius \(R = 10\ \text{cm}\). It carries \(I = 2\ \text{A}\) counterclockwise seen from above. Find \(B\) at the centre, its direction, and name the top face.</p>
+      <ol class="steps">
+        <li>\(B = 2\pi\times10^{-7}\,\dfrac{N I}{R} = 2\pi\times10^{-7}\times\dfrac{50\times 2}{0.1}\).</li>
+        <li>\(B = 2\pi\times10^{-4} \approx 6.28\times10^{-4}\ \text{T}\), about 12 times the Earth's field.</li>
+        <li>Fingers curl counterclockwise, so the thumb points up: \(\vec{B}\) is vertical, upward.</li>
+        <li>The field leaves through the top, so the <b>top face is a North face</b>.</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+    <div class="ex"><div class="exh">Example 4 · Inside a solenoid</div>
+      <p>A solenoid of length \(L = 50\ \text{cm}\) has \(N = 1000\) turns and carries \(I = 0.5\ \text{A}\). Find \(B\). What happens if the current is doubled? If the radius is doubled?</p>
+      <ol class="steps">
+        <li>\(B = 4\pi\times10^{-7}\,\dfrac{N}{L}\,I = 4\pi\times10^{-7}\times\dfrac{1000}{0.5}\times 0.5\).</li>
+        <li>\(B = 4\pi\times10^{-4} \approx 1.26\times10^{-3}\ \text{T}\).</li>
+        <li>\(B\) is proportional to \(I\): doubling the current doubles \(B\).</li>
+        <li>The radius does not appear in the formula: \(B\) does not change.</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+  </div>
+
+  <div class="support"><span class="tag s">Support</span><b>Step-by-step method for any field calculation</b>
+    <ol style="margin:.4rem 0 0"><li>Identify the conductor: wire, flat coil or solenoid.</li><li>Pick the matching formula.</li><li>Convert every length to metres (cm ÷ 100).</li><li>Substitute and calculate; give the unit (T).</li><li>Use the right-hand rule for the direction.</li></ol>
+  </div>
+  <div class="extend"><span class="tag e">Extension</span><b>Challenge.</b> Two long parallel wires 10 cm apart carry 4 A each, in the same direction. Find the field at the midpoint, then at a point 5 cm outside one wire on the line joining them.
+    <details style="margin-top:6px"><summary>Answer</summary>At the midpoint the two fields have equal magnitude and opposite senses: \(B = 0\). Outside, at 5 cm from one wire and 15 cm from the other, the fields add: \(B = 2\times10^{-7}\times 4\left(\dfrac{1}{0.05}+\dfrac{1}{0.15}\right) \approx 2.13\times10^{-5}\ \text{T}\).</details>
+  </div>
+
+  <div class="card quiz" data-quiz="s1"></div>
+</section>
+
+<!-- ===================== S2 ===================== -->
+<section class="sec" id="s2">
+  <div class="card obj">
+    <div class="kicker">Lesson 2</div>
+    <h2>The right-hand rule in detail</h2>
+    <b>By the end of this lesson you will be able to use your right hand to:</b>
+    <ol>
+      <li>find the sense of the field lines around a straight wire (grip rule);</li>
+      <li>find the field of a coil or solenoid and name its North and South faces;</li>
+      <li>find the direction of the Laplace force (thumb–index–middle finger rule);</li>
+      <li>orient a circuit and find its normal vector \(\vec{n}\).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="objhead"><span class="num">Use 1</span><h3 style="margin:0">Field of a straight wire: the grip rule</h3></div>
+    <p>Hold the wire in your right hand as if gripping a bar, with the <b>thumb along \(I\)</b>. Your <b>curled fingers</b> show how the circular field lines turn. At any point \(M\), \(\vec{B}\) is tangent to the circle in the sense of your fingers.</p>
+    <p class="key"><b>Check.</b> Current upward in the page → field out of the page ⊙ on the left of the wire, into the page ⊗ on the right.</p>
+    <div class="objhead"><span class="num">Use 2</span><h3 style="margin:0">Field of a coil or solenoid</h3></div>
+    <p><b>Curl your fingers along the current</b> in the turns: your <b>thumb</b> points along \(\vec{B}\) inside. \(\vec{B}\) exits through the North face.</p>
+    <p class="key"><b>Shortcut.</b> Look at one face. Current counterclockwise as you look at it → North face. Clockwise → South face.</p>
+    <div class="objhead"><span class="num">Use 3</span><h3 style="margin:0">Direction of the Laplace force</h3></div>
+    <p>Hold the first three fingers of your right hand at right angles: <b>thumb → \(I\)</b>, <b>index → \(\vec{B}\)</b>, <b>middle finger → \(\vec{F}\)</b>. Equivalently, the force is the vector product</p>
+    <div class="formula">\[ \vec{F} = I\,\vec{L}\wedge\vec{B} \]</div>
+    <ul><li>\(\vec{F}\) is perpendicular to both the wire and \(\vec{B}\).</li><li>Reversing \(I\) <i>or</i> \(\vec{B}\) reverses \(\vec{F}\); reversing both leaves \(\vec{F}\) unchanged.</li><li>A wire parallel to \(\vec{B}\) feels no force.</li></ul>
+    <div class="objhead"><span class="num">Use 4</span><h3 style="margin:0">Orienting a circuit: the normal \(\vec{n}\)</h3></div>
+    <p>Choose a positive sense around the circuit (any sense). Curl your fingers along it: the thumb gives the unit normal \(\vec{n}\). A current is counted \(i&gt;0\) if it flows in the chosen positive sense and \(i&lt;0\) otherwise.</p>
+  </div>
+
+  <div class="support"><span class="tag s">Support</span><b>Fixing the most common mistake</b><p style="margin:.3rem 0 0">If your index finger has to point backwards to follow \(\vec{B}\), your hand is upside down: rotate your wrist. Always use your <b>right</b> hand, never the left!</p></div>
+
+  <div class="card sim">
+    <h3>Simulation 2.1 · Laplace-force explorer</h3>
+    <p style="margin-top:0;color:var(--mut);font-size:.9rem">Choose the direction of the current and of the field. The simulator draws the force and a 3D view of the "three fingers".</p>
+    <div class="ctrls">
+      <div class="ctrl"><label>Current <span class="it">I</span></label><select id="rI" class="sel"></select></div>
+      <div class="ctrl"><label>Field <span class="vec it">B</span></label><select id="rB" class="sel"></select></div>
+    </div>
+    <canvas id="cRHR" style="margin-top:10px"></canvas>
+    <div class="readout" id="rRead"></div>
+  </div>
+
+  <div class="card sim">
+    <h3>Simulation 2.2 · Practice: predict the force</h3>
+    <p style="margin-top:0;color:var(--mut);font-size:.9rem">A random situation is drawn. Use your right hand and choose the direction of \(\vec{F}\).</p>
+    <canvas id="cRP"></canvas>
+    <div class="btns" id="rpBtns"></div>
+    <div class="fb" id="rpFb"></div>
+    <div class="btns"><button class="btn solid" id="rpNew">New situation</button><span class="score" id="rpScore" style="align-self:center"></span></div>
+  </div>
+
+  <div class="card">
+    <h3>Worked examples</h3>
+    <div class="ex"><div class="exh">Example · Four cases</div>
+      <p>Find the direction of \(\vec{F}\) in each case.</p>
+      <ol class="steps">
+        <li><b>A:</b> \(I\) to the right, \(\vec{B}\) into the page. Thumb right, index into the page → middle finger <b>up</b>.</li>
+        <li><b>B:</b> \(I\) upward, \(\vec{B}\) out of the page. Thumb up, index towards you → middle finger <b>to the right</b>.</li>
+        <li><b>C:</b> \(I\) to the left, \(\vec{B}\) out of the page. Thumb left, index towards you → middle finger <b>up</b>.</li>
+        <li><b>D:</b> \(I\) into the page, \(\vec{B}\) to the right. Thumb into the page, index right → middle finger <b>down</b>.</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+    <div class="ex"><div class="exh">Example · Naming a face</div>
+      <p>Seen from above, the current in a flat coil turns counterclockwise. Which face is the North face?</p>
+      <ol class="steps"><li>Curl the fingers counterclockwise (seen from above): the thumb points up.</li><li>\(\vec{B}\) leaves through the top, so the <b>top face is North</b>.</li></ol>
+      <button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+  </div>
+  <div class="extend"><span class="tag e">Extension</span><b>Challenge.</b> Using \(\vec{F} = I\vec{L}\wedge\vec{B}\) with axes \(\vec{i}\) (right), \(\vec{j}\) (up), \(\vec{k}\) (out of the page), show that \(I\) along \(\vec{j}\) and \(\vec{B}\) along \(-\vec{i}\) give \(\vec{F}\) along \(+\vec{k}\).
+    <details style="margin-top:6px"><summary>Answer</summary>\(\vec{j}\wedge(-\vec{i}) = -(\vec{j}\wedge\vec{i}) = -(-\vec{k}) = +\vec{k}\): the force points out of the page.</details></div>
+  <div class="card quiz" data-quiz="s2"></div>
+</section>
+
+<!-- ===================== S3 ===================== -->
+<section class="sec" id="s3">
+  <div class="card obj">
+    <div class="kicker">Lesson 3</div>
+    <h2>Electromagnetic force (Laplace force)</h2>
+    <b>By the end of this lesson you will be able to:</b>
+    <ol>
+      <li>state the four characteristics of the Laplace force;</li>
+      <li>calculate its magnitude \(F = I L B \sin\alpha\);</li>
+      <li>explain why the force is maximum for \(\alpha = 90^\circ\) and zero for \(\alpha = 0^\circ\).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="objhead"><span class="num">Objective 1</span><h3 style="margin:0">Characteristics</h3></div>
+    <table class="t">
+      <tr><th>Point of application</th><td>the midpoint of the part of the conductor inside the field</td></tr>
+      <tr><th>Line of action</th><td>perpendicular to both the wire and \(\vec{B}\)</td></tr>
+      <tr><th>Direction</th><td>right-hand rule (Lesson 2, Use 3)</td></tr>
+      <tr><th>Magnitude</th><td>\(F = I L B\,\lvert\sin\alpha\rvert\)</td></tr>
+    </table>
+    <div class="objhead"><span class="num">Objective 2</span><h3 style="margin:0">Magnitude</h3></div>
+    <div class="formula">\[ F = I\,L\,B\,\sin\alpha\]\[F\ (\text{N}),\ I\ (\text{A}),\ L\ (\text{m}),\ B\ (\text{T}),\ \alpha = (\vec{L},\vec{B}) \]</div>
+    <div class="objhead"><span class="num">Objective 3</span><h3 style="margin:0">Effect of the angle</h3></div>
+    <p>Because \(\sin 90^\circ = 1\), the force is <b>maximum when the wire is perpendicular to \(\vec{B}\)</b>: \(F_{\max} = I L B\). Because \(\sin 0^\circ = 0\), a wire <b>parallel to \(\vec{B}\)</b> feels <b>no force</b>.</p>
+  </div>
+  <div class="card sim">
+    <h3>Simulation 3.1 · Force on a wire in a uniform field</h3>
+    <p style="margin-top:0;color:var(--mut);font-size:.9rem">\(\vec{B}\) points to the right in the shaded region. Rotate the wire with the angle slider; the graph shows \(F\) against \(\alpha\).</p>
+    <canvas id="cLap"></canvas>
+    <div class="ctrls">
+      <div class="ctrl"><label>Angle <span class="it">α</span> <b id="lAv"></b></label><input type="range" id="lA" min="0" max="180" step="1" value="30"></div>
+      <div class="ctrl"><label>Current <span class="it">I</span> <b id="lIv"></b></label><input type="range" id="lI" min="0.5" max="10" step="0.5" value="3"></div>
+      <div class="ctrl"><label>Length <span class="it">L</span> <b id="lLv"></b></label><input type="range" id="lL" min="5" max="50" step="1" value="20"></div>
+      <div class="ctrl"><label>Field <span class="it">B</span> <b id="lBv"></b></label><input type="range" id="lB" min="0.05" max="1" step="0.05" value="0.5"></div>
+    </div>
+    <div class="btns"><button class="btn" id="lRev">Reverse the current</button></div>
+    <div class="readout" id="lRead"></div>
+  </div>
+  <div class="card">
+    <h3>Worked example</h3>
+    <div class="ex"><div class="exh">Example 5 · Force on a wire</div>
+      <p>A straight wire of length \(L = 20\ \text{cm}\) carries \(I = 3\ \text{A}\) in a uniform field \(B = 0.5\ \text{T}\). The wire makes \(\alpha = 30^\circ\) with the field. Calculate \(F\), then repeat for \(\alpha = 90^\circ\) and \(\alpha = 0^\circ\).</p>
+      <ol class="steps">
+        <li>\(F = I L B \sin\alpha = 3\times 0.2\times 0.5\times\sin 30^\circ = 0.3\times 0.5 = 0.15\ \text{N}\).</li>
+        <li>For \(\alpha = 90^\circ\): \(F = 0.3\times 1 = 0.3\ \text{N}\) (maximum).</li>
+        <li>For \(\alpha = 0^\circ\): \(F = 0.3\times 0 = 0\) (wire parallel to \(\vec{B}\)).</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+    <p style="color:var(--mut);font-size:.9rem">Check each answer by setting the same values in Simulation 3.1.</p>
+  </div>
+  <div class="support"><span class="tag s">Support</span><b>Fill-in method</b><p style="margin:.3rem 0 0">Write \(F = I \times L \times B \times \sin\alpha\) and fill one box at a time: \(I = \square\ \text{A}\), \(L = \square\ \text{m}\) (convert cm!), \(B = \square\ \text{T}\), \(\sin\alpha = \square\). Multiply the four numbers.</p></div>
+  <div class="extend"><span class="tag e">Extension</span><b>Challenge.</b> A horizontal copper rod of mass 10 g and length 20 cm lies in a horizontal field \(B = 0.5\ \text{T}\) perpendicular to it. What current makes the Laplace force balance the weight? (\(g = 10\ \text{N/kg}\))
+    <details style="margin-top:6px"><summary>Answer</summary>\(I L B = m g \Rightarrow I = \dfrac{m g}{L B} = \dfrac{0.01\times 10}{0.2\times 0.5} = 1\ \text{A}\), in the sense that makes \(\vec{F}\) point upward.</details></div>
+  <div class="card quiz" data-quiz="s3"></div>
+</section>
+
+<!-- ===================== S4 ===================== -->
+<section class="sec" id="s4">
+  <div class="card obj">
+    <div class="kicker">Lesson 4</div>
+    <h2>Electromagnetic induction and magnetic flux</h2>
+    <b>By the end of this lesson you will be able to:</b>
+    <ol>
+      <li>describe the phenomenon of electromagnetic induction;</li>
+      <li>calculate the magnetic flux \(\Phi = N B S\cos\theta\) through a coil;</li>
+      <li>determine the sign of the flux from the angle between \(\vec{B}\) and \(\vec{n}\).</li>
+    </ol>
+  </div>
+  <div class="card">
+    <div class="objhead"><span class="num">Objective 1</span><h3 style="margin:0">The phenomenon</h3></div>
+    <p><b>Electromagnetic induction</b> is the appearance of an electromotive force (emf) in a conductor when the magnetic field near it changes.</p>
+    <table class="t"><tr><th>Situation</th><th>Galvanometer</th></tr>
+      <tr><td>Magnet moves towards or away from the coil</td><td>needle deflects: a current is induced</td></tr>
+      <tr><td>Magnet stops</td><td>needle returns to zero: no current</td></tr>
+      <tr><td>Coil moves, magnet held still</td><td>needle deflects: only <b>relative motion</b> matters</td></tr></table>
+    <p class="key">An induced emf exists <b>only when the magnetic flux through the circuit varies</b>.</p>
+    <div class="objhead"><span class="num">Objective 2</span><h3 style="margin:0">Magnetic flux</h3></div>
+    <p>The flux measures the number of field lines crossing a surface. It depends on the field, on the area and on the orientation of the surface.</p>
+    <div class="formula">\[ \Phi = N\,\vec{B}\cdot S\,\vec{n} = N\,B\,S\cos\theta\]\[\Phi \text{ in webers (Wb)},\ S \text{ in } \text{m}^2,\ \theta = (\vec{B},\vec{n}) \]</div>
+    <p class="warn"><b>Convert areas:</b> \(1\ \text{cm}^2 = 10^{-4}\ \text{m}^2\).</p>
+    <div class="objhead"><span class="num">Objective 3</span><h3 style="margin:0">Sign of the flux</h3></div>
+    <table class="t"><tr><th>\(\theta\)</th><td>\(0^\circ\)</td><td>\(60^\circ\)</td><td>\(90^\circ\)</td><td>\(120^\circ\)</td><td>\(180^\circ\)</td></tr>
+      <tr><th>\(\cos\theta\)</th><td>\(1\)</td><td>\(\tfrac12\)</td><td>\(0\)</td><td>\(-\tfrac12\)</td><td>\(-1\)</td></tr>
+      <tr><th>\(\Phi\)</th><td>\(NBS\)</td><td>\(\tfrac12 NBS\)</td><td>\(0\)</td><td>\(-\tfrac12 NBS\)</td><td>\(-NBS\)</td></tr></table>
+    <ul><li>\(\Phi&gt;0\): field lines cross the surface in the same sense as \(\vec{n}\).</li><li>\(\Phi=0\): field parallel to the surface, no line crosses it.</li><li>\(\Phi&lt;0\): field lines cross opposite to \(\vec{n}\).</li></ul>
+  </div>
+  <div class="card sim">
+    <h3>Simulation 4.1 · Flux through a rotating loop (edge-on view)</h3>
+    <p style="margin-top:0;color:var(--mut);font-size:.9rem">The loop is seen edge-on (thick line). Highlighted field lines are the ones that cross it. Watch the count drop to zero at \(90^\circ\) and become negative beyond.</p>
+    <canvas id="cFlux"></canvas>
+    <div class="ctrls">
+      <div class="ctrl"><label>Angle <span class="it">θ</span> <b id="fTv"></b></label><input type="range" id="fT" min="0" max="360" step="1" value="60"></div>
+      <div class="ctrl"><label>Turns <span class="it">N</span> <b id="fNv"></b></label><input type="range" id="fN" min="1" max="500" step="1" value="200"></div>
+      <div class="ctrl"><label>Field <span class="it">B</span> <b id="fBv"></b></label><input type="range" id="fB" min="0.05" max="1" step="0.05" value="0.4"></div>
+      <div class="ctrl"><label>Area <span class="it">S</span> <b id="fSv"></b></label><input type="range" id="fS" min="5" max="100" step="5" value="20"></div>
+    </div>
+    <div class="btns"><button class="btn" id="fAuto">▶ Rotate automatically</button></div>
+    <div class="readout" id="fRead"></div>
+  </div>
+  <div class="card">
+    <h3>Worked example</h3>
+    <div class="ex"><div class="exh">Example 6 · Calculating a flux</div>
+      <p>A coil of \(N = 200\) turns and area \(S = 20\ \text{cm}^2\) is in a uniform field \(B = 0.4\ \text{T}\). The normal makes \(\theta = 60^\circ\) with \(\vec{B}\). Calculate \(\Phi\), then for \(\theta = 0^\circ, 90^\circ, 180^\circ\).</p>
+      <ol class="steps">
+        <li>Convert: \(S = 20\ \text{cm}^2 = 20\times10^{-4}\ \text{m}^2\).</li>
+        <li>\(\Phi = N B S\cos\theta = 200\times0.4\times20\times10^{-4}\times\cos60^\circ = 0.16\times0.5 = 0.08\ \text{Wb}\).</li>
+        <li>\(\theta = 0^\circ\): \(\Phi = 0.16\ \text{Wb}\) (maximum).</li>
+        <li>\(\theta = 90^\circ\): \(\Phi = 0\).</li>
+        <li>\(\theta = 180^\circ\): \(\Phi = -0.16\ \text{Wb}\).</li>
+      </ol><button class="btn next">Show next step</button> <button class="btn all">Show all</button></div>
+  </div>
+  <div class="support"><span class="tag s">Support</span><b>Memory aid</b><p style="margin:.3rem 0 0">\(\theta\) is measured between \(\vec{B}\) and the <b>normal</b> \(\vec{n}\), <i>not</i> the surface. If the problem gives the angle between \(\vec{B}\) and the plane of the coil, use \(\theta = 90^\circ - \) (that angle).</p></div>
+  <div class="extend"><span class="tag e">Extension</span><b>Challenge.</b> The plane of a 100-turn coil of area 50 cm² makes \(30^\circ\) with a field of 0.2 T. Find the flux (normal chosen so that \(\Phi&gt;0\)).
+    <details style="margin-top:6px"><summary>Answer</summary>\(\theta = 90^\circ-30^\circ = 60^\circ\): \(\Phi = 100\times0.2\times50\times10^{-4}\times\tfrac12 = 0.05\ \text{Wb}\).</details></div>
+  <div class="card quiz" data-quiz="s4"></div>
+</section>
+
+<!-- ===================== S5 ===================== -->
+<section class="sec" id="s5"><div data-spl="4"></div></section>
+
+<!-- ===================== S6 ===================== -->
+<section class="sec" id="s6"><div data-spl="5"></div></section>
+
+<!-- ===================== S7 ===================== -->
+<section class="sec" id="s7"><div data-spl="6"></div></section>
+
+<!-- ===================== FINAL ===================== -->
+<section class="sec" id="final"><div data-spl="-1"></div></section>
+
+<!-- ===================== SHEET ===================== -->
+<section class="sec" id="sheet">
+  <div class="card">
+    <h2>Formula sheet</h2>
+    <table class="t fsheet">
+      <tr><th>Straight wire</th><td>\(B = 2\times10^{-7}\,\dfrac{I}{d}\)</td></tr>
+      <tr><th>Flat coil (centre)</th><td>\(B = 2\pi\times10^{-7}\,\dfrac{N I}{R}\)</td></tr>
+      <tr><th>Solenoid</th><td>\(B = 4\pi\times10^{-7}\,\dfrac{N}{L}\,I = 4\pi\times10^{-7}\,n\,I\)</td></tr>
+      <tr><th>Laplace force</th><td>\(\vec{F} = I\,\vec{L}\wedge\vec{B}\), \(\;F = I L B\sin\alpha\)</td></tr>
+      <tr><th>Magnetic flux</th><td>\(\Phi = N B S\cos\theta\) (Wb)</td></tr>
+      <tr><th>Faraday's law</th><td>\(e = -\dfrac{d\Phi}{dt}\), \(\;e_{\text{avg}} = -\dfrac{\Delta\Phi}{\Delta t}\)</td></tr>
+      <tr><th>Laplace rails</th><td>\(\Phi = B\ell v t\), \(\;e = -B\ell v\)</td></tr>
+      <tr><th>Rotating coil</th><td>\(\Phi = NBS\cos(\omega t+\alpha_0)\), \(\;e = NBS\omega\sin(\omega t+\alpha_0)\), \(\;E_{\max} = NBS\omega\), \(\;T = \dfrac{2\pi}{\omega}\)</td></tr>
+      <tr><th>Induced current</th><td>\(i = \dfrac{e}{R+r}\)</td></tr>
+      <tr><th>Generator voltage</th><td>\(u_{AB} = e - r\,i\)</td></tr>
+      <tr><th>Power balance</th><td>\(e\,i = u_{AB}\,i + r\,i^2\)</td></tr>
+    </table>
+  </div>
+</section>
+
+</main><script>document.querySelectorAll("[data-spl]").forEach(e=>e.innerHTML=SPL(+e.dataset.spl));</script>
+<footer>SimuLearn · Grade 12 LS Physics · Electromagnetic induction</footer>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const R = String.raw;
+const C = { I:'#e5484d', B:'#2f6fed', F:'#159a55', n:'#8e44ad', v:'#e07b00', ink:'#1b2333', mut:'#5d6779', line:'#dfe4ef' };
+
+/* ---------- formatting helpers (professional math in live readouts) ---------- */
+const M = s => s.replace(/-/g, '−');
+function v(s){ return `<span class="it">${s}</span>`; }
+function F(a,b){ return `<span class="fr"><span>${a}</span><span>${b}</span></span>`; }
+function fx(x,d){ if(d===undefined){ d = Math.abs(x)>=100?0:Math.abs(x)>=10?1:Math.abs(x)>=1?2:3; } return M((+x.toFixed(d)).toString()); }
+function sci(x,sig=3){
+  if(x===0) return '0';
+  const s = x<0?'−':''; x=Math.abs(x);
+  let e = Math.floor(Math.log10(x)); let m = x/Math.pow(10,e);
+  if(+m.toPrecision(sig)>=10){ m/=10; e+=1; }
+  if(e>=-2 && e<=3) return s + (+x.toPrecision(sig)).toString();
+  return `${s}${(+m.toPrecision(sig)).toString()} × 10<sup>${M(String(e))}</sup>`;
+}
+
+function sciT(x){ const s=sci(x); const sup={'−':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}; return s.replace(/<sup>(.*?)<\/sup>/,(m,a)=>[...a].map(c=>sup[c]||c).join('')).replace(' × ','×'); }
+/* ---------- canvas helpers ---------- */
+function canv(id,H){
+  const c=$(id), ctx=c.getContext('2d'); c.style.aspectRatio = `640 / ${H}`;
+  const o={c,ctx,W:640,H,cw:0};
+  o.fit=()=>{ const w=c.clientWidth; if(!w||w===o.cw) return; o.cw=w; const d=window.devicePixelRatio||1;
+    c.width=Math.round(w*d); c.height=Math.round(w*H/640*d); ctx.setTransform(w/640*d,0,0,w/640*d,0,0); };
+  o.pt=e=>{ const r=c.getBoundingClientRect(); return {x:(e.clientX-r.left)/r.width*640, y:(e.clientY-r.top)/r.height*H}; };
+  return o;
+}
+function arrow(g,x1,y1,x2,y2,col,w=3,h=11){
+  const a=Math.atan2(y2-y1,x2-x1), L=Math.hypot(x2-x1,y2-y1); if(L<2) return;
+  h=Math.min(h,L*0.9);
+  g.strokeStyle=col; g.fillStyle=col; g.lineWidth=w; g.lineCap='round';
+  g.beginPath(); g.moveTo(x1,y1); g.lineTo(x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7); g.stroke();
+  g.beginPath(); g.moveTo(x2,y2); g.lineTo(x2-h*Math.cos(a-0.42),y2-h*Math.sin(a-0.42)); g.lineTo(x2-h*Math.cos(a+0.42),y2-h*Math.sin(a+0.42)); g.closePath(); g.fill();
+}
+function head(g,x,y,a,col,h=9){ g.fillStyle=col; g.beginPath(); g.moveTo(x+h*Math.cos(a),y+h*Math.sin(a)); g.lineTo(x+h*Math.cos(a+2.5),y+h*Math.sin(a+2.5)); g.lineTo(x+h*Math.cos(a-2.5),y+h*Math.sin(a-2.5)); g.closePath(); g.fill(); }
+function sym(g,x,y,r,out,col,lw=2){
+  g.strokeStyle=col; g.fillStyle=col; g.lineWidth=lw;
+  g.beginPath(); g.arc(x,y,r,0,Math.PI*2); g.stroke();
+  if(out){ g.beginPath(); g.arc(x,y,Math.max(1.5,r*0.28),0,Math.PI*2); g.fill(); }
+  else { const k=r*0.62; g.beginPath(); g.moveTo(x-k,y-k); g.lineTo(x+k,y+k); g.moveTo(x+k,y-k); g.lineTo(x-k,y+k); g.stroke(); }
+}
+function txt(g,s,x,y,col=C.ink,sz=14,al='left',w=''){ g.fillStyle=col; g.font=`${w} ${sz}px "Segoe UI",system-ui,sans-serif`; g.textAlign=al; g.textBaseline='middle'; g.fillText(s,x,y); }
+function itx(g,s,x,y,col=C.ink,sz=17,al='center'){ g.fillStyle=col; g.font=`italic ${sz}px "Times New Roman",Times,serif`; g.textAlign=al; g.textBaseline='middle'; g.fillText(s,x,y); }
+function badge(g,s,x,y,bg,sz=15){ g.fillStyle=bg; g.beginPath(); g.arc(x,y,sz*0.95,0,Math.PI*2); g.fill(); txt(g,s,x,y+1,'#fff',sz,'center','bold'); }
+function clr(o){ o.ctx.clearRect(0,0,o.W,o.H); }
+function sl(id,fmt,cb){ const e=$(id); const lab=()=>{ $(id+'v').innerHTML=fmt(+e.value); }; e.addEventListener('input',()=>{ lab(); cb&&cb(); }); lab(); return ()=>+e.value; }
+function setBtn(on,off){ on.classList.add('on'); off.forEach(b=>b.classList.remove('on')); }
+
+const sims = {};
+function addSim(sec,obj){ (sims[sec]=sims[sec]||[]).push(obj); }
+
+/* =====================================================================
+   SIM 1.1  Straight wire
+   ===================================================================== */
+(function(){
+  const o=canv('cWire',380), g=o.ctx; let dir=1, ang=0.35, drag=false; const ph=[0,0,0,0];
+  const cx=220, cy=190, px=16;
+  const gI=sl('wI',x=>x+' A',upd), gd=sl('wd',x=>x+' cm',upd);
+  function upd(){
+    const I=gI(), d=gd()/100, B=2e-7*I/d;
+    $('wRead').innerHTML = `<div class="row">${v('B')} = 2 × 10<sup>−7</sup> × ${F(v('I'),v('d'))} = 2 × 10<sup>−7</sup> × ${F(I,fx(d,3))} = <span class="hl">${sci(B)} T</span></div>
+      <div class="row" style="color:#b9c6ea">This is ${(B/5e-5).toFixed(2)} times the Earth's field (≈ 5 × 10<sup>−5</sup> T). Field lines turn ${dir>0?'counterclockwise':'clockwise'} seen from above.</div>`;
+  }
+  $('wOut').onclick=()=>{dir=1;setBtn($('wOut'),[$('wIn')]);upd();};
+  $('wIn').onclick=()=>{dir=-1;setBtn($('wIn'),[$('wOut')]);upd();};
+  function setFrom(p){ const dx=p.x-cx, dy=cy-p.y; const r=Math.hypot(dx,dy); ang=Math.atan2(dy,dx);
+    let d=Math.round(r/px*2)/2; d=Math.max(1,Math.min(10,d)); $('wd').value=d; $('wdv').innerHTML=d+' cm'; upd(); }
+  o.c.addEventListener('pointerdown',e=>{drag=true; o.c.setPointerCapture(e.pointerId); setFrom(o.pt(e));});
+  o.c.addEventListener('pointermove',e=>{ if(drag) setFrom(o.pt(e)); });
+  o.c.addEventListener('pointerup',()=>drag=false);
+  upd();
+  addSim('s1',{cv:o, step(dt){ const I=gI(); [40,80,120,160].forEach((r,i)=>{ ph[i]+=dir*I*384/(r*r)*dt; }); },
+    draw(){
+      clr(o); const I=gI(), d=gd()/100, B=2e-7*I/d;
+      txt(g,'Top view · the wire is perpendicular to the page',14,18,C.mut,13);
+      [40,80,120,160].forEach((r,i)=>{
+        g.strokeStyle='rgba(47,111,237,.35)'; g.lineWidth=1.6; g.beginPath(); g.arc(cx,cy,r,0,Math.PI*2); g.stroke();
+        for(let k=0;k<6;k++){ const a=ph[i]+k*Math.PI/3; const x=cx+r*Math.cos(a), y=cy-r*Math.sin(a);
+          const tx=-Math.sin(a)*dir, ty=-Math.cos(a)*dir; head(g,x,y,Math.atan2(ty,tx),'rgba(47,111,237,.85)',7); }
+      });
+      sym(g,cx,cy,14,dir>0,C.I,2.5); itx(g,'I',cx+22,cy-18,C.I);
+      const rM=gd()*px, mx=cx+rM*Math.cos(ang), my=cy-rM*Math.sin(ang);
+      g.setLineDash([5,4]); g.strokeStyle='#8892a6'; g.lineWidth=1.2; g.beginPath(); g.moveTo(cx,cy); g.lineTo(mx,my); g.stroke(); g.setLineDash([]);
+      itx(g,'d',(cx+mx)/2+10*Math.sin(ang),(cy+my)/2+10*Math.cos(ang),'#5d6779',16);
+      const L=Math.max(14,Math.min(130,12+B*2.5e5)); const tx=-Math.sin(ang)*dir, ty=-Math.cos(ang)*dir;
+      arrow(g,mx,my,mx+tx*L,my+ty*L,C.B,3.5,12); itx(g,'B',mx+tx*L+12,my+ty*L-8,C.B,19);
+      g.fillStyle='#1b2333'; g.beginPath(); g.arc(mx,my,5,0,Math.PI*2); g.fill(); itx(g,'M',mx-12*Math.cos(ang)+0,my+16,'#1b2333',16);
+      txt(g,'Drag M to move it',430,40,C.mut,13);
+      sym(g,440,80,10,dir>0,C.I,2); txt(g,dir>0?'current out of the page':'current into the page',458,80,C.ink,13);
+      txt(g,'Field lines: circles',430,115,C.ink,13);
+      txt(g,dir>0?'turning counterclockwise':'turning clockwise',430,135,C.ink,13);
+      txt(g,'B is tangent to the circle at M',430,165,C.B,13);
+      txt(g,`B = ${(B*1e5).toFixed(2)} × 10⁻⁵ T`,430,200,C.B,15,'left','bold');
+      g.strokeStyle=C.line; g.strokeRect(422,225,205,130);
+      txt(g,'B ∝ I',435,250,C.ink,14); txt(g,'B ∝ 1/d',435,275,C.ink,14); txt(g,'2 × d  →  B ÷ 2',435,300,C.ink,14); txt(g,'2 × I  →  B × 2',435,325,C.ink,14);
+    }});
+})();
+
+/* =====================================================================
+   SIM 1.2  Coil and solenoid
+   ===================================================================== */
+(function(){
+  const o=canv('cCoil',340), g=o.ctx; let mode='coil', dir=1, ph=0, dash=0;
+  const gN=sl('cN',x=>x+' turns',upd), gI=sl('cI',x=>x+' A',upd), gR=sl('cR',x=>x+' cm',upd), gL=sl('cL',x=>x+' cm',upd);
+  function setMode(m){ mode=m; const N=$('cN');
+    if(m==='coil'){ setBtn($('cMcoil'),[$('cMsol')]); N.min=10; N.max=200; N.step=10; N.value=50; $('cLbox').style.display='none'; $('cRbox').querySelector('label').firstChild.textContent='Radius '; }
+    else { setBtn($('cMsol'),[$('cMcoil')]); N.min=100; N.max=2000; N.step=100; N.value=1000; $('cLbox').style.display=''; $('cRbox').querySelector('label').firstChild.textContent='Radius (drawing only) '; $('cI').value=0.5; $('cIv').innerHTML='0.5 A'; }
+    $('cNv').innerHTML=N.value+' turns'; upd(); }
+  $('cMcoil').onclick=()=>setMode('coil'); $('cMsol').onclick=()=>setMode('sol'); $('cRev').onclick=()=>{dir=-dir;upd();};
+  function B(){ return mode==='coil' ? 2*Math.PI*1e-7*gN()*gI()/(gR()/100) : 4*Math.PI*1e-7*gN()/(gL()/100)*gI(); }
+  function upd(){
+    const N=gN(), I=gI(), b=B();
+    if(mode==='coil'){ const Rm=gR()/100;
+      $('cRead').innerHTML=`<div class="row">${v('B')} = 2π × 10<sup>−7</sup> × ${F(v('N')+' '+v('I'),v('R'))} = 2π × 10<sup>−7</sup> × ${F(N+' × '+I,fx(Rm,2))} = <span class="hl">${sci(b)} T</span></div>
+        <div class="row" style="color:#b9c6ea">Current ${dir>0?'counterclockwise':'clockwise'} seen from above → thumb points ${dir>0?'up':'down'} → <b>top face = ${dir>0?'North':'South'}</b></div>`;
+    } else { const Lm=gL()/100, n=N/Lm;
+      $('cRead').innerHTML=`<div class="row">${v('B')} = 4π × 10<sup>−7</sup> × ${F(v('N'),v('L'))} × ${v('I')} = 4π × 10<sup>−7</sup> × ${F(N,fx(Lm,2))} × ${I} = <span class="hl">${sci(b)} T</span></div>
+        <div class="row" style="color:#b9c6ea">${v('n')} = ${F(v('N'),v('L'))} = ${fx(n,0)} turns per metre · North pole at the <b>${dir>0?'right':'left'}</b> end · changing the radius does not change ${v('B')}</div>`;
+    }
+  }
+  setMode('coil');
+  addSim('s1',{cv:o, step(dt){ ph+=dt*gI()*0.45; dash+=dt*40*dir; },
+    draw(){
+      clr(o); const b=B();
+      if(mode==='coil'){
+        const cx=320, cy=200, rx=50+6*gR(), ry=rx*0.3;
+        const up=dir>0; const w=2+Math.min(5,b/2.5e-4);
+        // outer field loops
+        g.setLineDash([7,6]); g.lineDashOffset=-dash; g.strokeStyle='rgba(47,111,237,.55)'; g.lineWidth=1.8;
+        [-1,1].forEach(s=>{ g.beginPath(); g.moveTo(cx+s*12,cy-110); g.bezierCurveTo(cx+s*(rx+120),cy-160,cx+s*(rx+120),cy+160,cx+s*12,cy+110); g.stroke(); });
+        g.setLineDash([]);
+        // back half
+        g.strokeStyle='rgba(229,72,77,.35)'; g.lineWidth=5; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,Math.PI,2*Math.PI); g.stroke();
+        // axis field
+        const y1=up?cy+95:cy-115, y2=up?cy-115:cy+95; arrow(g,cx,y1,cx,y2,C.B,w,14); itx(g,'B',cx+18,up?cy-110:cy+90,C.B,20);
+        // front half
+        g.strokeStyle=C.I; g.lineWidth=5; g.beginPath(); g.ellipse(cx,cy,rx,ry,0,0,Math.PI); g.stroke();
+        for(let k=0;k<12;k++){ const t=-dir*ph+k*Math.PI/6; const x=cx+rx*Math.cos(t), y=cy+ry*Math.sin(t);
+          const dx=rx*Math.sin(t)*dir, dy=-ry*Math.cos(t)*dir; const front=Math.sin(t)>0;
+          head(g,x,y,Math.atan2(dy,dx),front?'#fff':'rgba(255,255,255,.6)',6); }
+        badge(g,up?'N':'S',cx-rx-30,cy-60,up?'#d64545':'#2f6fed'); txt(g,'top face',cx-rx-30,cy-88,C.mut,12,'center');
+        badge(g,up?'S':'N',cx-rx-30,cy+60,up?'#2f6fed':'#d64545'); txt(g,'bottom face',cx-rx-30,cy+88,C.mut,12,'center');
+        txt(g,'Perspective view, seen slightly from above',14,18,C.mut,13);
+        txt(g,dir>0?'Current: counterclockwise from above':'Current: clockwise from above',14,40,C.I,13,'left','bold');
+        g.fillStyle='#1b2333'; g.beginPath(); g.arc(cx,cy,3.5,0,7); g.fill(); itx(g,'C',cx-14,cy+4,'#1b2333',15);
+      } else {
+        const cx=320, cy=175, half=60+1.6*gL(), rr=25+3*gR(), x1=cx-half, x2=cx+half, K=14, sp=(x2-x1)/K;
+        const right=dir>0; const w=1.5+Math.min(3,b/1e-3);
+        // outer field
+        g.setLineDash([7,6]); g.lineDashOffset=-dash*(1); g.strokeStyle='rgba(47,111,237,.5)'; g.lineWidth=1.6;
+        [-1,1].forEach(s=>{ g.beginPath(); if(right){ g.moveTo(x2+30,cy); g.bezierCurveTo(x2+90,cy+s*(rr+110),x1-90,cy+s*(rr+110),x1-30,cy); } else { g.moveTo(x1-30,cy); g.bezierCurveTo(x1-90,cy+s*(rr+110),x2+90,cy+s*(rr+110),x2+30,cy); } g.stroke(); });
+        g.setLineDash([]);
+        // back wires
+        g.strokeStyle='rgba(229,72,77,.3)'; g.lineWidth=3;
+        for(let k=0;k<K;k++){ const x=x1+k*sp; g.beginPath(); g.moveTo(x+5,cy+rr); g.lineTo(x+sp-5,cy-rr); g.stroke(); }
+        // inner field (uniform)
+        g.setLineDash([10,6]); g.lineDashOffset=-dash*1.5;
+        [-0.5,0,0.5].forEach(f=>{ g.strokeStyle=C.B; g.lineWidth=w; g.beginPath(); g.moveTo(x1-25,cy+f*rr); g.lineTo(x2+25,cy+f*rr); g.stroke(); });
+        g.setLineDash([]);
+        [-0.5,0,0.5].forEach(f=>head(g,right?x2+30:x1-30,cy+f*rr,right?0:Math.PI,C.B,10));
+        itx(g,'B',cx,cy-rr*0.5-14,C.B,20);
+        // front wires
+        for(let k=0;k<K;k++){ const x=x1+k*sp; g.strokeStyle=C.I; g.lineWidth=4; g.beginPath(); g.moveTo(x-5,cy-rr); g.lineTo(x+5,cy+rr); g.stroke();
+          let u=((ph*0.6+k*0.37)%1+1)%1; if(!right) u=1-u; const yy=cy-rr+2*rr*u, xx=x-5+10*u; head(g,xx,yy,right?Math.atan2(2*rr,10):Math.atan2(-2*rr,-10),'#fff',5); }
+        badge(g,right?'N':'S',x2+55,cy-rr-30,right?'#d64545':'#2f6fed'); badge(g,right?'S':'N',x1-55,cy-rr-30,right?'#2f6fed':'#d64545');
+        txt(g,'Side view · front wires drawn bold',14,18,C.mut,13);
+        txt(g,right?'Front wires: current downward':'Front wires: current upward',14,40,C.I,13,'left','bold');
+        txt(g,'uniform field inside',cx,cy+rr+22,C.B,13,'center');
+      }
+    }});
+})();
+
+/* =====================================================================
+   SIM 2.1 / 2.2  Right-hand rule
+   ===================================================================== */
+const DIRS=[ {k:'right',v:[1,0,0],t:'to the right'},{k:'left',v:[-1,0,0],t:'to the left'},{k:'up',v:[0,1,0],t:'upward'},{k:'down',v:[0,-1,0],t:'downward'},{k:'out',v:[0,0,1],t:'out of the page ⊙'},{k:'in',v:[0,0,-1],t:'into the page ⊗'} ];
+const UV={'right':'+i','left':'−i','up':'+j','down':'−j','out':'+k','in':'−k'};
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dirOf=vv=>DIRS.find(d=>d.v.every((c,i)=>c===vv[i]));
+function drawPage(g,x0,y0,w,h,Iv,Bv,showF,ph){
+  const cx=x0+w/2, cy=y0+h/2;
+  g.fillStyle='#f3f6fd'; g.fillRect(x0,y0,w,h);
+  if(Bv[2]!==0){ for(let x=x0+25;x<x0+w;x+=45) for(let y=y0+22;y<y0+h;y+=42) sym(g,x,y,7,Bv[2]>0,'rgba(47,111,237,.55)',1.4); }
+  else { for(let k=-2;k<=2;k++){ const off=k*45; if(Bv[0]!==0){ const y=cy+off; arrow(g,Bv[0]>0?x0+15:x0+w-15,y,Bv[0]>0?x0+w-15:x0+15,y,'rgba(47,111,237,.45)',1.6,9);} else { const x=cx+off*1.4; arrow(g,x,Bv[1]>0?y0+h-10:y0+10,x,Bv[1]>0?y0+10:y0+h-10,'rgba(47,111,237,.45)',1.6,9);} } }
+  itx(g,'B',x0+w-22,y0+18,C.B,19);
+  if(Iv[2]!==0){ g.fillStyle='#fff'; g.beginPath(); g.arc(cx,cy,22,0,7); g.fill(); sym(g,cx,cy,22,Iv[2]>0,C.I,3); itx(g,'I',cx-30,cy-26,C.I,19); }
+  else { const L=Math.min(w,h)*0.42; const ex=Iv[0]*L, ey=-Iv[1]*L;
+    g.strokeStyle='#9aa3b5'; g.lineWidth=9; g.lineCap='round'; g.beginPath(); g.moveTo(cx-ex,cy-ey); g.lineTo(cx+ex,cy+ey); g.stroke();
+    for(let k=0;k<5;k++){ const u=((ph*0.5+k/5)%1)*2-1; head(g,cx+ex*u,cy+ey*u,Math.atan2(ey,ex),C.I,7); }
+    arrow(g,cx+ex*0.55,cy+ey*0.55,cx+ex*1.05,cy+ey*1.05,C.I,3,12); itx(g,'I',cx+ex*1.05+(ey!==0?16:0),cy+ey*1.05+(ex!==0?-16:0),C.I,19); }
+  if(showF){ const f=cross(Iv,Bv);
+    if(f.every(c=>c===0)) txt(g,'F = 0 : wire parallel to B',cx,y0+h-18,C.F,15,'center','bold');
+    else if(f[2]!==0){ const ox=Iv[2]!==0?60:0, oy=Iv[2]!==0?0:-48; g.fillStyle='#fff'; g.beginPath(); g.arc(cx+ox,cy+oy,20,0,7); g.fill(); sym(g,cx+ox,cy+oy,20,f[2]>0,C.F,3); itx(g,'F',cx+ox+28,cy+oy-18,C.F,20); }
+    else { const L=Math.min(w,h)*0.38; arrow(g,cx,cy,cx+f[0]*L,cy-f[1]*L,C.F,5,16); itx(g,'F',cx+f[0]*(L+18)+(f[1]!==0?16:0),cy-f[1]*(L+18),C.F,21); }
+  }
+}
+(function(){
+  const o=canv('cRHR',330), g=o.ctx; let ph=0;
+  const sI=$('rI'), sB=$('rB'); DIRS.forEach(d=>{ sI.add(new Option(d.t,d.k)); sB.add(new Option(d.t,d.k)); }); sI.value='right'; sB.value='in';
+  const get=()=>({I:DIRS.find(d=>d.k===sI.value), B:DIRS.find(d=>d.k===sB.value)});
+  function upd(){ const {I,B}=get(); const f=cross(I.v,B.v); const fd=dirOf(f);
+    $('rRead').innerHTML = fd ? `<div class="row">Thumb → ${v('I')} ${I.t} · index → ${v('B')} ${B.t} · middle finger → <span class="hl">${v('F')} ${fd.t}</span></div><div class="row" style="color:#b9c6ea">Vector product: (${UV[I.k]}) ∧ (${UV[B.k]}) = ${UV[fd.k]}, with i right, j up, k out of the page</div>`
+      : `<div class="row"><span class="hl">${v('F')} = 0</span>: the wire is parallel to ${v('B')} (sin 0° = 0).</div>`; }
+  sI.onchange=upd; sB.onchange=upd; upd();
+  function proj(p){ return [500+p[0]*62-p[2]*40, 190-p[1]*62+p[2]*30]; }
+  addSim('s2',{cv:o, step(dt){ph+=dt;}, draw(){
+    clr(o); const {I,B}=get(); drawPage(g,10,10,390,310,I.v,B.v,true,ph);
+    txt(g,'3D view of the fingers',520,22,C.mut,13,'center');
+    [[1,0,0],[0,1,0],[0,0,1]].forEach((a,i)=>{ const [x,y]=proj(a.map(c=>c*1.25)); g.strokeStyle='#c9cfdc'; g.lineWidth=1; g.setLineDash([4,4]); g.beginPath(); g.moveTo(500,190); g.lineTo(x,y); g.stroke(); g.setLineDash([]); txt(g,['x','y','z (out)'][i],x+(i===2?-6:6),y+(i===2?10:-4),'#9aa3b5',11,i===2?'right':'left'); });
+    const f=cross(I.v,B.v);
+    [[I.v,C.I,'I thumb'],[B.v,C.B,'B index'],[f,C.F,'F middle']].forEach(([vv,col,lab])=>{ if(vv.every(c=>c===0)) return; const [x,y]=proj(vv); arrow(g,500,190,x,y,col,4,13); txt(g,lab,x+(x>=500?6:-6),y+(y>190?14:-12),col,13,x>=500?'left':'right','bold'); });
+    g.fillStyle='#1b2333'; g.beginPath(); g.arc(500,190,4,0,7); g.fill();
+  }});
+})();
+(function(){
+  const o=canv('cRP',260), g=o.ctx; let ph=0, cur=null, answered=false, sc=0, tot=0;
+  const box=$('rpBtns'); DIRS.forEach(d=>{ const b=document.createElement('button'); b.className='btn'; b.textContent='F '+d.t; b.onclick=()=>pick(d,b); box.appendChild(b); });
+  function nw(){ let I,B; do{ I=DIRS[Math.floor(Math.random()*6)]; B=DIRS[Math.floor(Math.random()*6)]; }while(cross(I.v,B.v).every(c=>c===0)); cur={I,B}; answered=false; $('rpFb').className='fb'; box.querySelectorAll('button').forEach(b=>{b.disabled=false;b.classList.remove('on');}); }
+  function pick(d,b){ if(answered) return; answered=true; tot++; const f=dirOf(cross(cur.I.v,cur.B.v)); const ok=f.k===d.k; if(ok) sc++;
+    b.classList.add('on'); box.querySelectorAll('button').forEach(x=>x.disabled=true);
+    const fb=$('rpFb'); fb.className='fb '+(ok?'ok':'no');
+    fb.innerHTML=(ok?'<b>Correct!</b> ':'<b>Not quite.</b> ')+`Thumb ${cur.I.t}, index ${cur.B.t} → middle finger <b>${f.t}</b>.`;
+    $('rpScore').textContent=`Score: ${sc} / ${tot}`; }
+  $('rpNew').onclick=nw; nw();
+  addSim('s2',{cv:o, step(dt){ph+=dt;}, draw(){ clr(o); drawPage(g,10,10,620,240,cur.I.v,cur.B.v,answered,ph); if(!answered) txt(g,'F = ?',600,235,C.F,16,'right','bold'); }});
+})();
+
+/* =====================================================================
+   SIM 3.1  Laplace force
+   ===================================================================== */
+(function(){
+  const o=canv('cLap',330), g=o.ctx; let s=1, ph=0;
+  const gA=sl('lA',x=>x+'°',upd), gI=sl('lI',x=>x+' A',upd), gL=sl('lL',x=>x+' cm',upd), gB=sl('lB',x=>x+' T',upd);
+  $('lRev').onclick=()=>{s=-s;upd();};
+  const Fv=()=>gI()*gL()/100*gB()*Math.sin(gA()*Math.PI/180);
+  function upd(){ const a=gA(), f=Fv(); const dirTxt = Math.abs(f)<1e-9 ? 'no force' : (s>0?'into the page ⊗':'out of the page ⊙');
+    $('lRead').innerHTML=`<div class="row">${v('F')} = ${v('I')} ${v('L')} ${v('B')} sin ${v('α')} = ${gI()} × ${fx(gL()/100,2)} × ${gB()} × sin ${a}° = <span class="hl">${sci(Math.abs(f)<1e-12?0:f)} N</span></div>
+    <div class="row" style="color:#b9c6ea">Direction: ${dirTxt} · maximum ${v('F')}<sub>max</sub> = ${v('I')}${v('L')}${v('B')} = ${sci(gI()*gL()/100*gB())} N at 90°</div>`; }
+  upd();
+  addSim('s3',{cv:o, step(dt){ph+=dt*gI()*0.15;}, draw(){
+    clr(o); const a=gA()*Math.PI/180, cx=200, cy=165;
+    g.fillStyle='#eef3ff'; g.fillRect(20,25,360,285);
+    for(let y=50;y<=290;y+=40) arrow(g,30,y,370,y,'rgba(47,111,237,.45)',1.6,9);
+    itx(g,'B',360,36,C.B,19);
+    const Lp=Math.min(130,40+2.6*gL()), ex=Math.cos(a)*Lp*s, ey=-Math.sin(a)*Lp*s;
+    g.strokeStyle='#9aa3b5'; g.lineWidth=8; g.lineCap='round'; g.beginPath(); g.moveTo(cx-ex,cy-ey); g.lineTo(cx+ex,cy+ey); g.stroke();
+    for(let k=0;k<6;k++){ const u=((ph+k/6)%1)*2-1; head(g,cx+ex*u,cy+ey*u,Math.atan2(ey,ex),C.I,7); }
+    arrow(g,cx+ex*0.6,cy+ey*0.6,cx+ex*1.12,cy+ey*1.12,C.I,3,12); itx(g,'I',cx+ex*1.2,cy+ey*1.2-12,C.I,19);
+    // angle arc from B (+x) to the wire direction (current sense)
+    g.strokeStyle='#e07b00'; g.lineWidth=2; g.beginPath(); const a0=s>0?0:Math.PI; g.arc(cx,cy,34,-a0,-(a0+a),true); g.stroke();
+    const am=a0+a/2; itx(g,'α',cx+50*Math.cos(am),cy-50*Math.sin(am),'#e07b00',18);
+    g.setLineDash([4,4]); g.strokeStyle='#e07b00'; g.lineWidth=1; g.beginPath(); g.moveTo(cx,cy); g.lineTo(cx+(s>0?60:-60),cy); g.stroke(); g.setLineDash([]);
+    const sn=Math.sin(a);
+    if(sn>0.01){ const r=8+18*sn; g.fillStyle='#fff'; g.beginPath(); g.arc(cx,cy,r,0,7); g.fill(); sym(g,cx,cy,r,s<0,C.F,3); itx(g,'F',cx+r+10,cy+r+6,C.F,20); }
+    else txt(g,'F = 0',cx,cy+40,C.F,15,'center','bold');
+    // graph
+    const gx=420, gy=280, gw=200, gh=210; const Fm=gI()*gL()/100*gB();
+    g.strokeStyle='#1b2333'; g.lineWidth=1.2; g.beginPath(); g.moveTo(gx,gy-gh-8); g.lineTo(gx,gy); g.lineTo(gx+gw+8,gy); g.stroke();
+    txt(g,'F (N)',gx-6,gy-gh-18,C.ink,12,'left'); itx(g,'α',gx+gw,gy-12,C.ink,16);
+    [0,90,180].forEach(d=>{ const x=gx+d/180*gw; txt(g,d+'°',x,gy+14,C.mut,11,'center'); });
+    txt(g,fx(Fm,3),gx-4,gy-gh,C.mut,11,'right');
+    g.strokeStyle=C.F; g.lineWidth=2.5; g.beginPath(); for(let d=0;d<=180;d+=3){ const x=gx+d/180*gw, y=gy-Math.sin(d*Math.PI/180)*gh; d?g.lineTo(x,y):g.moveTo(x,y);} g.stroke();
+    const px=gx+gA()/180*gw, py=gy-sn*gh; g.fillStyle=C.F; g.beginPath(); g.arc(px,py,6,0,7); g.fill();
+    g.setLineDash([3,3]); g.strokeStyle='#9aa3b5'; g.beginPath(); g.moveTo(px,gy); g.lineTo(px,py); g.lineTo(gx,py); g.stroke(); g.setLineDash([]);
+  }});
+})();
+
+/* =====================================================================
+   SIM 4.1  Flux
+   ===================================================================== */
+(function(){
+  const o=canv('cFlux',330), g=o.ctx; let auto=false;
+  const gT=sl('fT',x=>x+'°',upd), gN=sl('fN',x=>x,upd), gB=sl('fB',x=>x+' T',upd), gS=sl('fS',x=>x+' cm²',upd);
+  $('fAuto').onclick=()=>{auto=!auto; $('fAuto').textContent=auto?'⏸ Stop rotating':'▶ Rotate automatically'; $('fAuto').classList.toggle('on',auto);};
+  const phi=()=>gN()*gB()*gS()*1e-4*Math.cos(gT()*Math.PI/180);
+  function upd(){ const t=gT(), c=Math.cos(t*Math.PI/180), p=phi(); const cs=Math.abs(c)<1e-9?0:c;
+    const sign = Math.abs(p)<1e-9?'Φ = 0: the field is parallel to the surface, no line crosses it.':p>0?'Φ > 0: lines cross the surface in the same sense as n.':'Φ < 0: lines cross the surface opposite to n.';
+    $('fRead').innerHTML=`<div class="row">Φ = ${v('N')} ${v('B')} ${v('S')} cos ${v('θ')} = ${gN()} × ${gB()} × ${gS()} × 10<sup>−4</sup> × cos ${t}° = <span class="hl">${sci(Math.abs(p)<1e-12?0:p)} Wb</span></div>
+    <div class="row" style="color:#b9c6ea">cos ${t}° = ${fx(cs,3)} · ${sign}</div>`; }
+  upd();
+  addSim('s4',{cv:o, step(dt){ if(auto){ let t=(gT()+dt*30)%360; $('fT').value=t; $('fTv').innerHTML=Math.round(t)+'°'; upd(); } }, draw(){
+    clr(o); const th=gT()*Math.PI/180, c=Math.cos(th), cx=210, cy=165, a=40+0.9*gS();
+    const ext=a*Math.abs(c); const p=phi();
+    for(let y=35;y<=295;y+=20){ const hit=Math.abs(y-cy)<=ext&&Math.abs(c)>0.01; const col=hit?(c>0?C.F:'#d93c3c'):'rgba(47,111,237,.35)';
+      arrow(g,20,y,400,y,col,hit?2.6:1.4,9); }
+    itx(g,'B',392,22,C.B,19);
+    const ux=-Math.sin(th), uy=Math.cos(th);
+    g.strokeStyle='#1b2333'; g.lineWidth=7; g.lineCap='round'; g.beginPath(); g.moveTo(cx-a*ux,cy+a*uy); g.lineTo(cx+a*ux,cy-a*uy); g.stroke();
+    arrow(g,cx,cy,cx+85*Math.cos(th),cy-85*Math.sin(th),C.n,4,14); itx(g,'n',cx+100*Math.cos(th),cy-100*Math.sin(th),C.n,20);
+    g.strokeStyle='#e07b00'; g.lineWidth=2; g.beginPath(); g.arc(cx,cy,30,0,-th,true); g.stroke(); itx(g,'θ',cx+44*Math.cos(th/2),cy-44*Math.sin(th/2),'#e07b00',18);
+    txt(g,'Loop seen edge-on',20,318,C.mut,12);
+    // graph Φ(θ)
+    const gx=430, gy=165, gw=190, gh=110, Pm=gN()*gB()*gS()*1e-4;
+    g.strokeStyle='#1b2333'; g.lineWidth=1.2; g.beginPath(); g.moveTo(gx,gy-gh-10); g.lineTo(gx,gy+gh+10); g.moveTo(gx,gy); g.lineTo(gx+gw+8,gy); g.stroke();
+    txt(g,'Φ (Wb)',gx+4,gy-gh-18,C.ink,12); itx(g,'θ',gx+gw,gy-12,C.ink,16);
+    [90,180,270,360].forEach(d=>txt(g,d+'°',gx+d/360*gw,gy+14,C.mut,11,'center'));
+    txt(g,fx(Pm,3),gx-4,gy-gh,C.mut,11,'right'); txt(g,M(fx(-Pm,3)),gx-4,gy+gh,C.mut,11,'right');
+    g.strokeStyle=C.B; g.lineWidth=2.5; g.beginPath(); for(let d=0;d<=360;d+=4){ const x=gx+d/360*gw, y=gy-Math.cos(d*Math.PI/180)*gh; d?g.lineTo(x,y):g.moveTo(x,y);} g.stroke();
+    g.fillStyle=p>1e-9?C.F:p<-1e-9?'#d93c3c':'#1b2333'; g.beginPath(); g.arc(gx+gT()/360*gw,gy-c*gh,6,0,7); g.fill();
+  }});
+})();
+
+/* =====================================================================
+   SIM 5.1  Faraday & Lenz
+   ===================================================================== */
+
+
+/* =====================================================================
+   SIM 6.1  Laplace rails
+   ===================================================================== */
+
+
+/* =====================================================================
+   SIM 6.2  Rotating coil
+   ===================================================================== */
+
+
+/* =====================================================================
+   SIM 7.1  Power
+   ===================================================================== */
+
+
+/* =====================================================================
+   Worked-example step reveal
+   ===================================================================== */
+document.querySelectorAll('.ex').forEach(ex=>{
+  const lis=[...ex.querySelectorAll('ol.steps li')]; let n=0; const nb=ex.querySelector('.next'), ab=ex.querySelector('.all');
+  const show=()=>{ lis.forEach((li,i)=>li.classList.toggle('shown',i<n)); if(n>=lis.length){ nb.style.display='none'; ab.style.display='none'; } };
+  nb.onclick=()=>{ n++; show(); }; ab.onclick=()=>{ n=lis.length; show(); };
+});
+
+
+/* =====================================================================
+   Question bank  (t = tier 1/2/3, mc = options, num = numeric)
+   ===================================================================== */
+const QB = {
+s1:[
+ {t:1,o:[R`Circles centred on the wire, in planes perpendicular to it`,R`Straight lines parallel to the wire`,R`Straight lines leaving the wire radially`,R`Ellipses around the wire`],a:0,q:R`The field lines of a long straight wire carrying a current are:`,h:R`Think of iron filings sprinkled on a card pierced by the wire.`,x:R`The lines are circles centred on the wire, in planes perpendicular to it; \(\vec{B}\) is tangent to them.`},
+ {t:1,o:[R`It doubles`,R`It is halved`,R`It is divided by 4`,R`It does not change`],a:1,q:R`The distance \(d\) from a straight wire is doubled. The field \(B\):`,h:R`\(B = 2\times10^{-7}\,\dfrac{I}{d}\): \(d\) is in the denominator.`,x:R`\(B\) is inversely proportional to \(d\): doubling \(d\) halves \(B\).`},
+ {t:2,num:4,u:R`\(\times10^{-5}\ \text{T}\)`,q:R`A straight wire carries \(I = 10\ \text{A}\). Calculate \(B\) at \(d = 5\ \text{cm}\).`,h:R`Convert \(d\) to metres first: \(5\ \text{cm} = 0.05\ \text{m}\).`,x:R`\(B = 2\times10^{-7}\times\dfrac{10}{0.05} = 4\times10^{-5}\ \text{T}\).`},
+ {t:2,num:5.03,u:R`\(\text{mT}\) (\(10^{-3}\ \text{T}\))`,q:R`A solenoid of length \(L = 25\ \text{cm}\) has \(N = 500\) turns and carries \(I = 2\ \text{A}\). Calculate \(B\) inside.`,h:R`\(B = 4\pi\times10^{-7}\,\dfrac{N}{L}\,I\) with \(L\) in metres.`,x:R`\(B = 4\pi\times10^{-7}\times\dfrac{500}{0.25}\times2 = 1.6\pi\times10^{-3} \approx 5.03\times10^{-3}\ \text{T}\).`},
+ {t:3,num:50,u:R`turns`,q:R`A flat coil of radius \(R = 5\ \text{cm}\) carries \(I = 1\ \text{A}\). How many turns are needed so that \(B = 2\pi\times10^{-4}\ \text{T}\) at its centre?`,h:R`Isolate \(N\): \(N = \dfrac{B\,R}{2\pi\times10^{-7}\,I}\).`,x:R`\(N = \dfrac{2\pi\times10^{-4}\times0.05}{2\pi\times10^{-7}\times1} = 50\) turns.`},
+ {t:3,o:[R`\(B\) is doubled`,R`\(B\) is halved`,R`\(B\) does not change`,R`\(B\) is multiplied by 4`],a:2,q:R`The radius of a long solenoid is doubled, with the same \(N\), \(L\) and \(I\). The field inside:`,h:R`Look at which quantities appear in \(B = 4\pi\times10^{-7}\,\dfrac{N}{L}\,I\).`,x:R`The radius does not appear in the formula, so \(B\) is unchanged.`}
+],
+s2:[
+ {t:1,o:[R`the current \(I\)`,R`the field \(\vec{B}\)`,R`the force \(\vec{F}\)`,R`the normal \(\vec{n}\)`],a:1,q:R`In the three-finger rule for the Laplace force, the index finger points along:`,h:R`Thumb, index, middle finger: \(I\), \(B\), \(F\).`,x:R`Thumb → \(I\), index → \(\vec{B}\), middle finger → \(\vec{F}\).`},
+ {t:1,o:[R`a North face`,R`a South face`,R`neither: it depends on the current value`],a:1,q:R`Looking at one face of a coil, you see the current turn clockwise. That face is:`,h:R`Shortcut: counterclockwise → North.`,x:R`Clockwise as you look at it → South face (the field enters through it).`},
+ {t:2,o:[R`to the right`,R`to the left`,R`upward`,R`out of the page`],a:1,q:R`A current flows downward in the page, in a field pointing out of the page. The Laplace force points:`,h:R`Thumb down, index towards you; read the middle finger.`,x:R`\((-\vec{j})\wedge\vec{k} = -\vec{i}\): the force points to the left.`},
+ {t:2,o:[R`downward`,R`into the page`,R`upward`,R`to the left`],a:2,q:R`A current flows out of the page, in a field pointing to the right. The force points:`,h:R`Thumb towards you, index to the right.`,x:R`\(\vec{k}\wedge\vec{i} = \vec{j}\): the force points upward.`},
+ {t:3,o:[R`\(\vec{F}\) is reversed`,R`\(\vec{F}\) is unchanged`,R`\(\vec{F}\) becomes zero`,R`\(\vec{F}\) is doubled`],a:1,q:R`Both the current and the field are reversed. The Laplace force:`,h:R`\(\vec{F} = I\vec{L}\wedge\vec{B}\): what happens when both factors change sign?`,x:R`\((-\vec{a})\wedge(-\vec{b}) = \vec{a}\wedge\vec{b}\): the force is unchanged.`},
+ {t:3,o:[R`upward`,R`downward`,R`out of the page`,R`into the page`],a:2,q:R`A current flows upward in the page in a field pointing to the left. The force points:`,h:R`Use \(\vec{j}\wedge(-\vec{i})\).`,x:R`\(\vec{j}\wedge(-\vec{i}) = -(\vec{j}\wedge\vec{i}) = \vec{k}\): out of the page.`}
+],
+s3:[
+ {t:1,o:[R`\(\alpha = 0^\circ\)`,R`\(\alpha = 45^\circ\)`,R`\(\alpha = 90^\circ\)`,R`\(\alpha = 180^\circ\)`],a:2,q:R`For a given \(I\), \(L\) and \(B\), the Laplace force is maximum when:`,h:R`When is \(\sin\alpha\) largest?`,x:R`\(\sin 90^\circ = 1\): the force is maximum when the wire is perpendicular to \(\vec{B}\).`},
+ {t:2,num:0.1,u:R`\(\text{N}\)`,q:R`A wire of length 10 cm carrying 4 A is perpendicular to a field of 0.25 T. Calculate \(F\).`,h:R`\(F = I L B\sin 90^\circ\) with \(L = 0.1\ \text{m}\).`,x:R`\(F = 4\times0.1\times0.25\times1 = 0.1\ \text{N}\).`},
+ {t:2,num:0.05,u:R`\(\text{N}\)`,q:R`Same wire as before, but now it makes \(30^\circ\) with the field. Calculate \(F\).`,h:R`\(\sin 30^\circ = 0.5\).`,x:R`\(F = 0.1\times\sin30^\circ = 0.05\ \text{N}\).`},
+ {t:3,num:0.6,u:R`\(\text{A}\)`,q:R`A 20 cm wire perpendicular to a 0.5 T field feels a force of 0.06 N. What current flows in it?`,h:R`Isolate \(I = \dfrac{F}{L B}\).`,x:R`\(I = \dfrac{0.06}{0.2\times0.5} = 0.6\ \text{A}\).`},
+ {t:3,o:[R`maximum`,R`half of its maximum`,R`zero`,R`it depends on the current`],a:2,q:R`A current-carrying wire is placed parallel to \(\vec{B}\). The force on it is:`,h:R`\(\alpha = 0^\circ\).`,x:R`\(\sin 0^\circ = 0\), so \(F = 0\).`}
+],
+s4:[
+ {t:1,o:[R`tesla (T)`,R`weber (Wb)`,R`volt (V)`,R`henry (H)`],a:1,q:R`The unit of magnetic flux is the:`,h:R`Named after Wilhelm Weber.`,x:R`Flux is measured in webers: \(1\ \text{Wb} = 1\ \text{T·m}^2\).`},
+ {t:1,o:[R`the circuit is in a strong field`,R`the flux through the circuit varies`,R`the flux through the circuit is large`,R`the circuit is made of copper`],a:1,q:R`An induced emf appears in a circuit only when:`,h:R`A magnet held still next to a coil gives no current.`,x:R`Induction needs a <b>variation</b> of flux; a large but constant flux gives nothing.`},
+ {t:2,num:0.01,u:R`\(\text{Wb}\)`,q:R`A coil of 50 turns and area 10 cm² has its normal parallel to a field of 0.2 T (\(\theta = 0\)). Calculate \(\Phi\).`,h:R`\(S = 10\times10^{-4}\ \text{m}^2\).`,x:R`\(\Phi = 50\times0.2\times10\times10^{-4}\times1 = 0.01\ \text{Wb}\).`},
+ {t:2,o:[R`maximum`,R`zero`,R`negative`,R`half of its maximum`],a:1,q:R`The normal of a coil is perpendicular to \(\vec{B}\) (\(\theta = 90^\circ\)). The flux is:`,h:R`\(\cos 90^\circ = ?\)`,x:R`\(\cos90^\circ = 0\): the field is parallel to the surface, no line crosses it, \(\Phi = 0\).`},
+ {t:3,num:-0.06,u:R`\(\text{Wb}\)`,q:R`A coil with \(N = 100\), \(S = 30\ \text{cm}^2\), in \(B = 0.4\ \text{T}\), has \(\theta = 120^\circ\). Calculate \(\Phi\) (with its sign).`,h:R`\(\cos120^\circ = -\tfrac12\).`,x:R`\(\Phi = 100\times0.4\times30\times10^{-4}\times(-0.5) = -0.06\ \text{Wb}\).`}
+],
+s5:[],
+s6:[],
+s7:[]};
+
+const FINAL = [];
+
+/* ---------- helpers ---------- */
+const store = { get(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} } };
+const typeset = el => { if(window.MathJax && MathJax.typesetPromise){ (MathJax.startup&&MathJax.startup.promise?MathJax.startup.promise:Promise.resolve()).then(()=>MathJax.typesetPromise([el])).catch(()=>{}); } };
+const parseNum = s => { s=String(s).trim().replace(',', '.').replace('−','-').replace(/\s/g,''); if(!s) return NaN; return Number(s); };
+const near = (x,a) => Math.abs(x-a) <= Math.max(0.02*Math.abs(a), 1e-9);
+let LEVEL = 2;
+const tierVisible = t => LEVEL===1 ? t<=2 : LEVEL===3 ? t>=2 : true;
+const NAMES = {s1:'1 · Magnetic field',s2:'2 · Right-hand rule',s3:'3 · Laplace force',s4:'4 · Magnetic flux',s5:'5 · Faraday & Lenz',s6:'6 · Varying the flux',s7:'7 · Induced circuit'};
+
+/* ---------- section quizzes ---------- */
+const quizState = {};
+function buildQuiz(box){
+  const sid=box.dataset.quiz, qs=QB[sid]; quizState[sid]={res:{}};
+  let h=`<h3>Check your understanding</h3><p style="color:var(--mut);margin-top:0;font-size:.9rem">★ recall · ★★ apply · ★★★ challenge. Your first answer counts for the score; you may retry after.</p><div class="score" id="sc_${sid}"></div>`;
+  qs.forEach((q,i)=>{
+    const id=`${sid}_${i}`;
+    h+=`<div class="qitem" data-t="${q.t}" id="q_${id}"><span class="tier t${q.t}">${'★'.repeat(q.t)}</span><b>Q${i+1}.</b> ${q.q}`;
+    if(q.o){ h+=`<div class="opts">`+q.o.map((op,j)=>`<label class="opt" data-j="${j}"><input type="radio" name="r_${id}" value="${j}" style="margin-top:4px"> <span>${op}</span></label>`).join('')+`</div>`; }
+    else { h+=`<div class="numin"><input type="text" inputmode="decimal" id="in_${id}" placeholder="your answer"> <span>${q.u}</span></div>`; }
+    h+=`<div class="btns"><button class="btn solid chk">Check</button><button class="btn hb">Hint</button></div><div class="hint">💡 ${q.h}</div><div class="fb"></div></div>`;
+  });
+  box.innerHTML=h;
+  qs.forEach((q,i)=>{
+    const id=`${sid}_${i}`, el=$('q_'+id);
+    el.querySelectorAll('.opt').forEach(o=>o.addEventListener('click',()=>{ el.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); o.classList.add('sel'); }));
+    el.querySelector('.hb').onclick=()=>el.querySelector('.hint').classList.toggle('on');
+    el.querySelector('.chk').onclick=()=>{
+      let ok, given;
+      if(q.o){ const r=el.querySelector('input:checked'); if(!r) return; given=+r.value; ok=given===q.a;
+        el.querySelectorAll('.opt').forEach(x=>{ x.classList.remove('right','wrong'); if(+x.dataset.j===q.a&&ok) x.classList.add('right'); if(+x.dataset.j===given&&!ok) x.classList.add('wrong'); }); }
+      else { given=parseNum($('in_'+id).value); if(isNaN(given)) return; ok=near(given,q.num); }
+      const fb=el.querySelector('.fb'); fb.className='fb '+(ok?'ok':'no');
+      fb.innerHTML = ok ? `<b>Correct.</b> ${q.x}` : `<b>Not yet.</b> ${q.o?'Read the hint and try again.':'Check your conversion of units and try again.'}<details style="margin-top:4px"><summary>Show the solution</summary>${q.x}</details>`;
+      if(!(i in quizState[sid].res)) quizState[sid].res[i]=ok;
+      typeset(fb); updScore(sid);
+    };
+  });
+  applyTiers(sid); updScore(sid);
+}
+function applyTiers(sid){ document.querySelectorAll(`#q_${sid}_0`).length; QB[sid].forEach((q,i)=>$(`q_${sid}_${i}`).classList.toggle('hidden',!tierVisible(q.t))); updScore(sid); }
+function updScore(sid){
+  const vis=QB[sid].map((q,i)=>i).filter(i=>tierVisible(QB[sid][i].t)); const res=quizState[sid].res;
+  const done=vis.filter(i=>i in res), good=done.filter(i=>res[i]).length;
+  const el=$('sc_'+sid); if(!el) return;
+  el.textContent = `Score: ${good} / ${vis.length}` + (done.length<vis.length?`  (${vis.length-done.length} left)`:'  ✓ complete');
+  if(done.length===vis.length && vis.length){ const best=store.get('emi_best')||{}; const pct=Math.round(100*good/vis.length); if(!(best[sid]>=pct)){ best[sid]=pct; store.set('emi_best',best); } refreshProgress(); }
+}
+function refreshProgress(){
+  const best=store.get('emi_best')||{}; let h='<tr><th>Lesson</th><th>Best quiz score</th></tr>';
+  Object.keys(NAMES).forEach(s=>{ h+=`<tr><td style="text-align:left">${NAMES[s]}</td><td>${best[s]!=null?best[s]+' %':'—'}</td></tr>`; });
+  if(best.final!=null) h+=`<tr><td style="text-align:left"><b>Final assessment</b></td><td><b>${best.final} %</b></td></tr>`;
+  $('progTable').innerHTML=h;
+  document.querySelectorAll('#tabs button').forEach(b=>{ const s=b.dataset.s; const old=b.querySelector('.ck'); if(old) old.remove(); if(best[s]!=null&&best[s]>=70){ const c=document.createElement('span'); c.className='ck'; c.textContent='✓'; b.appendChild(c);} });
+}
+document.querySelectorAll('.quiz').forEach(buildQuiz);
+
+/* ---------- final assessment ---------- */
+
+
+/* ---------- navigation, levels, loop ---------- */
+let CUR='home';
+function show(s){ CUR=s; document.querySelectorAll('.sec').forEach(x=>x.classList.toggle('on',x.id===s)); document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.s===s)); window.scrollTo({top:0}); (sims[s]||[]).forEach(o=>{o.cv.cw=0;}); }
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{ show(b.dataset.s); b.scrollIntoView({inline:'center',block:'nearest'}); });
+document.querySelectorAll('.lvlbtn').forEach(b=>b.onclick=()=>{ LEVEL=+b.dataset.l; document.body.className='lvl-'+LEVEL; document.querySelectorAll('.lvlbtn').forEach(x=>x.classList.toggle('on',x===b)); Object.keys(QB).forEach(applyTiers); store.set('emi_level',LEVEL); });
+(function(){ const l=store.get('emi_level'); if(l){ const b=document.querySelector(`.lvlbtn[data-l="${l}"]`); if(b) b.click(); } })();
+refreshProgress();
+let last=performance.now();
+function loop(now){ const dt=Math.min(0.05,(now-last)/1000); last=now; (sims[CUR]||[]).forEach(o=>{ o.cv.fit(); if(o.cv.cw){ o.step(dt); o.draw(); } }); requestAnimationFrame(loop); }
+requestAnimationFrame(loop);
+
+</script>
+</body>
+</html>
