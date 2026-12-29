@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SimuLearn: Exponential function</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#000;--soft:#e3f2ff;--step:#eefaf1;--rule:#a9c9e6;--mute:#000;--sun:#ffd83d;--grn:#6fdc94;--blu:#74c0ff;--red:#0050d8;--teal:#08873a;--ok:#08873a;--okb:#c4f2d3;--kob:#fff0a8;--nav:62px}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{color-scheme:light;margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px))}
+h1,h2,.yr{font-stretch:118%}h1{font-size:clamp(33px,8.4vw,68px);line-height:1;margin:0 0 10px;letter-spacing:-.025em;font-weight:800;text-wrap:balance}h2{font-size:clamp(24px,3.4vw,32px);line-height:1.12;margin:34px 0 12px;font-weight:750;letter-spacing:-.012em}h3{font-size:1.1em;margin:0 0 8px}h4{font-size:1em;margin:18px 0 6px}small{font-weight:500;font-size:.62em;color:#000;letter-spacing:0}p{margin:0 0 12px;max-width:68ch}
+.in{max-width:1120px;margin:auto}.band{padding:34px max(5vw,16px)}.band .in>h2:first-child,.hd2 h2{margin-top:0}.scroll{overflow-x:auto}
+button,a,input{-webkit-tap-highlight-color:transparent}button{font-family:inherit}:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+#nav{position:fixed;z-index:9;left:0;right:0;bottom:0;display:flex;background:var(--blu);padding-bottom:env(safe-area-inset-bottom,0px)}#nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:var(--nav);color:#000;text-decoration:none;font:600 13px/1.1 Archivo,sans-serif;text-align:center}#nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}#nav a[aria-current=true]{background:var(--sun);color:#000}.az{display:flex}.az button{width:34px;border:0;background:none;color:#000;font-weight:700;font-size:14px;cursor:pointer}
+.hero,.top{background:var(--sun);color:#000}.hero{padding:26px 0 0;overflow:hidden}.ht{padding:0 max(5vw,16px)}.ht p{font-size:19px;font-weight:600;margin:0}.fig .plot{max-width:none;margin:0;background:none;border-radius:0;touch-action:pan-y;cursor:grab;--ink:#000;--red:#c40f3a;--teal:#000;--rule:#dfa40a;--mute:#5a4300;--bg:#fff}.fig .cv{stroke-width:4.5}.fig .cv.two{stroke-width:2}.fig .pt{r:9px;fill:#c40f3a;stroke-width:3}
+.live{display:flex;gap:6px 34px;flex-wrap:wrap;background:var(--blu);color:#000;margin:0;max-width:none;padding:12px max(5vw,16px);font-size:18px}.live strong{color:#000;font-size:24px;font-variant-numeric:tabular-nums}.dk{background:var(--blu);color:#000;padding:0 max(5vw,16px) 12px}.dk label{font-weight:500;font-size:15px}.fig .dk input[type=range]{accent-color:var(--sun);color-scheme:dark}
+.top{padding:26px max(5vw,16px) 0}.top>.in{padding-bottom:18px}.top h1{font-size:clamp(30px,6vw,50px)}.top p{font-size:18px;margin:0}.back{display:inline-flex;min-height:44px;align-items:center;color:inherit;font-weight:650}
+.tabs{display:flex;gap:4px;max-width:1120px;margin:auto}.tabs button{flex:none;min-height:50px;padding:0 15px;border:0;background:none;color:#000;font-weight:650;font-size:16px;border-radius:10px 10px 0 0;cursor:pointer}.tabs button[aria-current=true]{background:var(--bg);color:var(--ink)}
+.alt{background:var(--soft)}.exam{background:var(--blu);color:#000}.exam h2{margin-top:0}.two{display:grid;gap:16px;align-items:center}
+.btn,.line{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 20px;border-radius:10px;font-weight:650;font-size:1em;line-height:1.25;cursor:pointer;text-decoration:none;text-align:center}.btn{background:var(--sun);color:#000;border:0;margin-top:16px}.btn.big{min-height:56px;padding:12px 26px;font-size:1.1em}.btn.sm{margin:0;min-height:44px;padding:8px 18px}.btn:disabled,.line:disabled{opacity:.4;cursor:default}.line{background:none;color:inherit;border:1.5px solid currentColor;min-height:44px;padding:8px 15px}.line[aria-pressed=true]{background:var(--blu);color:#000}.link{display:inline-flex;min-height:44px;align-items:center;color:#000;font-weight:600}.bt{border:0;background:none;padding:0;font-size:1em;text-decoration:underline;cursor:pointer}.start .btn{margin:0;background:var(--blu);color:#000}
+.go{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.hd2{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 20px;margin-bottom:6px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--soft);padding:4px;border-radius:12px;max-width:100%}.alt .seg{background:var(--bg)}.seg button,.chips button{min-height:44px;padding:6px 14px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:16px;font-weight:600;cursor:pointer}.seg button[aria-pressed=true]{background:var(--blu);color:#000}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1.5px solid var(--rule);background:var(--card)}.chips button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#000}
+.ideas,.papers{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}.ideas a,.papers a{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--card);color:var(--ink);text-decoration:none}.ideas .th{background:var(--blu)}.ideas .th .plot{max-width:none;margin:0;border-radius:0;height:128px;background:none;--ink:#7d7252;--red:#ffc629;--teal:#ff6b87;--mute:#a89d78;--bg:#000;--sun:#ffc629}.ideas .th .pt{fill:#fff}.ideas .th .cv{stroke-width:4}.ideas .th .ar{opacity:.35}.tx{padding:15px 18px 17px;display:flex;flex-direction:column;flex:1}.ideas b,.papers b{font-size:1.18em;line-height:1.25;margin-bottom:4px}.ideas span:not(.m):not(.katex *),.papers span{color:#000}.ideas em,.papers em,.sess em{font-style:normal;font-weight:650;font-size:15px}.pb{display:block;height:7px;border-radius:9px;background:var(--rule);margin:auto 0 7px;overflow:hidden}.tx>span{margin-bottom:12px}.pb i{display:block;height:100%;background:var(--red);border-radius:9px}
+.papers a{padding:20px;background:var(--sun);color:#000}.papers span{color:#000}.papers em{margin-top:8px}
+.sess{display:grid;gap:14px}.sess article{display:grid;grid-template-columns:auto minmax(0,1fr);background:var(--card);border-radius:16px;overflow:hidden}.yr{background:var(--blu);color:#000;font-weight:800;font-size:24px;padding:18px 13px;writing-mode:vertical-rl;transform:rotate(180deg);text-align:center}.sess article>div:last-child{padding:18px}.sess p{margin-bottom:8px}.fx{font-size:1.1em}
+.freq div{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr) 20px;gap:12px;align-items:center;padding:8px 0}.freq div>i{height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.freq i i{display:block;height:100%;background:var(--red)}
+.rules{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}.cell{padding:18px;border-radius:14px;background:var(--soft)}.alt .cell{background:var(--card)}.cell p:last-child{margin:0}
+.eq{margin:10px 0;overflow-x:auto;overflow-y:hidden;padding:3px 0}.eq .katex-display{margin:0;text-align:left}.eq .katex-display>.katex{text-align:left;white-space:nowrap}.m,.m .katex{white-space:nowrap}.katex{font-size:1.1em}
+.ctl{display:grid;gap:12px;justify-items:start}.ctl .row{margin:0}summary{min-height:44px;display:flex;align-items:center;font-weight:650;cursor:pointer;color:#000}.faq{border-bottom:1.5px solid var(--rule)}.faq summary{color:var(--ink);padding:8px 0}
+.pills{display:flex;gap:6px;padding:12px 0 8px}.pills button{flex:none;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font-weight:650;font-size:16px;cursor:pointer}.pills .d{background:var(--rule)}.pills .g{background:var(--okb);border-color:var(--ok);color:#000}.pills [aria-current=true]{background:var(--sun);border-color:var(--sun);color:#000}.tally{font-weight:650;margin:0 0 8px}.tally:empty{display:none}
+.q{padding:20px;border-radius:16px;background:var(--card);border:1.5px solid var(--rule);margin-bottom:16px;scroll-margin-top:12px}.qh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 12px;margin-bottom:6px}.qh h3{margin:0}.chip{font-size:14px;font-weight:650;padding:3px 11px;border-radius:20px;background:var(--soft)}.chip.E{background:var(--okb);color:#000}.chip.H{background:var(--kob);color:#000}.chip.O{background:var(--blu);color:#000}
+.swap{border:0;background:none;padding:0;min-height:44px;color:#000;font-size:15px;text-decoration:underline;cursor:pointer}.pn{display:flex;align-items:center;justify-content:space-between;gap:10px}.pn span{color:#000;font-weight:600}.next{margin-top:22px}
+.parts{padding-left:1.4em}.parts li{margin-bottom:8px}.pts{color:#000;white-space:nowrap;font-size:.9em}
+.steps{list-style:none;padding:0;margin:14px 0;counter-reset:s}.steps li{position:relative;padding:12px 14px 12px 50px;background:var(--step);counter-increment:s;margin-bottom:3px}.steps li:first-child{border-radius:12px 12px 0 0}.steps li:last-child{border-radius:0 0 12px 12px}.steps li:only-child{border-radius:12px}.steps li::before{content:counter(s);position:absolute;left:12px;top:12px;width:26px;height:26px;border-radius:50%;background:var(--blu);color:#000;font-weight:700;font-size:14px;display:grid;place-items:center}.steps b{color:#000}
+@media(max-width:600px){.q{padding:16px 13px;border-radius:14px}.steps{margin-inline:-7px}.steps li{padding:12px 9px}.steps li::before{left:9px}.steps li>b{display:block;padding:1px 0 5px 35px}}
+.opts{display:grid;gap:10px;margin:14px 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.opts button{min-height:56px;padding:10px 16px;text-align:left;border:1.5px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font-size:1em;line-height:1.5;cursor:pointer}.opts button:disabled{cursor:default}.opts button[aria-pressed=true]{border-color:var(--sun);background:var(--sun);color:#000}.opts button.good{background:var(--okb);border-color:var(--ok);color:var(--ink)}.opts button.bad{background:var(--kob);border-color:var(--red);color:var(--ink)}
+.res{padding:17px;border-radius:14px;margin:18px 0;background:var(--soft)}.res.good{background:var(--okb)}.res.bad,.res.warn{background:var(--kob)}.res p{margin:6px 0 10px}
+.ok{color:#000;font-weight:650}.ko{color:#000;font-weight:650}.note{color:#000;font-size:.94em;margin-top:10px}.hint{padding:12px 14px;background:var(--soft);border-radius:10px}.row{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+.labbox{display:grid;gap:20px;padding:16px;background:var(--soft);border-radius:16px}label{display:flex;justify-content:space-between;font-weight:650}input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+#lr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 0}#lr div{background:var(--card);border-radius:10px;padding:10px 12px}#lr dt{color:#000}#lr dd{margin:0;font-size:19px}
+.btns{margin:0}.btns div{padding:12px 0;border-bottom:1.5px solid var(--rule)}.btns dt{font-weight:650}.btns dd{margin:0;color:#000}
+.how{list-style:none;padding:0;margin:0 0 8px;counter-reset:h;display:grid;gap:0 34px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.how li{counter-increment:h;display:grid;grid-template-columns:52px minmax(0,1fr);padding:12px 0}.how li::before{content:counter(h);grid-row:1/3;font-weight:800;font-size:40px;line-height:1;color:#000}.how b{font-size:1.12em}.how p{margin:2px 0 0}
+.plot{display:block;width:100%;max-width:560px;background:var(--bg);border-radius:10px;margin:10px 0}.gr{stroke:var(--rule);stroke-width:.6;opacity:.6}.ax{stroke:var(--ink);stroke-width:1.3}.plot text{fill:var(--mute);font:12px Archivo,sans-serif}.plot .lb{paint-order:stroke;stroke:var(--bg);stroke-width:4px;fill:var(--red);font:italic 600 16px Georgia,serif}.plot .lb.as{fill:var(--mute)}.plot .lb.two{fill:var(--teal)}.cv{fill:none;stroke:var(--red);stroke-width:2.8;stroke-linejoin:round}.cv.as{stroke:var(--mute);stroke-width:1.5;stroke-dasharray:7 5}.cv.two{stroke:var(--teal);stroke-width:2.2}path.as{fill:none;stroke:var(--mute);stroke-width:1.5;stroke-dasharray:7 5}.pt{fill:var(--ink);stroke:var(--bg);stroke-width:1.5}.ar{fill:var(--sun);opacity:.5}
+.vt{display:grid;border:1.5px solid var(--ink);margin:12px 0;background:var(--bg);width:100%;max-width:560px;min-width:max-content}.vt>div{padding:7px 5px;text-align:center;border-top:1.2px solid var(--ink);display:flex;align-items:center;justify-content:center;white-space:nowrap}.vt .hd{border-right:1.2px solid var(--ink);padding:7px 10px}.vt>.hd:first-child,.vt>.hd:first-child~.nx{border-top:0}.vt .nf,.vt .na{min-height:104px}.vt .nf{padding:6px 4px;align-items:stretch}.vt .nf>span{display:flex;align-items:center}.vt .nf>.t{align-items:flex-start}.vt .nf>.b{align-items:flex-end}.vt .na{padding-inline:2px!important}.vt .na svg{width:0;min-width:100%;height:78px;fill:none;stroke:var(--red);stroke-width:2}
+.vt .dbl{background:linear-gradient(90deg,transparent calc(50% - 3px),var(--ink) calc(50% - 3px) calc(50% - 1.5px),transparent calc(50% - 1.5px) calc(50% + 1.5px),var(--ink) calc(50% + 1.5px) calc(50% + 3px),transparent calc(50% + 3px))}.vt .two{gap:18px;display:flex}
+.timer{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;background:var(--blu);color:#000;padding:10px 14px;border-radius:0 0 14px 14px;margin-top:-34px}.timer strong{font-size:27px;font-variant-numeric:tabular-nums;margin-right:auto}.timer .low{color:#ff7a93}
+.score{background:var(--sun);color:#000;border-radius:16px;padding:22px;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}.score strong{font-size:64px;line-height:1;margin-right:8px;font-weight:800;font-stretch:118%}.score p{margin:0;flex:1 1 240px}
+.startbox{max-width:680px}.startbox h2{margin-top:0}.startbox h3{margin-top:20px}
+@media(max-width:480px){.vt .katex{font-size:1em}.vt .hd{padding-inline:6px}.vt .two{gap:12px}.seg button{padding:6px 11px}}
+@media(min-width:760px){.labbox,.two{grid-template-columns:1.3fr 1fr}.exam .btn{justify-self:end;margin:0}.btns div{display:grid;grid-template-columns:1fr 1.5fr;gap:20px}.sess{grid-template-columns:repeat(2,minmax(0,1fr))}#nav{top:0;bottom:auto;padding:0 max(5vw,16px);justify-content:flex-start}#nav a{flex:none;flex-direction:row;gap:8px;padding:0 18px;font-size:16px}.az{margin-left:auto}.az button{width:44px;font-size:16px}body{padding:var(--nav) 0 0}.timer{top:var(--nav)}.fig .cv{stroke-width:5}.plot text{font-size:12px}.live{font-size:20px}.ht{padding-bottom:0}}
+.hero>.in{max-width:none}
+.objs{background:var(--soft)}.objs ol{list-style:none;padding:0;margin:0 0 14px;counter-reset:o;display:grid;gap:8px 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}.objs li{counter-increment:o}.objs a{display:flex;align-items:center;gap:12px;min-height:54px;padding:9px 14px;background:#fff;border-radius:12px;color:#000;text-decoration:none;font-weight:600;line-height:1.35}.objs a::before{content:counter(o);flex:none;width:32px;height:32px;border-radius:50%;background:var(--sun);display:grid;place-items:center;font-weight:800;font-size:15px}.objs .ok1 a::before{content:"\2713";background:var(--grn)}
+.hero:not(.try){padding-bottom:22px}.try h2{margin:0 0 6px}.try .ht p{font-size:1.06em;font-weight:500}.objs h2{font-size:clamp(28px,4vw,38px)}.pills button[aria-current=true]{background:var(--sun)!important;border-color:#000}summary::after{content:"+";margin-left:auto;font-weight:800;font-size:1.4em;padding-left:14px}details[open]>summary::after{content:"\2212"}
+.no{float:right;min-height:44px;display:inline-flex;align-items:center;font-weight:700}.ob{background:var(--okb);border-radius:14px;padding:6px 18px;margin-bottom:26px}.ob summary{font-weight:750;font-size:1.1em}.ob p{margin:2px 0 6px}.ob ul{margin:0 0 12px;padding-left:1.2em}.ob li{padding:3px 0}.timer{margin-top:0;border-radius:14px}
+.exam{background:var(--grn)}.exam .btn,.exam .line{background:var(--sun)}.papers a:nth-child(2){background:var(--grn)}
+.start .btn{background:var(--grn)}.live,.dk{background:var(--grn)}.live strong{font-weight:800}.fig .dk input[type=range]{accent-color:#0050d8;color-scheme:light}
+.fig .plot{--ink:#000;--red:#0050d8;--teal:#08873a;--rule:#d9ad00;--mute:#000}.fig .pt{fill:#0050d8}.fig .cv.two{stroke-width:3}
+.ideas .th{background:var(--blu)}.ideas a:nth-child(3n+2) .th{background:var(--grn)}.ideas a:nth-child(3n) .th{background:var(--sun)}.ideas .th .plot{--ink:#000;--red:#000;--teal:#fff;--mute:#000;--sun:#fff}.ideas .th .pt{fill:#fff;stroke:#000}
+.pb{background:#d5e8f8}.pb i{background:var(--teal)}.yr{background:var(--blu)}.sess article:nth-child(3n+2) .yr{background:var(--grn)}.sess article:nth-child(3n) .yr{background:var(--sun)}
+.chip{color:#000!important}.chip.E{background:var(--okb)}.chip.M{background:#cfe8ff}.chip.H{background:var(--kob)}.chip.O{background:var(--blu)}
+.steps li::before{background:var(--grn);color:#000}.steps li:last-child{background:var(--okb)}.steps b,.q b,.cell b,.cell h3{font-weight:750}
+.opts button[aria-pressed=true]{background:var(--blu);border-color:#0050d8;font-weight:600}.opts button.good{background:var(--okb);border-color:var(--ok);font-weight:650}.opts button.bad{background:var(--kob);border-color:#b88a00}.opts button.good::before{content:"\2713\00a0\00a0";font-weight:800}.opts button.bad::before{content:"\2717\00a0\00a0";font-weight:800}
+.ok,.ko{font-weight:750}.pills .g{background:var(--grn)}.pills .d{background:#cfe8ff}.timer .low{background:var(--sun);padding:0 8px;border-radius:6px}.plot .lb.as,.plot .lb.two,.plot .lb{fill:#000}.link,summary,.swap{font-weight:650}.note{font-weight:450}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>.op{grid-template-columns:minmax(0,1fr)}.op button span{min-width:0}@media(max-width:520px){header .top{flex-wrap:wrap}header .top h1{flex:1 1 70%}}#slb{background:#0B1B33;color:#fff;font:500 15px/1.45 system-ui,sans-serif;padding:10px max(14px,calc(50vw - 540px))}#slb a{color:#fff}#slb .r{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}#slb .k{font-weight:700;text-decoration:none;border:1.5px solid #ffffff66;border-radius:10px;padding:7px 12px;min-height:24px}#slb p{margin:0}#slb details{flex:1 1 230px;border:0;padding:0}#slb summary{cursor:pointer;display:list-item;font-weight:600;color:#fff;font-size:15px;padding:4px 0}#slb ul{list-style:none;margin:8px 0 4px;padding:0;display:grid;gap:4px}#slb li{display:flex;gap:10px;justify-content:space-between;border-bottom:1px solid #ffffff26;padding:4px 0;margin:0}#slb li b{white-space:nowrap;color:#8FF0B9}#slb li.x b{color:#FFC94A}.slu{display:inline-block;background:#FFC02E;color:#16213A!important;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none;border-radius:12px;padding:12px 18px}.slk{max-width:560px;margin:26px auto;background:#fff;color:#16213A;border:2px solid #D8DEEA;border-radius:20px;padding:24px 22px;font:400 17px/1.55 system-ui,sans-serif;text-align:center}.slk h2{font:700 24px/1.3 system-ui,sans-serif;color:#16213A;margin:8px 0}.slk p{margin:0 0 14px;color:#33405C}.slk .i{font-size:44px;line-height:1}</style></head><body><script>const SPN=["What the exponential function is, and its domain","Definition and rules","Exponential equations","Inequalities and sign","Limits and asymptotes","Derivative and tangent","Study of a function","Root and inverse function","Antiderivatives, integrals and area","Base a, growth and decay"];function SPL(i){return '<div class="slk"><div class="i" aria-hidden="true">🔒</div><h2>'+(i<0?'Final assessment':(i+1)+'. '+SPN[i])+'</h2><p>5 objectives are free. 5 objectives and the final assessment are locked.</p><p>This is the free edition. The locked part is not inside it.</p><a class="slu" href="index.html#special">Other simulators</a></div>'}</script><div id="slb"><div class="r"><a class="k" href="index.html#special">‹ SimuLearn</a><details><summary>10 objectives: 5 free, 5 locked 🔒 · Final assessment: locked 🔒</summary><ul><li><span>1. What the exponential function is, and its domain</span><b>Free</b></li><li><span>2. Definition and rules</span><b>Free</b></li><li><span>3. Exponential equations</span><b>Free</b></li><li><span>4. Inequalities and sign</span><b>Free</b></li><li><span>5. Limits and asymptotes</span><b>Free</b></li><li class="x"><span>6. Derivative and tangent</span><b>🔒</b></li><li class="x"><span>7. Study of a function</span><b>🔒</b></li><li class="x"><span>8. Root and inverse function</span><b>🔒</b></li><li class="x"><span>9. Antiderivatives, integrals and area</span><b>🔒</b></li><li class="x"><span>10. Base a, growth and decay</span><b>🔒</b></li><li class="x"><span>Final assessment</span><b>🔒</b></li></ul></details></div></div>
+<nav id="nav" aria-label="Main"></nav>
+<div id="app"><header class="hero"><div class="ht"><h1>Exponential function</h1><p>Grade 12, Life Sciences. Loading the formulas.</p></div></header></div>
+<script src="sp-katex.js"></script><script>
+{
+/* ---------- helpers: random numbers and typeset maths ---------- */
+const r=String.raw;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const NZ=(a,b)=>{let n;do n=R(a,b);while(!n);return n};
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d)||1;n/=g;d/=g;return d===1?''+n:(n<0?'-':'')+r`\dfrac{${Math.abs(n)}}{${d}}`};
+const sg=s=>{s=''+s;return s==='0'?'':s[0]==='-'?s:'+'+s};
+const cf=(n,s,d=1)=>{const f=fr(n,d);return f==='0'?'0':f==='1'?s:f==='-1'?'-'+s:f+s};
+const pm=(n,s,d=1)=>{const t=cf(n,s,d);return t==='0'?'':sg(t)};
+const L=(a,b,v='x')=>a===0?''+b:cf(a,v)+sg(b);
+const Q=(a,b,c,v='x')=>a===0?L(b,c,v):cf(a,v+'^2')+pm(b,v)+sg(c);
+const Ex=u=>{u=''+u;return u==='0'?'1':u==='1'?'e':`e^{${u}}`};
+const kE=(k,u)=>Ex(u)==='1'?''+k:cf(k,Ex(u));
+const ln=n=>n===1?'0':r`\ln ${n}`;
+const lnf=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;return d===1?ln(n):r`\ln\dfrac{${n}}{${d}}`};
+const INF=r`+\infty`,MIN=r`-\infty`;
+/* French-style intervals, as in the Lebanese official exams: ty = 'oo','cc','oc','co' */
+const IV=(a,b,ty='oo')=>r`\left${ty[0]==='o'?']':'['}${a}\,;\,${b}\right${ty[1]==='o'?'[':']'}`;
+const SET=(...a)=>r`\left\{${a.join(r`\,;\,`)}\right\}`;
+const lim=(to,s)=>r`\lim\limits_{x\to ${to}}${s}`;
+const RR=r`\mathbb{R}`;
+const D=(f,x,h=1e-5)=>(f(x+h)-f(x-h))/(2*h);
+const Int=(f,a,b,n=400)=>{let s=f(a)+f(b),h=(b-a)/n;for(let i=1;i<n;i++)s+=f(a+i*h)*(i%2?4:2);return s*h/3};
+const root=(f,a,b)=>{for(let i=0;i<80;i++){const m=(a+b)/2;f(a)*f(m)<=0?b=m:a=m}return (a+b)/2};
+/* removes useless brackets such as (2x)e^{x} */
+const tidy=t=>t.replace(/(^|[=$\[])\((-?\d*x)\)(?=\\?,?e)/g,'$1$2').replace(/(^|[=$])\((\d+)\)(?=\\,e)/g,'$1$2').replace(/\((\d*x)\)(?=e\^)/g,(m,a,i,s)=>/[a-zA-Z']/.test(s[i-1]||'')?m:a);
+const e=Math.exp,l=Math.log;
+
+/* ---------- table of variations and curves ---------- */
+const K=(s,d)=>katex.renderToString(s,{throwOnError:false,displayMode:!!d,strict:false});
+/* x: node labels; s: sign on each interval; z: mark under each inner node ('0' or '||'); f: per node [value,'t'|'b'|'m'] or, at a double bar, [[left,pos],[right,pos]] */
+function vt(x,s,z,f,name='f'){
+  const n=x.length,cols=[];for(let i=0;i<n;i++){cols.push('auto');if(i<n-1)cols.push('minmax(26px,1fr)')}
+  let h=`<div class="scroll"><div class="vt" style="grid-template-columns:auto ${cols.join(' ')}">`;
+  const cell=(c,t)=>`<div class="${c}">${t}</div>`;
+  h+=cell('hd',K('x'));x.forEach((v,i)=>{h+=cell('nx',K(v));if(i<n-1)h+=cell('nx','')});
+  h+=cell('hd',K(name+"'(x)"));x.forEach((v,i)=>{const m=i&&i<n-1?z[i-1]:'';h+=cell('ns'+(m==='||'?' dbl':''),m==='0'?K('0'):'');if(i<n-1)h+=cell('ns',K(s[i]))});
+  h+=cell('hd',K(name+'(x)'));
+  const side=(i,k)=>Array.isArray(f[i][0])?f[i][k]:f[i];
+  f.forEach((v,i)=>{
+    h+=Array.isArray(v[0])?`<div class="nf dbl two"><span class="${v[0][1]}">${K(v[0][0])}</span><span class="${v[1][1]}">${K(v[1][0])}</span></div>`:cell('nf',`<span class="${v[1]}">${K(v[0])}</span>`);
+    if(i<n-1){const up=s[i]==='+';h+=cell('na',`<svg viewBox="0 0 60 60" preserveAspectRatio="none" aria-label="${up?'increasing':'decreasing'}"><path d="${up?'M4 54L56 6M56 6l-11 4M56 6l-4 11':'M4 6L56 54M56 54l-11-4M56 54l-4-11'}" vector-effect="non-scaling-stroke"/></svg>`)}
+  });
+  return h+'</div></div>';
+}
+let plotId=0;
+function plot(o){
+  const W=o.W||360,[a,b]=o.x,[c,d]=o.y,H=o.eq?Math.round(W*(d-c)/(b-a)):o.h||250,X=x=>(x-a)/(b-a)*W,Y=y=>H-(y-c)/(d-c)*H,id='cp'+(++plotId);
+  const st=(u,v)=>{const w=v-u;return w>40?10:w>16?5:w>9?2:w>2.5?1:w>1?.5:.1},fx=v=>v.toFixed(1),tk=t=>(t<0?'−':'')+ +Math.abs(t).toFixed(1);
+  let s=`<svg class="plot" ${o.bare?'preserveAspectRatio="xMidYMid slice"':''} viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label||'Graph of the function'}"><clipPath id="${id}"><rect width="${W}" height="${H}"/></clipPath><g clip-path="url(#${id})">`;
+  const sx=st(a,b),sy=st(c,d);
+  if(!o.bare)for(let t=Math.ceil(a/sx)*sx;t<=b;t+=sx)s+=`<path class="gr" d="M${fx(X(t))} 0V${H}"/>`;
+  if(!o.bare)for(let t=Math.ceil(c/sy)*sy;t<=d;t+=sy)s+=`<path class="gr" d="M0 ${fx(Y(t))}H${W}"/>`;
+  const path=(f,u,v)=>{let p='',on=0;for(let i=0;i<=300;i++){const x=u+(v-u)*i/300,y=f(x);if(!isFinite(y)||y>d+(d-c)*3||y<c-(d-c)*3){on=0;continue}p+=(on?'L':'M')+fx(X(x))+' '+fx(Y(y));on=1}return p};
+  (o.area||[]).forEach(A=>{let p='';for(let i=0;i<=80;i++){const x=A.a+(A.b-A.a)*i/80;p+=(i?'L':'M')+fx(X(x))+' '+fx(Y(Math.max(c-1,Math.min(d+1,A.f(x)))))}for(let i=80;i>=0;i--){const x=A.a+(A.b-A.a)*i/80;p+='L'+fx(X(x))+' '+fx(Y(Math.max(c-1,Math.min(d+1,A.g(x)))))}s+=`<path class="ar" d="${p}Z"/>`});
+  (o.bandx||[]).forEach(B=>{s+=`<rect class="ar" x="${fx(X(Math.max(a,B[0])))}" width="${fx(Math.max(0,X(Math.min(b,B[1]))-X(Math.max(a,B[0]))))}" y="0" height="${H}"/>`});
+  s+=`<path class="ax" d="M0 ${fx(Y(0))}H${W}M${fx(X(0))} 0V${H}"/>`;
+  if(!o.bare)for(let t=Math.ceil(a/sx)*sx;t<=b;t+=sx)if(Math.abs(t)>1e-9&&X(t)>12&&X(t)<W-12)s+=`<text x="${fx(X(t))}" y="${fx(Math.max(12,Math.min(H-4,Y(0)+14)))}" text-anchor="middle">${tk(t)}</text>`;
+  if(!o.bare)for(let t=Math.ceil(c/sy)*sy;t<=d;t+=sy)if(Math.abs(t)>1e-9&&Y(t)>10&&Y(t)<H-6)s+=`<text x="${fx(Math.max(16,Math.min(W-2,X(0)-5)))}" y="${fx(Y(t)+4)}" text-anchor="end">${tk(t)}</text>`;
+  (o.v||[]).forEach(v=>s+=`<path class="as" d="M${fx(X(v))} 0V${H}"/>`);
+  o.c.forEach(C=>{s+=`<path class="cv ${C.k||''}" d="${path(C.f,Math.max(a,C.a??a),Math.min(b,C.b??b))}"/>`});
+  s+='</g>';
+  (o.p||[]).forEach(p=>{s+=`<circle class="pt" cx="${fx(X(p[0]))}" cy="${fx(Y(p[1]))}" r="5"/>`;if(p[2])s+=`<text class="lb" x="${fx(X(p[0])+(p[3]||8))}" y="${fx(Y(p[1])+(p[4]||-8))}">${p[2]}</text>`});
+  (o.t||[]).forEach(t=>s+=`<text class="lb ${t[3]||''}" x="${fx(X(t[0]))}" y="${fx(Math.max(18,Math.min(H-6,Y(t[1]))))}">${t[2]}</text>`);
+  return s+'</svg>';
+}
+/* ---------- official-style problems: each family returns an introduction and named parts ---------- */
+const SYS=r`and denote by $(C)$ its representative curve in an orthonormal system $(O;\vec{i},\vec{j})$.`;
+const fam={
+A(){ // x+b+a e^-x
+  const a=P([1,2,3,4]),b=R(-3,2),m=P([2,3,4,5]),F=x=>x+b+a*e(-x),d=L(1,b),ex=kE(a,'-x'),mn=r`${a===1?'':ln(a)+'+'}${b+1}`,
+  mv=a===1?''+(b+1):b+1===0?ln(a):ln(a)+sg(b+1),x0=l(a);
+  return{i:r`Consider the function $f$ defined on $${RR}$ by $$f(x)=${d}+${ex}$$ ${SYS} Let $(d)$ be the line of equation $y=${d}$.`,P:{
+  lim:{w:2,q:r`Determine $${lim(MIN,'f(x)')}$.`,s:[r`Indeterminate form|At $-\infty$: $${d}\to-\infty$ and $${ex}\to+\infty$, so we have the form $\infty-\infty$. We factor out $e^{-x}$.`,
+    r`Factor|$$f(x)=e^{-x}\left[${b?`(${d})`:'x'}e^{x}+${a}\right]$$`,r`Conclude|$${lim(MIN,(b?`(${d})`:'x')+'e^{x}')}=0$ and $${lim(MIN,'e^{-x}')}=+\infty$, so $$${lim(MIN,'f(x)')}=+\infty$$`]},
+  asy:{w:2,q:r`Determine $${lim(INF,'f(x)')}$ and show that the line $(d)$ is an asymptote to $(C)$ at $+\infty$.`,s:[r`Limit|$${lim(INF,'e^{-x}')}=0$ and $${lim(INF,b?`(${d})`:'x')}=+\infty$, so $${lim(INF,'f(x)')}=+\infty$.`,
+    r`Difference|$$${lim(INF,r`\left[f(x)-${b?`(${d})`:'x'}\right]`)}=${lim(INF,ex)}=0$$`,r`Conclude|So the line $(d)$ of equation $y=${d}$ is an asymptote to $(C)$ at $+\infty$.`]},
+  pos:{w:1,q:r`Study, according to the values of $x$, the relative positions of $(C)$ and $(d)$.`,s:[r`Difference|$f(x)-y_{(d)}=${ex}$.`,r`Sign|An exponential is always strictly positive, so $${ex}>0$ for all real numbers $x$. Therefore $(C)$ is above $(d)$.`]},
+  tab:{w:3,q:r`Calculate $f'(x)$ and set up the table of variations of $f$.`,s:[r`Derivative|$(e^{-x})'=-e^{-x}$, so $$f'(x)=1-${ex}$$`,
+    r`Zero of the derivative|$f'(x)=0$ gives $e^{-x}=${fr(1,a)}$, so $x=${ln(a)}$.`,r`Sign|$f'(x)>0$ gives $e^{-x}<${fr(1,a)}$, so $x>${ln(a)}$.`,
+    r`Minimum|$$f(${ln(a)})=${mv}$$`,{b:'Table of variations|',h:()=>vt([MIN,ln(a),INF],['-','+'],['0'],[[INF,'t'],[mv,'b'],[INF,'t']])}]},
+  num:{w:1,q:r`Discuss, according to the values of the real number $m$, the number of solutions of the equation $f(x)=m$.`,s:[r`Use the table|The minimum of $f$ is $${mv}$, and $f$ tends to $+\infty$ on both sides.`,
+    r`Discuss|If $m<${mv}$: no solution. If $m=${mv}$: one solution, $x=${ln(a)}$. If $m>${mv}$: two distinct solutions.`]},
+  draw:{w:2,q:r`Draw $(d)$ and $(C)$.`,s:[{b:r`Method|Draw the asymptote $(d)$ first, then place the minimum point $\left(${ln(a)}\,;\,${mv}\right)$ with its horizontal tangent, and the point $(0\,;\,${a+b})$.`,
+    h:()=>{const lo=Math.min(-4,b-3),y=[lo,lo+10+a/2];return plot({eq:1,x:[-4,5],y,c:[{f:x=>x+b,k:'as'},{f:F}],p:[[x0,F(x0)]],t:[[3.9,F(3.9)+.6>y[1]?y[1]-1:F(3.9)+.7,'(C)'],[-3.2,-3.2+b+.6>y[0]+.6?-3.2+b+.8:y[0]+.8,'(d)','as']]})}}]},
+  area:{w:3,q:r`Calculate the area of the region bounded by $(C)$, the line $(d)$ and the two lines of equations $x=0$ and $x=${ln(m)}$.`,s:[r`Set up|$(C)$ is above $(d)$, so $$A=\int_{0}^{${ln(m)}}\left[f(x)-y_{(d)}\right]dx=\int_{0}^{${ln(m)}}${ex}\,dx$$`,
+    r`Antiderivative|$$A=\left[-${ex}\right]_{0}^{${ln(m)}}=-${kE(a,'-'+ln(m))}+${a}$$`,r`Calculate|$e^{-${ln(m)}}=${fr(1,m)}$, so $$A=${a}-${fr(a,m)}=${fr(a*(m-1),m)}\text{ square units}$$`],ok:()=>Math.abs(Int(x=>F(x)-x-b,0,l(m))-a*(m-1)/m)<1e-6}
+  },ok:()=>Math.abs(D(F,x0))<1e-6&&Math.abs(F(x0)-(x0+b+1))<1e-9}},
+B(){},
+C(){},
+D(){ // x + k e^x/(e^x+a)
+  const k=P([2,3,4]),a=P([1,2,3]),b=P([2,3,4,5]),F=x=>x+k*e(x)/(e(x)+a),la=ln(a),n=k*a,rn=r`\dfrac{${k}e^{x}}{e^{x}+${a}}`,yI=a===1?fr(k,2):`${la}+${fr(k,2)}`,ar=r`${k}\ln${(a+b)%(a+1)?r`\dfrac{${(a+b)/gcd(a+b,a+1)}}{${(a+1)/gcd(a+b,a+1)}}`:(a+b)/(a+1)}`;
+  return{i:r`Consider the function $f$ defined on $${RR}$ by $$f(x)=x+${rn}$$ ${SYS}`,P:{
+  lim:{w:2,q:r`Determine $${lim(MIN,'f(x)')}$ and show that the line $(d)$ of equation $y=x$ is an asymptote to $(C)$ at $-\infty$.`,s:[r`Limit|$e^{x}\to 0$, so $${rn}\to\dfrac{0}{${a}}=0$ and $${lim(MIN,'f(x)')}=-\infty$.`,r`Difference|$$${lim(MIN,r`\left[f(x)-x\right]`)}=${lim(MIN,rn)}=0$$ so $(d)$ is an asymptote to $(C)$ at $-\infty$.`]},
+  asy:{w:2,q:r`Verify that $f(x)=x+${k}-\dfrac{${n}}{e^{x}+${a}}$. Deduce $${lim(INF,'f(x)')}$ and an equation of the asymptote $(D)$ to $(C)$ at $+\infty$.`,s:[r`Verify|$$x+${k}-\dfrac{${n}}{e^{x}+${a}}=x+\dfrac{${k}e^{x}+${n}-${n}}{e^{x}+${a}}=f(x)$$`,r`Limit|$\dfrac{${n}}{e^{x}+${a}}\to 0$ at $+\infty$, so $${lim(INF,'f(x)')}=+\infty$.`,r`Asymptote|$$${lim(INF,r`\left[f(x)-(x+${k})\right]`)}=0$$ so $(D):\ y=x+${k}$ is an asymptote to $(C)$ at $+\infty$.`]},
+  tab:{w:2,q:r`Calculate $f'(x)$, show that $f$ is strictly increasing on $${RR}$, and set up its table of variations.`,s:[r`Derivative|$$f'(x)=1+\dfrac{${k}e^{x}(e^{x}+${a})-${k}e^{x}\cdot e^{x}}{(e^{x}+${a})^{2}}=1+\dfrac{${n}e^{x}}{(e^{x}+${a})^{2}}$$`,r`Sign|$e^{x}>0$ and the square is positive, so $f'(x)>0$: $f$ is strictly increasing.`,{b:'Table of variations|',h:()=>vt([MIN,INF],['+'],[],[[MIN,'b'],[INF,'t']])}],ok:()=>Math.abs(D(F,.3)-1-n*e(.3)/(e(.3)+a)**2)<1e-6},
+  sym:{w:2,q:r`Prove that the point $I\left(${la}\,;\,${yI}\right)$ is a center of symmetry of $(C)$.`,s:[r`Condition|We must show that $f(${a===1?'':r`2${la}`}-x)+f(x)=${a===1?k:r`2${la}+${k}`}$.`,r`Transform|$e^{${a===1?'':r`2${la}`}-x}=\dfrac{${a*a}}{e^{x}}$, so $$\dfrac{${k}\cdot\frac{${a*a}}{e^{x}}}{\frac{${a*a}}{e^{x}}+${a}}=\dfrac{${k*a}}{${a===1?'1':a}+e^{x}}$$`,r`Add|$$${a===1?'':r`2${la}`}-x+\dfrac{${n}}{e^{x}+${a}}+x+${rn}$$ $$=${a===1?'':r`2${la}+`}\dfrac{${k}(e^{x}+${a})}{e^{x}+${a}}=${a===1?k:r`2${la}+${k}`}$$ so $I$ is a center of symmetry of $(C)$.`],ok:()=>Math.abs(F(2*l(a)-.7)+F(.7)-2*l(a)-k)<1e-9},
+  draw:{w:2,q:r`Draw $(d)$, $(D)$ and $(C)$.`,s:[{b:r`Method|Draw the two parallel asymptotes, place the center $I$ and the point $\left(0\,;\,${fr(k,a+1)}\right)$. $(C)$ goes from $(d)$ up to $(D)$.`,h:()=>plot({eq:1,h:300,x:[-5,6],y:[-5,8],c:[{f:x=>x,k:'as'},{f:x=>x+k,k:'as'},{f:F}],p:[[l(a),l(a)+k/2,'I',8,14]],t:[[-3.9,-4.6,'(d)','as'],[7.2-k-1.5,7.1,'(D)','as'],[2.6,F(2.6)-1.2,'(C)']]})}]},
+  area:{w:2,q:r`Calculate the area of the region bounded by $(C)$, $(d)$ and the two lines of equations $x=0$ and $x=${ln(b)}$.`,s:[r`Position|$f(x)-x=${rn}>0$, so $(C)$ is above $(d)$.`,r`Antiderivative|The integrand has the form $${k}\times\dfrac{u'}{u}$ with $u=e^{x}+${a}$: $$A=\int_{0}^{${ln(b)}}${rn}\,dx=\left[${k}\ln(e^{x}+${a})\right]_{0}^{${ln(b)}}$$`,r`Calculate|$$A=${k}\ln ${a+b}-${k}\ln ${a+1}=${ar}\text{ square units}$$`],ok:()=>Math.abs(Int(x=>F(x)-x,0,l(b))-k*l((a+b)/(a+1)))<1e-6}
+  }}},
+E(){},
+G(){ // (a e^x+b)/(e^x-c)
+  const c=R(2,4),a=NZ(1,3),b=NZ(-2,4),n=a*c+b;if(n<=0||b===0)return null;const F=x=>(a*e(x)+b)/(e(x)-c),N=r`${kE(a,'x')}${sg(b)}`,lc=ln(c),bl=fr(-b,c);
+  return{i:r`Consider the function $f$ defined by $$f(x)=\dfrac{${N}}{e^{x}-${c}}$$ ${SYS}`,P:{
+  dom:{w:1,q:r`Determine the domain of definition of $f$.`,s:[r`Condition|The denominator must be different from $0$: $e^{x}-${c}\neq 0$, so $e^{x}\neq ${c}$ and $x\neq ${lc}$.`,r`Conclude|$$D_f=${IV(MIN,lc)}\cup${IV(lc,INF)}$$`]},
+  inf:{w:2,q:r`Determine $${lim(MIN,'f(x)')}$ and $${lim(INF,'f(x)')}$. Deduce the equations of two asymptotes to $(C)$.`,s:[r`At minus infinity|$e^{x}\to 0$, so $$${lim(MIN,'f(x)')}=\dfrac{${b}}{-${c}}=${bl}$$`,r`At plus infinity|Factor $e^{x}$ in the numerator and in the denominator: $$f(x)=\dfrac{${a}${b>0?'+':'-'}${Math.abs(b)}e^{-x}}{1-${c}e^{-x}}\to ${a}$$`,r`Asymptotes|The lines of equations $y=${bl}$ (at $-\infty$) and $y=${a}$ (at $+\infty$) are horizontal asymptotes to $(C)$.`]},
+  ver:{w:2,q:r`Determine $${lim(lc+'^{-}','f(x)')}$ and $${lim(lc+'^{+}','f(x)')}$. Interpret graphically.`,s:[r`Numerator|It tends to $${a}\times ${c}${sg(b)}=${n}>0$.`,r`Denominator|$e^{x}-${c}\to 0^{-}$ on the left and $0^{+}$ on the right.`,r`Conclude|$${lim(lc+'^{-}','f(x)')}=-\infty$ and $${lim(lc+'^{+}','f(x)')}=+\infty$. The line of equation $x=${lc}$ is a vertical asymptote to $(C)$.`]},
+  tab:{w:2,q:r`Show that $f'(x)=\dfrac{-${kE(n,'x')}}{(e^{x}-${c})^{2}}$ and set up the table of variations of $f$.`,s:[r`Quotient rule|$$f'(x)=\dfrac{${kE(a,'x')}(e^{x}-${c})-(${N})e^{x}}{(e^{x}-${c})^{2}}=\dfrac{-${kE(n,'x')}}{(e^{x}-${c})^{2}}$$`,r`Sign|$e^{x}>0$ and the denominator is positive, so $f'(x)<0$: $f$ is strictly decreasing on each interval of its domain.`,{b:'Table of variations|',h:()=>vt([MIN,lc,INF],['-','-'],['||'],[[bl,'t'],[[MIN,'b'],[INF,'t']],[''+a,'b']])}],ok:()=>Math.abs(D(F,.2)+n*e(.2)/(e(.2)-c)**2)<1e-5},
+  draw:{w:2,q:r`Draw the asymptotes and $(C)$.`,s:[{b:r`Method|Draw the three asymptotes, then each branch of $(C)$.`,h:()=>plot({eq:1,x:[-4,6],y:[-6,8],v:[l(c)],c:[{f:()=>-b/c,k:'as',b:l(c)},{f:()=>a,k:'as',a:l(c)},{f:F,b:l(c)-.01},{f:F,a:l(c)+.01}],t:[[l(c)+1.1,F(l(c)+1.1)+.9,'(C)']]})}]}
+  }}}
+};
+const pickF=(k,parts)=>()=>{for(;;){const f=fam[k]();if(!f)continue;const p=(typeof parts==='function'?parts(f):parts).map(n=>f.P[n]);if(p.every(x=>!x.ok||x.ok()))return{o:1,i:f.i,p}}};
+/* ---------- ideas 1 to 5. Tiers: E foundation, M standard, H advanced, O official-exam style ----------
+   q question, a answer, w wrong answers, h hints, s steps. Checked in tests by: n(x) value, z(x) zero function, p(x) truth of an interval. */
+const T=[];
+T[0]={
+E:[
+()=>{const a=R(2,7),b=R(2,6),c=R(2,9),n=a+b-c;return{q:r`Simplify $$A=\dfrac{e^{${a}}\times e^{${b}}}{e^{${c}}}$$`,a:Ex(n),w:[Ex(a+b+c),Ex(a*b-c),Ex(a-b+c)],n:()=>e(n),
+ h:['Same base: add the exponents in a product, subtract them in a quotient.'],s:[r`Product rule|$e^{${a}}\times e^{${b}}=e^{${a}+${b}}=e^{${a+b}}$`,r`Quotient rule|$$A=\dfrac{e^{${a+b}}}{e^{${c}}}=e^{${a+b}-${c}}=${Ex(n)}$$`]}},
+()=>{const a=R(2,5),b=R(2,4),c=NZ(-5,4),n=a*b+c;return{q:r`Simplify, for all real numbers $x$, $$B=\left(e^{${a}x}\right)^{${b}}\times ${Ex(cf(c,'x'))}$$`,a:Ex(cf(n,'x')),w:[Ex(cf(a+b+c,'x')),Ex(cf(a*b*c,'x')),Ex(cf(a*b-c,'x'))],n:x=>e(n*x),
+ h:[r`Power of a power: $\left(e^{a}\right)^{n}=e^{na}$.`],s:[r`Power rule|$\left(e^{${a}x}\right)^{${b}}=e^{${a*b}x}$`,r`Product rule|$$B=e^{${a*b}x}\times ${Ex(cf(c,'x'))}=${Ex(cf(n,'x'))}$$`]}},
+()=>{const p=R(2,9),q=R(2,9);return{q:r`Calculate the exact value of $$C=e^{\ln ${p}}+\ln\left(e^{${q}}\right)$$`,a:''+(p+q),w:[''+p*q,r`${p}+e^{${q}}`,r`\ln ${p}+${q}`],n:()=>p+q,
+ h:[r`The functions $\ln$ and $\exp$ are inverses of each other.`],s:[r`First term|For $a>0$, $e^{\ln a}=a$, so $e^{\ln ${p}}=${p}$.`,r`Second term|For all real $b$, $\ln(e^{b})=b$, so $\ln(e^{${q}})=${q}$.`,r`Add|$$C=${p}+${q}=${p+q}$$`]}},
+()=>{const p=R(2,6),k=P([2,3,-1,-2]),v=k>0?''+p**k:fr(1,p**-k);return{q:r`Calculate the exact value of $$D=e^{${cf(k,ln(p))}}$$`,a:v,w:[''+k*p,fr(k,p),k>0?fr(1,p**k):''+(-(p**-k))],n:()=>p**k,
+ h:[r`Use $n\ln a=\ln(a^{n})$.`],s:[r`Move the coefficient|$${cf(k,ln(p))}=\ln\left(${p}^{${k}}\right)$`,r`Conclude|$$D=e^{\ln\left(${p}^{${k}}\right)}=${p}^{${k}}=${v}$$`]}},
+()=>{const p=R(2,7),q=R(2,7),t=P([1,0]);return{q:r`Calculate the exact value of $$F=e^{\ln ${p}${t?'+':'-'}\ln ${q}}$$`,a:t?''+p*q:fr(p,q),w:[''+(t?p+q:p-q),t?fr(p,q):''+p*q,fr(q,p*(t?1:1))],n:()=>t?p*q:p/q,
+ h:[r`$e^{a+b}=e^{a}\times e^{b}$ and $e^{a-b}=\dfrac{e^{a}}{e^{b}}$.`],s:[r`Separate|$$F=${t?r`e^{\ln ${p}}\times e^{\ln ${q}}`:r`\dfrac{e^{\ln ${p}}}{e^{\ln ${q}}}`}$$`,r`Use the inverse property|$$F=${t?`${p}\\times ${q}`:fr(p,q)}${t?'='+p*q:''}$$`]}}],
+M:[
+()=>{const a=R(2,6),b=R(1,7);if(a===b)return null;return{q:r`Expand $$(e^{x}+${a})(e^{x}-${b})$$`,a:r`e^{2x}${pm(a-b,'e^{x}')}-${a*b}`,w:[r`e^{x^{2}}${pm(a-b,'e^{x}')}-${a*b}`,r`e^{2x}${pm(b-a,'e^{x}')}-${a*b}`,r`e^{2x}${pm(a-b,'e^{x}')}+${a*b}`],n:x=>(e(x)+a)*(e(x)-b),
+ h:[r`$e^{x}\times e^{x}=e^{2x}$, not $e^{x^{2}}$.`],s:[r`Distribute|$$e^{x}\cdot e^{x}-${b===1?'':b}e^{x}+${a}e^{x}-${a*b}$$`,r`Reduce|$e^{x}\cdot e^{x}=e^{2x}$, so $$e^{2x}${pm(a-b,'e^{x}')}-${a*b}$$`]}},
+()=>{const a=R(2,9),t=P([1,-1]);return{q:r`Simplify, where it is defined, $$\dfrac{e^{2x}-${a*a}}{e^{x}${t>0?'+':'-'}${a}}$$`,a:r`e^{x}${t>0?'-':'+'}${a}`,w:[r`e^{x}${t>0?'+':'-'}${a}`,r`e^{2x}${t>0?'-':'+'}${a}`,r`e^{x}-${a*a}`],n:x=>e(x)-t*a,
+ h:[r`$e^{2x}=(e^{x})^{2}$. Which identity gives a difference of two squares?`],s:[r`Factor|$$e^{2x}-${a*a}=(e^{x})^{2}-${a}^{2}=(e^{x}-${a})(e^{x}+${a})$$`,r`Simplify|After division by $e^{x}${t>0?'+':'-'}${a}$, there remains $e^{x}${t>0?'-':'+'}${a}$.`]}},
+()=>{const a=R(2,9),b=R(1,6);return{q:r`Determine the domain of definition of the function $f$ defined by $$f(x)=\dfrac{${kE(b,'x')}}{e^{x}-${a}}$$`,a:IV(MIN,ln(a))+r`\cup`+IV(ln(a),INF),w:[RR,IV(ln(a),INF),IV(MIN,a)+r`\cup`+IV(a,INF)],p:x=>Math.abs(e(x)-a)>1e-9,
+ h:['The denominator must be different from $0$.'],s:[r`Condition|$e^{x}-${a}\neq 0$, so $e^{x}\neq ${a}$.`,r`Take the logarithm|$x\neq ${ln(a)}$.`,r`Conclude|$$D_f=${IV(MIN,ln(a))}\cup${IV(ln(a),INF)}$$`]}},
+()=>{const a=R(2,9);return{q:r`Determine the domain of definition of the function $f$ defined by $$f(x)=\ln\left(e^{x}-${a}\right)$$`,a:IV(ln(a),INF),w:[IV(ln(a),INF,'co'),IV(a,INF),IV(MIN,ln(a))],p:x=>e(x)>a,
+ h:[r`$\ln u$ is defined only when $u>0$.`],s:[r`Condition|$e^{x}-${a}>0$, so $e^{x}>${a}$.`,r`Take the logarithm|$\ln$ is strictly increasing, so $x>${ln(a)}$.`,r`Conclude|$$D_f=${IV(ln(a),INF)}$$`]}},
+()=>{const a=R(2,6),b=R(2,7);return{q:r`Write without a negative exponent, as one simplified fraction, $$\dfrac{${a}}{1+${b}e^{-x}}$$`,a:r`\dfrac{${a}e^{x}}{e^{x}+${b}}`,w:[r`\dfrac{${a}}{e^{x}+${b}}`,r`\dfrac{${a}e^{x}}{1+${b}e^{x}}`,r`\dfrac{${a}e^{x}}{e^{x}-${b}}`],n:x=>a/(1+b*e(-x)),
+ h:[r`Multiply the numerator and the denominator by $e^{x}$.`],s:[r`Multiply by $e^{x}$|$$\dfrac{${a}\times e^{x}}{(1+${b}e^{-x})\times e^{x}}$$`,r`Simplify|$e^{-x}\times e^{x}=1$, so $$\dfrac{${a}e^{x}}{e^{x}+${b}}$$`]}}],
+H:[
+()=>{const a=R(2,9);return{q:r`Simplify, for all real numbers $x$, $$\left(e^{x}+${a}e^{-x}\right)^{2}-\left(e^{x}-${a}e^{-x}\right)^{2}$$`,a:''+4*a,w:['0',''+2*a,r`${2*a*a}e^{-2x}`],n:()=>4*a,
+ h:[r`Use $A^{2}-B^{2}=(A-B)(A+B)$.`,r`$e^{x}\times e^{-x}=1$.`],s:[r`Factor|$$\left(A-B\right)\left(A+B\right)=\left(${2*a}e^{-x}\right)\left(2e^{x}\right)$$`,r`Simplify|$$${4*a}\,e^{-x}\times e^{x}=${4*a}\times 1=${4*a}$$`]}},
+()=>{const b=R(2,4),a=P([1,2,3,5,7]),c=P([2,3]);return{q:r`Simplify $$e^{\,${a===1?'':ln(a)}-2\ln ${b}+${c}}$$`,a:r`${fr(a,b*b)}\,e^{${c}}`,w:[r`${fr(a,2*b)}\,e^{${c}}`,r`${a-b*b+c}`,r`${a*b*b}\,e^{${c}}`],n:()=>a/b/b*e(c),
+ h:['Separate the exponent into a sum, then use $e^{\\ln a}=a$.'],s:[r`Separate|$$${a===1?'':r`e^{\ln ${a}}\times `}e^{-2\ln ${b}}\times e^{${c}}$$`,r`Transform|$e^{-2\ln ${b}}=\dfrac{1}{${b}^{2}}=${fr(1,b*b)}$`,r`Conclude|$$${fr(a,b*b)}\,e^{${c}}$$`]}},
+()=>{const a=R(1,5),b=R(-4,5);if(a===b||!b||a+b===0)return null;return{q:r`Let $f(x)=\dfrac{${kE(a,'x')}${sg(b)}}{e^{x}+1}$. Calculate, for all real numbers $x$, $$f(-x)+f(x)$$`,a:''+(a+b),w:['0',''+(a-b),fr(a+b,2)],n:()=>a+b,
+ h:[r`In $f(-x)$, multiply the numerator and the denominator by $e^{x}$.`],s:[r`Transform|$$f(-x)=\dfrac{${kE(a,'-x')}${sg(b)}}{e^{-x}+1}=\dfrac{${a}${pm(b,'e^{x}')}}{1+e^{x}}$$`,r`Add|$$f(-x)+f(x)=\dfrac{(${a}${sg(b)})e^{x}+(${a}${sg(b)})}{e^{x}+1}=${a+b}$$`,r`Interpretation|The point $\left(0\,;\,${fr(a+b,2)}\right)$ is a center of symmetry of the curve of $f$.`]}},
+()=>{const a=R(2,5),c=R(1,4),b=R(1,9),d=b-a*c;if(!d||Math.abs(d)===b)return null;return{q:r`Determine the real numbers $m$ and $n$ such that, for all real numbers $x$, $$\dfrac{${a}e^{x}+${b}}{e^{x}+${c}}=m+\dfrac{n}{e^{x}+${c}}$$`,a:r`m=${a}\,,\ n=${d}`,w:[r`m=${a}\,,\ n=${b}`,r`m=${a}\,,\ n=${-d}`,r`m=${b}\,,\ n=${a}`],
+ h:[r`Put the right side over the common denominator $e^{x}+${c}$ and identify.`],s:[r`Common denominator|$$m+\dfrac{n}{e^{x}+${c}}=\dfrac{m\,e^{x}+${c===1?'':c}m+n}{e^{x}+${c}}$$`,r`Identify|$m=${a}$ and $${c===1?'':c}m+n=${b}$.`,r`Conclude|$n=${b}-${a*c}=${d}$, so $m=${a}$ and $n=${d}$.`]}}],
+O:[
+()=>{const a=P([2,3,4,5]),k=R(2,5),f=x=>e(x)/(e(x)+a);return{o:1,i:r`Consider the function $f$ defined on $${RR}$ by $$f(x)=\dfrac{e^{x}}{e^{x}+${a}}$$ and denote by $(C)$ its representative curve.`,p:[
+ {w:1,q:r`Verify that $f(x)=\dfrac{1}{1+${a}e^{-x}}$.`,s:[r`Divide by $e^{x}$|Divide the numerator and the denominator by $e^{x}\neq 0$: $$f(x)=\dfrac{1}{1+\frac{${a}}{e^{x}}}=\dfrac{1}{1+${a}e^{-x}}$$`]},
+ {w:1,q:r`Calculate $f(${ln(a)})$ and $f(\ln ${k*a})$.`,s:[r`First value|$$f(${ln(a)})=\dfrac{${a}}{${a}+${a}}=\dfrac{1}{2}$$`,r`Second value|$$f(\ln ${k*a})=\dfrac{${k*a}}{${k*a}+${a}}=${fr(k,k+1)}$$`]},
+ {w:2,q:r`Prove that $f(2${ln(a)}-x)+f(x)=1$ for all real numbers $x$. Interpret the result graphically.`,s:[r`Transform|$e^{2${ln(a)}-x}=\dfrac{${a*a}}{e^{x}}$, so $$f(2${ln(a)}-x)=\dfrac{\frac{${a*a}}{e^{x}}}{\frac{${a*a}}{e^{x}}+${a}}=\dfrac{${a}}{${a}+e^{x}}$$`,r`Add|$$\dfrac{${a}}{e^{x}+${a}}+\dfrac{e^{x}}{e^{x}+${a}}=1$$`,r`Interpret|The point $I\left(${ln(a)}\,;\,\dfrac{1}{2}\right)$ is a center of symmetry of $(C)$.`]}],ok:()=>Math.abs(f(2*l(a)-.3)+f(.3)-1)<1e-9}},
+()=>{const a=P([1,2,3,4]),b=P([2,3,4,5]),A=a===1?'':a;return{o:1,i:r`Consider the function $f$ defined by $$f(x)=\dfrac{${A}e^{x}-${A}e^{-x}}{e^{x}+e^{-x}}$$ and denote by $(C)$ its representative curve.`,p:[
+ {w:1,q:r`Justify that $f$ is defined on $${RR}$ and show that $f$ is odd.`,s:[r`Domain|$e^{x}>0$ and $e^{-x}>0$, so $e^{x}+e^{-x}>0$: the denominator is never $0$ and $D_f=${RR}$.`,r`Parity|$$f(-x)=\dfrac{${A}e^{-x}-${A}e^{x}}{e^{-x}+e^{x}}=-f(x)$$ so $f$ is odd and the origin $O$ is a center of symmetry of $(C)$.`]},
+ {w:2,q:r`Verify that $f(x)=${a}-\dfrac{${2*a}}{e^{2x}+1}$.`,s:[r`Multiply by $e^{x}$|$$f(x)=\dfrac{${A}e^{2x}-${a}}{e^{2x}+1}$$`,r`Separate|$$f(x)=\dfrac{${A}(e^{2x}+1)-${2*a}}{e^{2x}+1}=${a}-\dfrac{${2*a}}{e^{2x}+1}$$`]},
+ {w:1,q:r`Calculate the exact value of $f(${ln(b)})$.`,s:[r`Substitute|$e^{2${ln(b)}}=${b}^{2}=${b*b}$.`,r`Calculate|$$f(${ln(b)})=${a}-\dfrac{${2*a}}{${b*b}+1}=${fr(a*(b*b-1),b*b+1)}$$`]}]}}]
+};
+T[1]={
+E:[
+()=>{const a=R(2,7),c=R(-3,1),b=R(-6,6),d=R(-6,6);if(!b||!d||b===d||!c)return null;return{q:r`Solve in $${RR}$ the equation $$e^{${L(a,b)}}=e^{${L(c,d)}}$$`,a:SET(fr(d-b,a-c)),w:[SET(fr(b-d,a-c)),SET(fr(d+b,a+c||1)),SET(fr(d+b,a-c))],z:x=>a*x+b-c*x-d,
+ h:[r`$e^{A}=e^{B}$ gives $A=B$.`],s:[r`Equal exponentials|$e^{A}=e^{B}$ gives $A=B$: $${L(a,b)}=${L(c,d)}$`,r`Solve|$${cf(a-c,'x')}=${d-b}$, so $x=${fr(d-b,a-c)}$`,r`Conclude|$$S=${SET(fr(d-b,a-c))}$$`]}},
+()=>{const a=R(2,5),b=NZ(-5,5),k=P([2,3,5,6,7]);return{q:r`Solve in $${RR}$ the equation $$e^{${L(a,b)}}=${k}$$`,a:SET(r`\dfrac{${ln(k)}${sg(-b)}}{${a}}`),w:[SET(r`\dfrac{${ln(k)}${sg(b)}}{${a}}`),SET(r`\dfrac{${k}${sg(-b)}}{${a}}`),SET(r`${ln(k)}${sg(-b)}`)],z:x=>e(a*x+b)-k,
+ h:['Take the natural logarithm of both sides.'],s:[r`Logarithm|$${k}>0$, so $${L(a,b)}=${ln(k)}$`,r`Solve|$$x=\dfrac{${ln(k)}${sg(-b)}}{${a}}$$`,r`Conclude|$$S=${SET(r`\dfrac{${ln(k)}${sg(-b)}}{${a}}`)}$$`]}},
+()=>{const p=R(-4,3),q=R(p+1,5);if(p+q===0||!p||!q)return null;return{q:r`Solve in $${RR}$ the equation $$e^{${Q(1,-p-q,p*q)}}=1$$`,a:SET(p,q),w:[SET(-q,-p),SET(-p,q),r`\varnothing`],z:x=>(x-p)*(x-q),
+ h:['$1=e^{0}$.'],s:[r`Write 1 as an exponential|$1=e^{0}$, so $${Q(1,-p-q,p*q)}=0$`,r`Factor|$$${`(${L(1,-p)})(${L(1,-q)})`}=0$$`,r`Conclude|$$S=${SET(p,q)}$$`]}},
+()=>{const k=R(2,6),m=R(1,12);if(m%k===0&&m===k||gcd(k,m)===k&&m===k)return null;return{q:r`Solve in $${RR}$ the equation $$${kE(k,'x')}-${m}=0$$`,a:SET(lnf(m,k)),w:[SET(fr(m,k)),SET(lnf(k,m)),SET(r`\ln ${m+k}`)],z:x=>k*e(x)-m,
+ h:[r`Isolate $e^{x}$ first.`],s:[r`Isolate|$e^{x}=${fr(m,k)}$`,r`Logarithm|$${fr(m,k)}>0$, so $x=${lnf(m,k)}$`,r`Conclude|$$S=${SET(lnf(m,k))}$$`]}},
+()=>{const k=R(2,9),a=R(1,4);return{q:r`Solve in $${RR}$ the equation $$${kE(a,'x')}+${k}=0$$`,a:r`\varnothing`,w:[SET(lnf(k,a)),SET('-'+lnf(k,a)),SET(fr(-k,a))],z:()=>1,
+ h:[r`What is the sign of $e^{x}$?`],s:[r`Isolate|$e^{x}=${fr(-k,a)}<0$`,r`Sign|$e^{x}>0$ for all real numbers $x$, so this is impossible.`,r`Conclude|$$S=\varnothing$$`]}}],
+M:[
+()=>{const p=R(1,5),q=R(p+1,8);return{q:r`Solve in $${RR}$ the equation $$e^{2x}-${p+q}e^{x}+${p*q}=0$$`,a:SET(ln(p),ln(q)),w:[SET(p,q),SET(ln(p+q),ln(p*q)),SET('-'+ln(q),p===1?'1':'-'+ln(p))],z:x=>(e(x)-p)*(e(x)-q),
+ h:[r`Let $X=e^{x}$ with $X>0$.`],s:[r`Change of variable|Let $X=e^{x}$, $X>0$. Since $e^{2x}=X^{2}$: $$X^{2}-${p+q}X+${p*q}=0$$`,r`Solve in $X$|$(X-${p})(X-${q})=0$, so $X=${p}$ or $X=${q}$. Both are positive: accepted.`,r`Return to $x$|$e^{x}=${p}$ gives $x=${ln(p)}$ and $e^{x}=${q}$ gives $x=${ln(q)}$.`,r`Conclude|$$S=${SET(ln(p),ln(q))}$$`]}},
+()=>{const p=R(2,7),q=R(1,6);if(p===q)return null;return{q:r`Solve in $${RR}$ the equation $$e^{2x}${pm(q-p,'e^{x}')}-${p*q}=0$$`,a:SET(ln(p)),w:[SET(ln(p),r`\ln(-${q})`),SET(ln(q)),SET(-q,p)],z:x=>e(x)-p,
+ h:[r`Let $X=e^{x}$. Can $X$ be negative?`],s:[r`Change of variable|Let $X=e^{x}$, $X>0$: $$X^{2}${pm(q-p,'X')}-${p*q}=0$$`,r`Solve in $X$|$(X-${p})(X+${q})=0$, so $X=${p}$ or $X=-${q}$. The value $-${q}$ is rejected because $X>0$.`,r`Conclude|$e^{x}=${p}$, so $$S=${SET(ln(p))}$$`]}},
+()=>{const p=R(1,4),q=R(p+1,7);return{q:r`Solve in $${RR}$ the equation $$e^{x}+${p*q}e^{-x}=${p+q}$$`,a:SET(ln(p),ln(q)),w:[SET(p,q),SET(ln(p*q)),SET(ln(p+q))],z:x=>e(x)+p*q*e(-x)-p-q,
+ h:[r`Multiply both sides by $e^{x}$.`],s:[r`Multiply by $e^{x}$|$e^{x}>0$, so $$e^{2x}+${p*q}=${p+q}e^{x}$$`,r`Change of variable|With $X=e^{x}>0$: $X^{2}-${p+q}X+${p*q}=0$, so $X=${p}$ or $X=${q}$.`,r`Conclude|$$S=${SET(ln(p),ln(q))}$$`]}},
+()=>{const k=R(2,5),t=R(2,6),a=t*(k-1);return{q:r`Solve the equation $$\ln\left(${k}e^{x}-${a}\right)=x$$`,a:SET(ln(t)),w:[SET(ln(a)),SET(t),SET(lnf(a,k))],z:x=>x>l(a/k)?k*e(x)-a-e(x):1,
+ h:[r`$\ln A=B$ gives $A=e^{B}$. Check the condition $A>0$.`],s:[r`Condition|$${k}e^{x}-${a}>0$.`,r`Exponential of both sides|$${k}e^{x}-${a}=e^{x}$, so $${cf(k-1,'e^{x}')}=${a}$ and $e^{x}=${t}$.`,r`Check|$${k}\times ${t}-${a}=${t}>0$: accepted.`,r`Conclude|$$S=${SET(ln(t))}$$`]}},
+()=>{const a=NZ(-4,5),b=R(2,3),c=R(2,9);return{q:r`Solve in $${RR}$ the equation $$(${L(1,-a)})\left(e^{${b}x}-${c}\right)=0$$`,a:SET(a,r`\dfrac{${ln(c)}}{${b}}`),w:[SET(a),SET(-a,r`\dfrac{${ln(c)}}{${b}}`),SET(a,ln(c))],z:x=>(x-a)*(e(b*x)-c),
+ h:['A product is zero if and only if one of its factors is zero.'],s:[r`First factor|$${L(1,-a)}=0$ gives $x=${a}$`,r`Second factor|$e^{${b}x}=${c}$ gives $${b}x=${ln(c)}$, so $x=\dfrac{${ln(c)}}{${b}}$`,r`Conclude|$$S=${SET(a,r`\dfrac{${ln(c)}}{${b}}`)}$$`]}}],
+H:[
+()=>{const p=R(2,6),q=R(p+1,9);return{q:r`Solve in $${RR}\times${RR}$ the system $$\begin{cases}e^{x}+e^{y}=${p+q}\\ e^{x+y}=${p*q}\end{cases}$$`,a:SET(r`(${ln(p)},${ln(q)})`,r`(${ln(q)},${ln(p)})`),w:[SET(r`(${p},${q})`,r`(${q},${p})`),SET(r`(${ln(p)},${ln(q)})`),SET(r`(\ln ${p+q},\ln ${p*q})`)],
+ h:[r`Let $X=e^{x}$ and $Y=e^{y}$. You know their sum and their product.`],s:[r`Change of variables|With $X=e^{x}>0$ and $Y=e^{y}>0$: $X+Y=${p+q}$ and $XY=${p*q}$.`,r`Sum and product|$X$ and $Y$ are the roots of $t^{2}-${p+q}t+${p*q}=0$, that is $t=${p}$ or $t=${q}$.`,r`Conclude|$$S=${SET(r`(${ln(p)},${ln(q)})`,r`(${ln(q)},${ln(p)})`)}$$`]}},
+()=>{const a=R(2,7);return{q:r`Determine the real numbers $m$ for which the equation $$e^{2x}-${2*a}e^{x}+m=0$$ has two distinct real roots.`,a:IV(0,a*a),w:[IV(MIN,a*a),IV(0,2*a),IV(0,a*a,'cc')],p:m=>a*a-m>0&&m>0,
+ h:[r`With $X=e^{x}$, you need two distinct positive values of $X$.`],s:[r`Change of variable|With $X=e^{x}>0$: $X^{2}-${2*a}X+m=0$ must have two distinct strictly positive roots.`,r`Discriminant|$\Delta'=${a*a}-m>0$, so $m<${a*a}$.`,r`Positive roots|The sum is $${2*a}>0$. The product must satisfy $m>0$.`,r`Conclude|$$m\in${IV(0,a*a)}$$`]}},
+()=>{const p=R(2,8);return{q:r`Solve in $${RR}$ the equation $$e^{3x}-${p+1}e^{2x}+${p}e^{x}=0$$`,a:SET(0,ln(p)),w:[SET(1,p),SET(ln(p)),SET(0,1,ln(p))],z:x=>(e(x)-1)*(e(x)-p),
+ h:[r`Factor $e^{x}$, which is never zero.`],s:[r`Factor|$$e^{x}\left(e^{2x}-${p+1}e^{x}+${p}\right)=0$$ and $e^{x}\neq 0$.`,r`Change of variable|$X=e^{x}$: $X^{2}-${p+1}X+${p}=0$, so $X=1$ or $X=${p}$.`,r`Conclude|$x=\ln 1=0$ or $x=${ln(p)}$: $$S=${SET(0,ln(p))}$$`]}},
+()=>{const p=R(2,5),q=R(2,5);return{q:r`Solve in $${RR}$ the equation $$\dfrac{e^{x}+${p*q+p-1}}{e^{x}+${p-1}}=${q}$$`,...(()=>{const n=(p*q+p-1)-q*(p-1),d=q-1;return{a:SET(lnf(n,d)),w:[SET(fr(n,d)),SET(lnf(d,n)),SET(r`\ln ${n+d+1}`)],z:x=>(e(x)+p*q+p-1)/(e(x)+p-1)-q,h:[r`The denominator is always positive: multiply both sides by it.`],s:[r`Remove the fraction|$e^{x}+${p-1}>0$, so $$e^{x}+${p*q+p-1}=${q}e^{x}+${q*(p-1)}$$`,r`Isolate|$${cf(d,'e^{x}')}=${n}$, so $e^{x}=${fr(n,d)}$`,r`Conclude|$$S=${SET(lnf(n,d))}$$`]}})()}}],
+O:[
+()=>{const p=R(2,4),q=R(1,3),B=q-p-1,C=p-q-p*q,Dd=p*q,po=(X)=>r`${X}^{3}${pm(B,X+'^{2}')}${pm(C,X)}+${Dd}`,ed=B||C?1:0;if(!B||!C||p===q)return null;return{o:1,i:r`Consider the polynomial $$P(X)=${po('X')}$$`,ok:()=>[1,p,-q].every(X=>X**3+B*X*X+C*X+Dd===0),p:[
+ {w:1,q:r`Calculate $P(1)$ and verify that $P(X)=(X-1)(X^{2}${pm(q-p,'X')}-${p*q})$.`,s:[r`Value|$P(1)=1${sg(B)}${sg(C)}+${Dd}=0$, so $X-1$ is a factor.`,r`Verify|Expanding $(X-1)(X^{2}${pm(q-p,'X')}-${p*q})$ gives $${po('X')}=P(X)$.`]},
+ {w:1,q:r`Solve in $${RR}$ the equation $P(X)=0$.`,s:[r`Second factor|$X^{2}${pm(q-p,'X')}-${p*q}=(X-${p})(X+${q})$`,r`Conclude|$$S=${SET(-q,1,p)}$$`]},
+ {w:1,q:r`Deduce the solutions of the equation $e^{3x}${pm(B,'e^{2x}')}${pm(C,'e^{x}')}+${Dd}=0$.`,s:[r`Change of variable|With $X=e^{x}>0$ the equation is $P(X)=0$. The value $X=-${q}$ is rejected.`,r`Conclude|$e^{x}=1$ or $e^{x}=${p}$: $$S=${SET(0,ln(p))}$$`]},
+ {w:1,q:r`Deduce the solutions of the equation $(\ln x)^{3}${pm(B,r`(\ln x)^{2}`)}${pm(C,r`\ln x`)}+${Dd}=0$.`,s:[r`Change of variable|With $X=\ln x$ and $x>0$: $\ln x=-${q}$, $\ln x=1$ or $\ln x=${p}$. All are accepted.`,r`Conclude|$$S=${SET(Ex(-q),'e',Ex(p))}$$`]}]}},
+()=>{const p=R(2,4),q=R(p+1,6);return{o:1,i:r`Consider the function $f$ defined on $${RR}$ by $$f(x)=e^{2x}-${p+q}e^{x}+${p*q}$$ and denote by $(C)$ its representative curve.`,p:[
+ {w:2,q:r`Find the coordinates of the points of intersection of $(C)$ with the coordinate axes.`,s:[r`With the $y$-axis|$f(0)=1-${p+q}+${p*q}=${1-p-q+p*q}$: the point $(0\,;\,${1-p-q+p*q})$.`,r`With the $x$-axis|$f(x)=0$: with $X=e^{x}>0$, $(X-${p})(X-${q})=0$, so $x=${ln(p)}$ or $x=${ln(q)}$.`,r`Conclude|The points $(${ln(p)}\,;\,0)$ and $(${ln(q)}\,;\,0)$.`]},
+ {w:1,q:r`Solve the equation $f(x)=${p*q}$.`,s:[r`Simplify|$e^{2x}-${p+q}e^{x}=0$, so $e^{x}(e^{x}-${p+q})=0$.`,r`Conclude|$e^{x}\neq 0$, so $e^{x}=${p+q}$ and $$S=${SET(ln(p+q))}$$`]},
+ {w:1,q:r`Solve the equation $f(x)=f(0)$.`,s:[r`Write|$e^{2x}-${p+q}e^{x}+${p+q-1}=0$. $X=1$ is a root, the other is $X=${p+q-1}$.`,r`Conclude|$$S=${SET(0,ln(p+q-1))}$$`]}]}}]
+};
+T[2]={
+E:[
+()=>{const a=NZ(-4,5),b=NZ(-7,7),x=fr(-b,a),g=a>0;return{q:r`Solve in $${RR}$ the inequality $$e^{${L(a,b)}}>1$$`,a:g?IV(x,INF):IV(MIN,x),w:[g?IV(MIN,x):IV(x,INF),IV(0,INF),IV(MIN,fr(b,a)+(b===0?'1':''))],p:t=>a*t+b>0,
+ h:[r`$1=e^{0}$ and $\exp$ is strictly increasing.`],s:[r`Write 1 as an exponential|$e^{${L(a,b)}}>e^{0}$`,r`Compare the exponents|$\exp$ is strictly increasing, so $${L(a,b)}>0$, that is $${cf(a,'x')}>${-b}$.`,r`Conclude|${a<0?'We divide by a negative number, so the direction changes. ':''}$$S=${g?IV(x,INF):IV(MIN,x)}$$`]}},
+()=>{const k=R(2,9),t=P([1,0]);return{q:r`Solve in $${RR}$ the inequality $$e^{x}${t?r`\leq`:r`\geq`} ${k}$$`,a:t?IV(MIN,ln(k),'oc'):IV(ln(k),INF,'co'),w:[t?IV(0,ln(k),'oc'):IV(MIN,ln(k),'oc'),t?IV(MIN,k,'oc'):IV(k,INF,'co'),t?IV(ln(k),INF,'co'):IV(0,INF,'co')],p:x=>t?e(x)<=k:e(x)>=k,
+ h:[r`$${k}=e^{${ln(k)}}$.`],s:[r`Write as exponentials|$e^{x}${t?r`\leq`:r`\geq`} e^{${ln(k)}}$`,r`Compare|$\exp$ is strictly increasing, so $x${t?r`\leq`:r`\geq`} ${ln(k)}$.`,r`Conclude|$$S=${t?IV(MIN,ln(k),'oc'):IV(ln(k),INF,'co')}$$`]}},
+()=>{const a=R(1,5),c=R(-3,5),b=R(-6,6),d=R(-6,6),k=a-c;if(!k||!c||b===d||!b||!d)return null;const x=fr(d-b,k);return{q:r`Solve in $${RR}$ the inequality $$e^{${L(a,b)}}<e^{${L(c,d)}}$$`,a:k>0?IV(MIN,x):IV(x,INF),w:[k>0?IV(x,INF):IV(MIN,x),k>0?IV(MIN,fr(b-d,k)):IV(fr(b-d,k),INF),k>0?IV(MIN,x,'oc'):IV(x,INF,'co')],p:t=>k*t<d-b,
+ h:[r`$e^{A}<e^{B}$ gives $A<B$.`],s:[r`Compare the exponents|$\exp$ is strictly increasing: $${L(a,b)}<${L(c,d)}$`,r`Solve|$${cf(k,'x')}<${d-b}$, so $x${k>0?'<':'>'}${x}$${k<0?' (division by a negative number)':''}.`,r`Conclude|$$S=${k>0?IV(MIN,x):IV(x,INF)}$$`]}},
+()=>{const a=R(1,6),b=R(1,9);return{q:r`Solve in $${RR}$ the inequality $$${kE(a,'x')}+${b}>0$$`,a:RR,w:[r`\varnothing`,IV('-'+lnf(b,a),INF),IV(0,INF)],p:()=>true,h:[r`What is the sign of $e^{x}$?`],s:[r`Sign|$e^{x}>0$ for all real numbers $x$, so $${kE(a,'x')}>0$.`,r`Add a positive number|$${kE(a,'x')}+${b}>${b}>0$: always true.`,r`Conclude|$$S=${RR}$$`]}},
+()=>{const k=R(2,8);return{q:r`Solve in $${RR}$ the inequality $$${k}-e^{x}>0$$`,a:IV(MIN,ln(k)),w:[IV(ln(k),INF),IV(MIN,k),IV(0,ln(k))],p:x=>e(x)<k,h:[r`Isolate $e^{x}$.`],s:[r`Isolate|$e^{x}<${k}$`,r`Logarithm|$\ln$ is strictly increasing, so $x<${ln(k)}$.`,r`Conclude|$$S=${IV(MIN,ln(k))}$$`]}}],
+M:[
+()=>{const p=R(1,5),q=R(p+1,8),t=P([1,0]);return{q:r`Solve in $${RR}$ the inequality $$e^{2x}-${p+q}e^{x}+${p*q}${t?'<':'>'}0$$`,a:t?IV(ln(p),ln(q)):IV(MIN,ln(p))+r`\cup`+IV(ln(q),INF),w:[t?IV(p,q):IV(MIN,p)+r`\cup`+IV(q,INF),t?IV(MIN,ln(p))+r`\cup`+IV(ln(q),INF):IV(ln(p),ln(q)),IV(t?MIN:ln(q),t?ln(q):INF)],p:x=>((e(x)-p)*(e(x)-q)<0)===!!t,
+ h:[r`Let $X=e^{x}$ and use the sign of a quadratic trinomial.`],s:[r`Change of variable|With $X=e^{x}>0$: $X^{2}-${p+q}X+${p*q}=(X-${p})(X-${q})$.`,r`Sign of the trinomial|It is ${t?`strictly negative between the roots: $${p}<X<${q}$`:`strictly positive outside the roots: $X<${p}$ or $X>${q}$`}.`,r`Return to $x$|${t?`$${p}<e^{x}<${q}$ gives $${ln(p)}<x<${ln(q)}$`:`$x<${ln(p)}$ or $x>${ln(q)}$`}.`,r`Conclude|$$S=${t?IV(ln(p),ln(q)):IV(MIN,ln(p))+r`\cup`+IV(ln(q),INF)}$$`]}},
+()=>{const p=R(2,7),q=R(1,6);if(p===q)return null;return{q:r`Solve in $${RR}$ the inequality $$e^{2x}${pm(q-p,'e^{x}')}-${p*q}\geq 0$$`,a:IV(ln(p),INF,'co'),w:[IV(-q,ln(p),'cc'),IV(MIN,-q,'oc')+r`\cup`+IV(p,INF,'co'),IV(MIN,ln(p),'oc')],p:x=>e(x)>=p,
+ h:[r`Factor with $X=e^{x}$. One factor is always positive.`],s:[r`Factor|$$(e^{x}-${p})(e^{x}+${q})\geq 0$$`,r`Positive factor|$e^{x}+${q}>0$ for all $x$, so the sign is that of $e^{x}-${p}$.`,r`Conclude|$e^{x}\geq ${p}$: $$S=${IV(ln(p),INF,'co')}$$`]}},
+()=>{const a=NZ(-3,4),k=R(2,9),A=l(k);if(Math.abs(a-A)<.1)return null;const lo=a<A?''+a:ln(k),hi=a<A?ln(k):''+a;return{q:r`Solve in $${RR}$ the inequality $$(${L(1,-a)})\left(e^{x}-${k}\right)<0$$`,a:IV(lo,hi),w:[IV(MIN,lo)+r`\cup`+IV(hi,INF),IV(MIN,lo),IV(hi,INF)],p:x=>(x-a)*(e(x)-k)<0,
+ h:['Make a table of signs.',r`Compare $${a}$ and $${ln(k)}\approx ${A.toFixed(2)}$.`],s:[r`Zeros|$${L(1,-a)}=0$ gives $x=${a}$; $e^{x}-${k}=0$ gives $x=${ln(k)}\approx ${A.toFixed(2)}$.`,r`Order|$${lo}<${hi}$.`,r`Signs|Each factor is negative before its zero and positive after it. The product is negative between the two zeros.`,r`Conclude|$$S=${IV(lo,hi)}$$`]}},
+()=>{const p=R(-4,2),q=R(p+1,5);if(!p||!q||p+q===0)return null;return{q:r`Solve in $${RR}$ the inequality $$e^{${Q(1,-p-q,p*q)}}\leq 1$$`,a:IV(p,q,'cc'),w:[IV(MIN,p,'oc')+r`\cup`+IV(q,INF,'co'),IV(-q,-p,'cc'),IV(MIN,q,'oc')],p:x=>(x-p)*(x-q)<=0,
+ h:['$1=e^{0}$.'],s:[r`Compare the exponents|$${Q(1,-p-q,p*q)}\leq 0$`,r`Roots|$x=${p}$ and $x=${q}$. The trinomial is negative between its roots.`,r`Conclude|$$S=${IV(p,q,'cc')}$$`]}},
+()=>{const p=R(-3,2),q=R(p+1,5),k=P([1,2,3]);if(!p||!q||p+q===0)return null;return{q:r`Solve in $${RR}$ the inequality $$(${Q(1,-p-q,p*q)})e^{${cf(-k,'x')}}>0$$`,a:IV(MIN,p)+r`\cup`+IV(q,INF),w:[IV(p,q),IV(MIN,-q)+r`\cup`+IV(-p,INF),IV(q,INF)],p:x=>(x-p)*(x-q)>0,
+ h:[r`$e^{${cf(-k,'x')}}$ is always strictly positive.`],s:[r`Positive factor|$e^{${cf(-k,'x')}}>0$, so the sign is that of $${Q(1,-p-q,p*q)}$.`,r`Trinomial|Its roots are $${p}$ and $${q}$. It is positive outside the roots.`,r`Conclude|$$S=${IV(MIN,p)}\cup${IV(q,INF)}$$`]}}],
+H:[
+()=>{const p=R(1,5),q=R(p+1,8);return{q:r`Solve the inequality $$\dfrac{e^{x}-${p}}{e^{x}-${q}}\leq 0$$`,a:IV(ln(p),ln(q),'co'),w:[IV(ln(p),ln(q),'cc'),IV(p,q,'co'),IV(MIN,ln(p),'oc')+r`\cup`+IV(ln(q),INF)],p:x=>(e(x)-p)/(e(x)-q)<=0,
+ h:['Make a table of signs. The denominator cannot be zero.'],s:[r`Condition|$e^{x}\neq ${q}$, so $x\neq ${ln(q)}$.`,r`Signs|The numerator is zero at $${ln(p)}$ and the denominator at $${ln(q)}$; each is negative before and positive after.`,r`Quotient|It is negative or zero for $${ln(p)}\leq x<${ln(q)}$.`,r`Conclude|$$S=${IV(ln(p),ln(q),'co')}$$`]}},
+()=>{const p=R(1,4),q=R(p+1,7);return{q:r`Determine the domain of definition of $$f(x)=\ln\left(e^{2x}-${p+q}e^{x}+${p*q}\right)$$`,a:IV(MIN,ln(p))+r`\cup`+IV(ln(q),INF),w:[IV(ln(p),ln(q)),IV(MIN,p)+r`\cup`+IV(q,INF),IV(ln(q),INF)],p:x=>(e(x)-p)*(e(x)-q)>0,
+ h:[r`The expression inside $\ln$ must be strictly positive.`],s:[r`Condition|$$e^{2x}-${p+q}e^{x}+${p*q}>0$$`,r`Factor|$(e^{x}-${p})(e^{x}-${q})>0$, so $e^{x}<${p}$ or $e^{x}>${q}$.`,r`Conclude|$$D_f=${IV(MIN,ln(p))}\cup${IV(ln(q),INF)}$$`]}},
+()=>{const p=R(1,4),q=R(p+1,7);return{q:r`Solve in $${RR}$ the inequality $$e^{x}+${p*q}e^{-x}<${p+q}$$`,a:IV(ln(p),ln(q)),w:[IV(MIN,ln(p))+r`\cup`+IV(ln(q),INF),IV(p,q),IV(MIN,ln(q))],p:x=>e(x)+p*q*e(-x)<p+q,
+ h:[r`Multiply by $e^{x}>0$: the direction does not change.`],s:[r`Multiply by $e^{x}$|$e^{x}>0$, so $e^{2x}-${p+q}e^{x}+${p*q}<0$.`,r`Factor|$(e^{x}-${p})(e^{x}-${q})<0$, so $${p}<e^{x}<${q}$.`,r`Conclude|$$S=${IV(ln(p),ln(q))}$$`]}},
+()=>{const a=R(1,8);return{q:r`Solve the inequality $$\dfrac{1}{e^{x}-${a}}>1$$`,a:IV(ln(a),ln(a+1)),w:[IV(MIN,ln(a+1)),IV(ln(a+1),INF),IV(a,a+1)],p:x=>1/(e(x)-a)>1,
+ h:[r`Do not multiply by $e^{x}-${a}$ before knowing its sign. Bring everything to one side.`],s:[r`One side|$$\dfrac{1}{e^{x}-${a}}-1=\dfrac{${a+1}-e^{x}}{e^{x}-${a}}>0$$`,r`Signs|The numerator is positive for $x<${ln(a+1)}$ and the denominator is positive for $x>${ln(a)}$.`,r`Conclude|$$S=${IV(ln(a),ln(a+1))}$$`]}}],
+O:[
+()=>{const a=P([2,4,6]),b=R(1,6),m=a-a*l(a)+b;if(m<.1||b===a*l(a))return null;const h=a/2,mt=r`${a+b}-${a}\ln ${a}`;return{o:1,i:r`<b>Part A.</b> Let $g$ be the function defined on $${RR}$ by $g(x)=e^{x}-${a}x+${b}$.<br><b>Part B.</b> Let $f$ be the function defined on $${RR}$ by $f(x)=e^{x}-${cf(h,'x^{2}')}+${cf(b,'x')}$.`,ok:()=>Math.abs(D(x=>e(x)-h*x*x+b*x,.7)-(e(.7)-a*.7+b))<1e-6,p:[
+ {w:2,q:r`Part A. Calculate $g'(x)$ and set up the table of variations of $g$ (limits are not required).`,s:[r`Derivative|$g'(x)=e^{x}-${a}$, zero for $x=${ln(a)}$, positive for $x>${ln(a)}$.`,r`Minimum|$$g(${ln(a)})=${a}-${a}\ln ${a}+${b}=${mt}$$`,{b:'Table of variations|',h:()=>vt([MIN,ln(a),INF],['-','+'],['0'],[['','t'],[mt,'b'],['','t']],'g')}]},
+ {w:1,q:r`Part A. Deduce that $g(x)>0$ for all real numbers $x$.`,s:[r`Sign of the minimum|$${mt}\approx ${m.toFixed(2)}>0$.`,r`Conclude|The minimum of $g$ is strictly positive, so $g(x)>0$ for all real numbers $x$.`]},
+ {w:1,q:r`Part B. Verify that $f'(x)=g(x)$ and deduce the sense of variation of $f$.`,s:[r`Derivative|$$f'(x)=e^{x}-${a}x+${b}=g(x)$$`,r`Conclude|$g(x)>0$, so $f$ is strictly increasing on $${RR}$.`]}]}},
+()=>{const p=R(1,4),q=R(p+1,7);return{o:1,i:r`Consider the function $f$ defined on $${RR}$ by $$f(x)=e^{2x}-${p+q}e^{x}+${p*q}$$ and denote by $(C)$ its representative curve.`,p:[
+ {w:1,q:r`Verify that $f(x)=(e^{x}-${p})(e^{x}-${q})$.`,s:[r`Expand|$$(e^{x}-${p})(e^{x}-${q})=e^{2x}-${q===1?'':q}e^{x}-${p===1?'':p}e^{x}+${p*q}=f(x)$$`]},
+ {w:2,q:r`Study the sign of $f(x)$ and deduce the relative positions of $(C)$ and the $x$-axis.`,s:[r`Zeros|$e^{x}=${p}$ gives $x=${ln(p)}$ and $e^{x}=${q}$ gives $x=${ln(q)}$.`,r`Sign|$f(x)<0$ on $${IV(ln(p),ln(q))}$ and $f(x)>0$ on $${IV(MIN,ln(p))}\cup${IV(ln(q),INF)}$.`,r`Position|$(C)$ is below the $x$-axis on $${IV(ln(p),ln(q))}$, above it on the two other intervals, and cuts it at $x=${ln(p)}$ and $x=${ln(q)}$.`]},
+ {w:1,q:r`Solve the inequality $f(x)\geq ${p*q}$.`,s:[r`Simplify|$e^{2x}-${p+q}e^{x}\geq 0$, so $e^{x}(e^{x}-${p+q})\geq 0$.`,r`Conclude|$e^{x}>0$, so $e^{x}\geq ${p+q}$: $$S=${IV(ln(p+q),INF,'co')}$$`]}]}}]
+};
+T[3]={
+E:[
+()=>{const a=NZ(-5,6),b=NZ(-7,7);return{q:r`Determine $$${lim(MIN,r`\left(${kE(a,'x')}${sg(b)}\right)`)}$$`,a:''+b,w:[''+(a+b)+(a===0?'0':''),INF,MIN],n:()=>b,h:[r`$${lim(MIN,'e^{x}')}=0$.`],s:[r`Reference limit|$${lim(MIN,'e^{x}')}=0$, so $${lim(MIN,r`\left(${kE(a,'x')}\right)`)}=0$.`,r`Conclude|$$${lim(MIN,r`\left(${kE(a,'x')}${sg(b)}\right)`)}=0${sg(b)}=${b}$$`]}},
+()=>{const a=NZ(-4,5),b=NZ(-6,6);return{q:r`Determine $$${lim(INF,r`(${L(a,b)})e^{-x}`)}$$`,a:'0',w:[''+a,a>0?INF:MIN,''+b],n:()=>0,h:[r`Write $e^{-x}=\dfrac{1}{e^{x}}$ and use $${lim(INF,r`\dfrac{x}{e^{x}}`)}=0$.`],s:[r`Indeterminate form|$\infty\times 0$. Write $$(${L(a,b)})e^{-x}=${cf(a,r`\dfrac{x}{e^{x}}`)}${sg(b)}\cdot\dfrac{1}{e^{x}}$$`,r`Reference limits|$${lim(INF,r`\dfrac{x}{e^{x}}`)}=0$ and $${lim(INF,r`\dfrac{1}{e^{x}}`)}=0$.`,r`Conclude|The limit is $0$.`]}},
+()=>{const a=NZ(-5,7),b=R(1,6);if(a===b||a===1&&b===1||Math.abs(a)===b)return null;return{q:r`Determine $$${lim(0,r`\dfrac{e^{${cf(a,'x')}}-1}{${cf(b,'x')}}`)}$$`,a:fr(a,b),w:[fr(1,b)+(a===1?'e':''),fr(b,a),'0'],n:()=>a/b,h:[r`$${lim(0,r`\dfrac{e^{x}-1}{x}`).replace('x\\to 0','x\\to 0')}=1$.`],s:[r`Indeterminate form|$\dfrac{0}{0}$. Use $\lim\limits_{u\to 0}\dfrac{e^{u}-1}{u}=1$ with $u=${cf(a,'x')}$.`,r`Transform|$$\dfrac{e^{${cf(a,'x')}}-1}{${cf(b,'x')}}=\dfrac{e^{${cf(a,'x')}}-1}{${cf(a,'x')}}\times ${fr(a,b)}$$`,r`Conclude|The limit is $1\times ${a<0?`\\left(${fr(a,b)}\\right)`:fr(a,b)}=${fr(a,b)}$.`]}},
+()=>{const n=P([1,2,3]),c=NZ(-6,7),k=P([1,2,3]),X=n===1?'x':`x^{${n}}`;return{q:r`Determine $$${lim(MIN,r`\left(${cf(k,X)}e^{x}${sg(c)}\right)`)}$$`,a:''+c,w:[n%2?MIN:INF,'0',''+(c+k)],n:()=>c,h:[r`At $-\infty$, the exponential wins: $${lim(MIN,'x^{n}e^{x}')}=0$.`],s:[r`Reference limit|$${lim(MIN,X+'e^{x}')}=0$.`,r`Conclude|The limit is $0${sg(c)}=${c}$.`]}},
+()=>{const a=R(2,6),b=NZ(-6,6),t=P([1,0]);return{q:r`Determine $$${lim(t?INF:MIN,r`\left(e^{${a}x}+${L(1,b)}\right)`)}$$`,a:t?INF:MIN,w:[t?MIN:INF,''+b,'0'],h:['Find the limit of each term, then add.'],s:[r`Exponential term|$e^{${a}x}\to ${t?INF:0}$`,r`Linear term|$${L(1,b)}\to ${t?INF:MIN}$`,r`Conclude|There is no indeterminate form: the limit is $${t?INF:MIN}$.`]}}],
+M:[
+()=>{const a=NZ(-5,6),b=NZ(-6,6),c=R(2,5),d=R(1,6),t=P([1,0]);if(fr(a,c)===fr(b,d))return null;return{q:r`Determine $$${lim(t?INF:MIN,r`\dfrac{${kE(a,'x')}${sg(b)}}{${c}e^{x}+${d}}`)}$$`,a:t?fr(a,c):fr(b,d),w:[t?fr(b,d):fr(a,c),t?INF:'0',fr(a+b,c+d)],n:()=>t?a/c:b/d,h:[t?r`Factor $e^{x}$ in the numerator and the denominator.`:r`$e^{x}\to 0$ at $-\infty$.`],s:t?[r`Factor|$$\dfrac{e^{x}(${a}${pm(b,'e^{-x}')})}{e^{x}(${c}${pm(d,'e^{-x}')})}=\dfrac{${a}${pm(b,'e^{-x}')}}{${c}${pm(d,'e^{-x}')}}$$`,r`Conclude|$e^{-x}\to 0$, so the limit is $${fr(a,c)}$.`]:[r`Limit of the exponential|$e^{x}\to 0$ at $-\infty$.`,r`Conclude|The limit is $\dfrac{0${sg(b)}}{0+${d}}=${fr(b,d)}$.`]}},
+()=>{const a=R(1,6),b=R(1,9),n=P([1,2,3]),X=n===1?'x':`x^{${n}}`;return{q:r`Determine $$${lim(INF,r`\left(e^{x}-${cf(a,X)}+${b}\right)`)}$$`,a:INF,w:[MIN,''+b,''+-a],h:[r`Form $\infty-\infty$: factor out $e^{x}$.`],s:[r`Factor|$$e^{x}\left(1-${cf(a,r`\dfrac{${X}}{e^{x}}`)}+\dfrac{${b}}{e^{x}}\right)$$`,r`Reference limits|$${lim(INF,r`\dfrac{${X}}{e^{x}}`)}=0$, so the bracket tends to $1$.`,r`Conclude|The limit is $+\infty$.`]}},
+()=>{const a=R(2,7),k=NZ(-5,5),t=P([1,0]),v=(k>0)===!!t?INF:MIN;return{q:r`Determine $$${lim(ln(a)+(t?'^{+}':'^{-}'),r`\dfrac{${k}}{e^{x}-${a}}`)}$$`,a:v,w:[v===INF?MIN:INF,'0',''+k],h:[r`Find the sign of $e^{x}-${a}$ near $${ln(a)}$.`],s:[r`Denominator|When $x\to ${ln(a)}^{${t?'+':'-'}}$, $x${t?'>':'<'}${ln(a)}$, so $e^{x}-${a}\to 0^{${t?'+':'-'}}$.`,r`Conclude|The limit is $\dfrac{${k}}{0^{${t?'+':'-'}}}=${v}$. The line $x=${ln(a)}$ is a vertical asymptote.`]}},
+()=>{const a=NZ(-3,4),b=NZ(-5,5),c=NZ(-4,5);if(b+c===0)return null;return{q:r`Let $(C)$ be the curve of the function $f$ defined on $${RR}$ by $f(x)=${L(a,b)}${pm(c,'e^{-x}')}$. Determine an equation of the asymptote to $(C)$ at $+\infty$.`,a:r`y=${L(a,b)}`,w:[r`y=${cf(a,'x')}`,r`y=${b}`,r`y=${L(a,b+c)}`],h:[r`Look for a line such that the difference tends to $0$.`],s:[r`Difference|$$f(x)-(${L(a,b)})=${kE(c,'-x')}$$`,r`Limit|$${lim(INF,'e^{-x}')}=0$, so the difference tends to $0$.`,r`Conclude|The line of equation $y=${L(a,b)}$ is an asymptote to $(C)$ at $+\infty$.`]}}],
+H:[
+()=>{const a=NZ(-4,5),b=NZ(-5,5);if(a===b||a+b===0)return null;return{q:r`Let $(C)$ be the curve of the function $f$ defined on $${RR}$ by $$f(x)=x+\dfrac{${kE(a,'x')}${sg(b)}}{e^{x}+1}$$ Determine an equation of the asymptote to $(C)$ at $-\infty$.`,a:r`y=${L(1,b)}`,w:[r`y=${L(1,a)}`,r`y=x`,r`y=${b}`],h:[r`What does the fraction tend to when $x\to-\infty$?`],s:[r`Limit of the fraction|$e^{x}\to 0$, so the fraction tends to $\dfrac{0${sg(b)}}{0+1}=${b}$.`,r`Difference|$${lim(MIN,r`\left[f(x)-(${L(1,b)})\right]`)}=0$`,r`Conclude|The asymptote at $-\infty$ is $y=${L(1,b)}$. (At $+\infty$ it is $y=${L(1,a)}$.)`]}},
+()=>{const a=R(-4,7),b=R(-5,5);if(!a||!b||a===b||a+b===0||a-b===1)return null;return{q:r`Determine $$${lim(0,r`\dfrac{${Ex(cf(a,'x'))}-${Ex(cf(b,'x'))}}{x}`)}$$`,a:''+(a-b),w:[''+(a+b),'0','1'],n:()=>a-b,h:[r`Subtract and add $1$ in the numerator.`],s:[r`Separate|$$\dfrac{${Ex(cf(a,'x'))}-1}{x}-\dfrac{${Ex(cf(b,'x'))}-1}{x}$$`,r`Reference limit|$${lim(0,r`\dfrac{e^{kx}-1}{x}`)}=k$, so the two fractions tend to $${a}$ and $${b}$.`,r`Conclude|The limit is $${a}${sg(-b)}=${a-b}$.`]}},
+()=>{const a=NZ(-6,8);if(a===1)return null;return{q:r`Determine $$${lim(INF,r`x\left(e^{\frac{${a}}{x}}-1\right)`)}$$`,a:''+a,w:['0',a>0?INF:MIN,'1'],n:()=>a,h:[r`Let $u=\dfrac{${a}}{x}$. Then $u\to 0$.`],s:[r`Change of variable|Let $u=\dfrac{${a}}{x}$, so $x=\dfrac{${a}}{u}$ and $u\to 0$ when $x\to+\infty$.`,r`Transform|$$\lim\limits_{u\to 0}\,${a<0?`(${a})`:a}\times\dfrac{e^{u}-1}{u}$$`,r`Conclude|The limit is $${a}\times 1=${a}$.`.replace('$-','$-')]}},
+()=>{const a=R(2,5),b=R(2,9);return{q:r`Determine $$${lim(INF,r`\left[\ln\left(e^{${a}x}+${b}\right)-${a}x\right]`)}$$`,a:'0',w:[ln(b),INF,''+a],n:()=>0,h:[r`Factor $e^{${a}x}$ inside the logarithm.`],s:[r`Factor|$$\ln\left[e^{${a}x}\left(1+${b}e^{-${a}x}\right)\right]=${a}x+\ln\left(1+${b}e^{-${a}x}\right)$$`,r`Simplify|The expression is $\ln\left(1+${b}e^{-${a}x}\right)$.`,r`Conclude|$e^{-${a}x}\to 0$, so the limit is $\ln 1=0$.`]}}],
+O:[pickF('A',['lim','asy','pos']),pickF('G',['dom','inf','ver']),pickF('D',['lim','asy'])]
+};
+T[4]={E:[],M:[],H:[],O:[]};
+/* ---------- ideas 6 to 9 ---------- */
+T[5]={E:[],M:[],H:[],O:[]};
+T[6]={E:[],M:[],H:[],O:[]};
+T[7]={E:[],M:[],H:[],O:[]};
+function kEf(a,k){const f=fr(a,k);return f==='1'?Ex(cf(k,'x')):f==='-1'?'-'+Ex(cf(k,'x')):f+Ex(cf(k,'x'))}
+T[8]={E:[],M:[],H:[],O:[]};
+const FINAL=[];
+
+/* ---------- engine: never serves the same statement twice in a row of visits ---------- */
+let seen=[];try{seen=JSON.parse(localStorage.getItem('exp-seen')||'[]')}catch(_){}
+const seenSet=new Set(seen);
+const hash=s=>{let h=7;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return h};
+const okQ=q=>{if(!q)return 0;if(q.ok&&!q.ok())return 0;if(q.o)return 1;const s=new Set([q.a,...q.w]);return s.size===4};
+function make(g,used){
+  for(let i=0;i<120;i++){
+    const q=g();if(!okQ(q))continue;
+    const id=hash((q.q||q.i)+(q.o?q.p.map(p=>p.q).join(''):''));
+    if(used&&used.has(id)||i<80&&seenSet.has(id))continue;
+    used&&used.add(id);seenSet.add(id);seen.push(id);if(q.g)q.pic=q.g();
+    if(!q.o){q.c=mix([q.a,...q.w]);q.k=q.c.indexOf(q.a)}
+    return q;
+  }
+  return null;
+}
+const saveSeen=()=>{try{localStorage.setItem('exp-seen',JSON.stringify(seen=seen.slice(-1500)))}catch(_){}};
+/* n questions of one tier: goes through all templates before repeating one */
+function draw(i,tier,n,used,only){const G=T[i][tier],out=[];let bag=[],guard=0;while(out.length<n&&guard++<200){if(!bag.length)bag=only!=null?[only]:mix(G.map((_,k)=>k));const g=bag.pop(),q=make(G[g],used);if(q){q.tier=tier;q.idea=i;q.key=i+tier+g;out.push(q)}}return out}
+const makeSet=(i,plan)=>{const u=new Set();const a=Object.entries(plan).flatMap(([t,n])=>draw(i,t,n,u));saveSeen();return a};
+/* ---------- first idea shown: what the exponential function is, and its domain (kept at index 9) ---------- */
+T[9]={
+E:[
+()=>{const a=R(2,6),k=P([1,2,3]),b=NZ(-7,7),f=[r`${cf(a,'e^{x}')}${sg(b)}`,r`e^{${L(k===1?-1:k,b)}}`][R(0,1)];return{q:r`Determine the domain of definition of the function $f$ defined by $$f(x)=${f}$$`,a:RR,w:[IV(0,INF),IV(MIN,0)+r`\cup`+IV(0,INF),IV(0,INF,'co')],p:()=>true,h:[r`For which values of $x$ can you calculate $e^{x}$? Is there any forbidden value?`],s:[r`Recall|$e^{x}$ exists for every real number $x$: positive, negative or zero.`,r`Check|There is no denominator, no square root and no logarithm, so no condition on $x$.`,r`Conclude|$$D_f=${RR}=${IV(MIN,INF)}$$`]}},
+()=>{const a=R(2,9);return{q:r`Among the expressions $x^{${a}}$, $${a}x$, $${a}^{x}$ and $${a}\ln x$, which one defines an exponential function?`,a:r`${a}^{x}`,w:[r`x^{${a}}`,r`${a}x`,r`${a}\ln x`],h:[r`In an exponential function, the variable $x$ is in the exponent.`],s:[r`Look for the variable|In $x^{${a}}$ the variable is the base: it is a power function. $${a}x$ is a linear function. $${a}\ln x$ is a logarithmic function.`,r`Conclude|In $${a}^{x}$ the variable is in the exponent: it is an exponential function, of base $${a}$.`]}},
+()=>{const k=NZ(-5,6);if(Math.abs(k)===1)return null;return{q:r`Let $x>0$ be such that $\ln x=${k}$. Calculate the exact value of $x$.`,a:Ex(k),w:[r`${k}e`,r`e^{${-k}}`,k+''],n:()=>e(k),h:[r`$\ln x=y$ is equivalent to $x=e^{y}$.`],s:[r`Definition|$\ln x=y\iff x=e^{y}$`,r`Conclude|$$x=${Ex(k)}\approx ${e(k)<1?e(k).toFixed(4):e(k).toFixed(2)}$$`]}},
+()=>{const k=R(2,12);return{q:r`Let $x$ be the real number such that $e^{x}=${k}$. Write $x$ using the natural logarithm.`,a:ln(k),w:[r`e^{${k}}`,fr(1,k),r`-\ln ${k}`],n:()=>l(k),h:[r`$e^{x}=y$ is equivalent to $x=\ln y$, for $y>0$.`],s:[r`Definition|$e^{x}=y\iff x=\ln y$, for $y>0$`,r`Conclude|$$x=\ln ${k}\approx ${l(k).toFixed(2)}$$`]}},
+()=>{const a=R(1,9),b=R(1,9);return{q:r`Among the numbers $-${a}$, $0$ and $${b}$, which ones can be a value of $e^{x}$, where $x$ is a real number?`,a:r`~Only $${b}$`,w:[r`~$0$ and $${b}$`,r`~All three numbers`,r`~Only $-${a}$`],h:[r`Look at the curve of $e^{x}$: does it touch the $x$-axis?`],s:[r`Sign|$e^{x}>0$ for all real numbers $x$. So $-${a}$ and $0$ are impossible.`,r`Conclude|Only $${b}$ is possible: $e^{x}=${b}$ for $x=${ln(b)}$.`]}}],
+M:[
+()=>{const a=NZ(-6,6),k=NZ(-5,5);return{q:r`Determine the domain of definition of $$f(x)=e^{\frac{${k}}{${L(1,-a)}}}$$`,a:IV(MIN,a)+r`\cup`+IV(a,INF),w:[RR,IV(a,INF),IV(MIN,-a)+r`\cup`+IV(-a,INF)],p:x=>x!==a,h:[r`$e^{u}$ exists as soon as $u$ exists. Study the exponent.`],s:[r`Study the exponent|$u(x)=\dfrac{${k}}{${L(1,-a)}}$ exists when the denominator is different from $0$.`,r`Condition|$${L(1,-a)}\neq 0$, so $x\neq ${a}$.`,r`Conclude|$$D_f=${IV(MIN,a)}\cup${IV(a,INF)}$$`]}},
+()=>{const a=NZ(-6,6),t=P([1,-1]),u=L(t,-t*a);return{q:r`Determine the domain of definition of $$f(x)=e^{\sqrt{${u}}}$$`,a:t>0?IV(a,INF,'co'):IV(MIN,a,'oc'),w:[RR,t>0?IV(a,INF):IV(MIN,a),t>0?IV(MIN,a,'oc'):IV(a,INF,'co')],p:x=>t*(x-a)>=0,h:[r`A square root exists when the expression under it is positive or zero.`],s:[r`Study the exponent|$\sqrt{${u}}$ exists when $${u}\geq 0$.`,r`Solve|$x${t>0?r`\geq`:r`\leq`} ${a}$`,r`Conclude|$$D_f=${t>0?IV(a,INF,'co'):IV(MIN,a,'oc')}$$`]}},
+()=>{const a=NZ(-6,6),k=P([1,-1,2]);return{q:r`Determine the domain of definition of $$f(x)=${Ex(cf(k,'x'))}\,\ln(${L(1,-a)})$$`,a:IV(a,INF),w:[RR,IV(a,INF,'co'),IV(0,INF)],p:x=>x>a,h:[r`$${Ex(cf(k,'x'))}$ gives no condition. What about $\ln$?`],s:[r`Exponential|$${Ex(cf(k,'x'))}$ exists for all real numbers $x$.`,r`Logarithm|$\ln(${L(1,-a)})$ exists when $${L(1,-a)}>0$, so $x>${a}$.`,r`Conclude|$$D_f=${IV(a,INF)}$$`]}},
+()=>{const a=R(1,9),k=NZ(-5,6);return{q:r`Determine the domain of definition of $$f(x)=\dfrac{${k}}{e^{x}+${a}}$$`,a:RR,w:[IV('-'+(a===1?'1':ln(a)),INF),IV(MIN,-a)+r`\cup`+IV(-a,INF),IV(0,INF)],p:()=>true,h:[r`Can $e^{x}+${a}$ be equal to $0$?`],s:[r`Condition|The denominator must be different from $0$.`,r`Sign|$e^{x}>0$, so $e^{x}+${a}>${a}>0$: the denominator is never $0$.`,r`Conclude|$$D_f=${RR}$$`]}},
+()=>{const b=NZ(-7,7),t=P([1,-1]);return{q:r`When $x$ takes all real values, determine the set of values taken by $$f(x)=${t>0?'':'-'}e^{x}${sg(b)}$$`,a:t>0?IV(b,INF):IV(MIN,b),w:[RR,IV(0,INF),t>0?IV(MIN,b):IV(b,INF)],p:y=>t*(y-b)>0,h:[r`Start from $e^{x}>0$.`],s:[r`Start|$e^{x}$ takes all the values of $${IV(0,INF)}$.`,r`Transform|$e^{x}>0$ gives $${t>0?`e^{x}${sg(b)}>${b}`:`-e^{x}${sg(b)}<${b}`}$.`,r`Conclude|The set of values is $$f(${RR})=${t>0?IV(b,INF):IV(MIN,b)}$$`]}}],
+H:[
+()=>{const a=R(2,9);return{q:r`Determine the domain of definition of $$f(x)=\sqrt{e^{x}-${a}}$$`,a:IV(ln(a),INF,'co'),w:[IV(ln(a),INF),IV(a,INF,'co'),RR],p:x=>e(x)>=a,h:[r`Write the condition of the square root, then use $\ln$.`],s:[r`Condition|$e^{x}-${a}\geq 0$, so $e^{x}\geq ${a}$.`,r`Logarithm|$\ln$ is strictly increasing, so $x\geq ${ln(a)}$.`,r`Conclude|$$D_f=${IV(ln(a),INF,'co')}$$`]}},
+()=>{const a=R(1,7),D0=IV(MIN,-a)+r`\cup`+IV(-a,a)+r`\cup`+IV(a,INF);return{q:r`Determine the domain of definition of $$f(x)=e^{\frac{x}{x^{2}-${a*a}}}$$`,a:D0,w:[RR,IV(MIN,a)+r`\cup`+IV(a,INF),IV(-a,a)],p:x=>Math.abs(x)!==a,h:[r`Factor $x^{2}-${a*a}$.`],s:[r`Study the exponent|The denominator must be different from $0$: $x^{2}-${a*a}\neq 0$.`,r`Factor|$(x-${a})(x+${a})\neq 0$, so $x\neq ${a}$ and $x\neq -${a}$.`,r`Conclude|$$D_f=${D0}$$`]}},
+()=>{const p=R(-4,2),q=R(p+1,5);if(!p||!q||p+q===0)return null;const D0=IV(MIN,p,'oc')+r`\cup`+IV(q,INF,'co');return{q:r`Determine the domain of definition of $$f(x)=e^{\sqrt{${Q(1,-p-q,p*q)}}}$$`,a:D0,w:[IV(p,q,'cc'),RR,IV(MIN,-q,'oc')+r`\cup`+IV(-p,INF,'co')],p:x=>(x-p)*(x-q)>=0,h:[r`Study the sign of the trinomial.`],s:[r`Condition|$${Q(1,-p-q,p*q)}\geq 0$`,r`Roots|The roots are $${p}$ and $${q}$. The trinomial is positive outside its roots.`,r`Conclude|$$D_f=${D0}$$`]}},
+()=>{const a=R(1,8),D0=IV(-a,0,'co')+r`\cup`+IV(0,INF);return{q:r`Determine the domain of definition of $$f(x)=\dfrac{\sqrt{x+${a}}}{e^{x}-1}$$`,a:D0,w:[IV(-a,INF,'co'),IV(-a,1,'co')+r`\cup`+IV(1,INF),IV(MIN,0)+r`\cup`+IV(0,INF)],p:x=>x>=-a&&x!==0,h:[r`There are two conditions: one for the root, one for the denominator.`],s:[r`Square root|$x+${a}\geq 0$, so $x\geq -${a}$.`,r`Denominator|$e^{x}-1\neq 0$, so $e^{x}\neq 1$ and $x\neq 0$.`,r`Conclude|$$D_f=${D0}$$`]}}],
+O:[
+()=>{const a=R(2,7),k=P([2,3]);return{o:1,i:r`Let $g$ be the function defined on $${IV(0,INF)}$ by $g(x)=\ln x$, and denote by $(C)$ its representative curve in an orthonormal system $(O;\vec{i},\vec{j})$.`,p:[
+ {w:1,q:r`Show that $g$ has an inverse function $f$.`,s:[r`Variations|$g'(x)=\dfrac{1}{x}>0$ on $${IV(0,INF)}$, so $g$ is continuous and strictly increasing.`,r`Conclude|So $g$ has an inverse function $f$. It is the exponential function: $f(x)=e^{x}$.`]},
+ {w:1,q:r`Determine the domain of definition of $f$ and its set of values.`,s:[r`Limits of $g$|$\lim\limits_{x\to 0^{+}}\ln x=-\infty$ and $${lim(INF,r`\ln x`)}=+\infty$, so $g$ takes all real values.`,r`Conclude|$$D_f=${RR}\qquad f(${RR})=${IV(0,INF)}$$`]},
+ {w:1,q:r`Calculate $f(0)$, $f(1)$ and $f(${k}\ln ${a})$.`,s:[r`First values|$f(0)=e^{0}=1$ and $f(1)=e\approx 2.72$.`,r`Third value|$$f(${k}\ln ${a})=e^{\ln(${a}^{${k}})}=${a}^{${k}}=${a**k}$$`]},
+ {w:1,q:r`How is the curve $(C')$ of $f$ obtained from $(C)$? Draw both curves.`,s:[{b:r`Method|$(C')$ is symmetric to $(C)$ with respect to the line of equation $y=x$. The point $(1\,;\,0)$ of $(C)$ gives $(0\,;\,1)$ on $(C')$.`,h:()=>plot({eq:1,x:[-4,5],y:[-4,5],c:[{f:x=>x,k:'as'},{f:x=>x>0?l(x):NaN,k:'two'},{f:e}],p:[[0,1],[1,0]],t:[[.1,3.9,"(C')"],[3.6,.55,'(C)','two']]})}]}]}},
+()=>{const a=R(2,7),k=NZ(-4,6),b=R(2,9);if(b===a||a===1)return null;return{o:1,i:r`Consider the function $f$ defined by $$f(x)=\dfrac{${k}}{e^{x}-${a}}$$`,p:[
+ {w:2,q:r`Determine the domain of definition of $f$.`,s:[r`Condition|$e^{x}-${a}\neq 0$, so $e^{x}\neq ${a}$ and $x\neq ${ln(a)}$.`,r`Conclude|$$D_f=${IV(MIN,ln(a))}\cup${IV(ln(a),INF)}$$`]},
+ {w:1,q:r`Calculate $f(0)$ and $f(${ln(b)})$.`,s:[r`First value|$$f(0)=\dfrac{${k}}{1-${a}}=${fr(k,1-a)}$$`,r`Second value|$e^{${ln(b)}}=${b}$, so $$f(${ln(b)})=\dfrac{${k}}{${b}-${a}}=${fr(k,b-a)}$$`]},
+ {w:1,q:r`Explain why the equation $f(x)=0$ has no solution.`,s:[r`Numerator|A fraction is zero only if its numerator is zero. Here the numerator is $${k}\neq 0$.`,r`Conclude|So $f(x)=0$ has no solution.`]}]}},
+()=>{const a=NZ(-5,5),b=R(1,6);return{o:1,i:r`Consider the functions $f$ and $g$ defined by $$f(x)=e^{\frac{1}{${L(1,-a)}}}\qquad g(x)=\ln\left(e^{x}+${b}\right)$$`,p:[
+ {w:1,q:r`Determine the domain of definition of $f$.`,s:[r`Condition|The exponent exists when $${L(1,-a)}\neq 0$, so $x\neq ${a}$.`,r`Conclude|$$D_f=${IV(MIN,a)}\cup${IV(a,INF)}$$`]},
+ {w:1,q:r`Determine the domain of definition of $g$.`,s:[r`Condition|$\ln$ needs $e^{x}+${b}>0$. This is always true because $e^{x}>0$.`,r`Conclude|$$D_g=${RR}$$`]},
+ {w:2,q:r`Calculate $g(0)$ and show that $g(x)>${ln(b)}$ for all real numbers $x$.`,s:[r`Value|$g(0)=\ln(1+${b})=\ln ${b+1}$`,r`Compare|$e^{x}>0$ gives $e^{x}+${b}>${b}$. Since $\ln$ is strictly increasing, $g(x)>${ln(b)}$.`]}]}}]
+};
+/* ---------- five problem types modelled on the structure of real LS sessions; all numbers are generated ---------- */
+const tenth=(F,al)=>{const n=Math.floor(al*10);return{n,A:(n/10).toFixed(1),B:((n+1)/10).toFixed(1),u:F(n/10),v:F((n+1)/10),ok:()=>F(n/10)*F((n+1)/10)<0&&Math.abs(F(n/10))>.006&&Math.abs(F((n+1)/10))>.006}};
+const d2=v=>(v<0?'-':'')+Math.abs(v).toFixed(2);
+
+const allParts=k=>pickF(k,f=>Object.keys(f.P));
+/* Real sessions, summarised in our own words; the papers themselves stay on the CRDP site */
+const CR='https://crdp.org/sites/default/files/';
+const SESS=[];
+/* in how many of the four papers above (2018, 2021, 2023, 2024) each task appears */
+const FREQ=[];
+/* ---------- the nine ideas: names, rules, discovery labs ---------- */
+const f2=v=>(v<0?'-':'')+Math.abs(v).toFixed(2);
+const IDEAS=[
+{id:'rules',n:r`Definition and rules of $e^{x}$`,hook:'A rumor doubles every hour. Which one function can describe it from the first minute to the last?',
+ rules:[[r`Definition`,r`The function $\exp$ is the inverse of $\ln$: for $x\in${RR}$ and $y>0$, $$y=e^{x}\iff x=\ln y$$ with $e\approx 2.718$.`],[r`Inverse property`,r`$$\ln(e^{x})=x\ (x\in${RR})\qquad e^{\ln x}=x\ (x>0)$$`],[r`Sign`,r`$e^{x}>0$ for all real numbers $x$, and $e^{0}=1$.`],[r`Operations`,r`$$e^{a}\times e^{b}=e^{a+b}\qquad \dfrac{e^{a}}{e^{b}}=e^{a-b}$$ $$e^{-a}=\dfrac{1}{e^{a}}\qquad \left(e^{a}\right)^{n}=e^{na}$$`]],
+ trap:r`$e^{a}+e^{b}$ is not $e^{a+b}$, and $e^{x}\times e^{x}=e^{2x}$, not $e^{x^{2}}$.`,
+ lab:{q:r`What is $e^{a}\times e^{b}$ equal to?`,o:[r`$e^{ab}$`,r`$e^{a+b}$`,r`$e^{a}+e^{b}$`],k:1,do:r`Move $a$ and $b$. Compare the four numbers below the graph.`,
+  s:[['a','a',-2,1.2,.1],['b','b',-2,1.2,.1]],d:v=>plot({x:[-4.2,3],y:[-1,8],c:[{f:e}],p:[[v.a,e(v.a),'a'],[v.b,e(v.b),'b',8,16],[v.a+v.b,e(v.a+v.b),'a+b',-34,-8]]}),
+  r:v=>[[r`e^{a}`,f2(e(v.a))],[r`e^{b}`,f2(e(v.b))],[r`e^{a}\times e^{b}`,f2(e(v.a)*e(v.b))],[r`e^{a+b}`,f2(e(v.a+v.b))]],c:r`The product always equals $e^{a+b}$: exponentials turn a sum into a product, because $\ln$ turns a product into a sum.`}},
+{id:'equations',n:r`Exponential equations`,hook:'You know the final amount. How do you travel back to the exact moment it was reached?',
+ rules:[[r`Same base`,r`$$e^{A}=e^{B}\iff A=B$$`],[r`With a number`,r`If $k>0$: $e^{A}=k\iff A=\ln k$. If $k\leq 0$: no real roots.`],[r`Change of variable`,r`For $a\,e^{2x}+b\,e^{x}+c=0$, let $X=e^{x}$ with $X>0$. Solve $aX^{2}+bX+c=0$, reject $X\leq 0$, then return to $x=\ln X$.`],[r`With $e^{-x}$`,r`Multiply both sides by $e^{x}$, which is never zero.`]],
+ trap:r`Do not forget the condition $X>0$: a negative or zero value of $X$ gives no solution.`,
+ lab:{q:r`For which values of $m$ does the equation $e^{x}=m$ have a solution?`,o:[r`For all real numbers $m$`,r`Only for $m\geq 1$`,r`Only for $m>0$`],k:2,do:r`Move the line $y=m$ up and down. Count its points of intersection with the curve.`,
+  s:[['m','m',-2,6,.1]],d:v=>plot({x:[-5,3],y:[-2.5,7],c:[{f:e},{f:()=>v.m,k:'two'}],p:v.m>0?[[l(v.m),v.m]]:[]}),
+  r:v=>[[r`m`,f2(v.m)],[r`\text{Solutions}`,v.m>0?'1':'0'],[r`x=\ln m`,v.m>0?f2(l(v.m)):r`\text{none}`]],c:r`The curve stays above the $x$-axis. The line $y=m$ cuts it exactly once when $m>0$, at $x=\ln m$, and never when $m\leq 0$.`}},
+{id:'inequalities',n:r`Inequalities and sign`,hook:'A battery warning appears below a certain level. From which moment exactly?',
+ rules:[[r`Compare exponents`,r`$\exp$ is strictly increasing, so $$e^{A}<e^{B}\iff A<B$$`],[r`With a number $k>0$`,r`$$e^{A}<k\iff A<\ln k$$`],[r`Always true, never true`,r`$e^{A}>0$ is always true. $e^{A}<0$ is never true.`],[r`Product or quotient`,r`Find the zero of each factor, then make a table of signs. A factor such as $e^{-x}$ or $e^{x}+3$ is always positive.`]],
+ trap:r`Dividing by a negative number changes the direction: $-2x<6$ gives $x>-3$.`,
+ lab:{q:r`The solutions of the inequality $e^{x}<m$, with $m>0$, are:`,o:[r`$x<m$`,r`$x<\ln m$`,r`$0<x<\ln m$`],k:1,do:r`Move $m$. The colored zone shows where the curve is below the line $y=m$.`,
+  s:[['m','m',.2,6,.1]],d:v=>plot({x:[-5,3],y:[-1.5,7],bandx:[[-5,l(v.m)]],c:[{f:e},{f:()=>v.m,k:'two'}],p:[[l(v.m),v.m]]}),
+  r:v=>[[r`m`,f2(v.m)],[r`\ln m`,f2(l(v.m))],[r`S`,IV(MIN,f2(l(v.m)))]],c:r`The order is kept because $\exp$ is strictly increasing: $e^{x}<m$ gives $x<\ln m$. The solutions start from $-\infty$, not from $0$.`}},
+{id:'limits',n:r`Limits and asymptotes`,hook:r`Put $e^{x}$ in a race against $x^{4}$. Who is ahead at first, and who wins?`,
+ rules:[[r`At infinity`,r`$$${lim(INF,'e^{x}')}=+\infty\qquad ${lim(MIN,'e^{x}')}=0$$`],[r`The exponential wins`,r`$$${lim(INF,r`\dfrac{e^{x}}{x^{n}}`)}=+\infty\qquad ${lim(MIN,'x^{n}e^{x}')}=0$$`],[r`At zero`,r`$$${lim(0,r`\dfrac{e^{x}-1}{x}`)}=1$$`],[r`Asymptotes`,r`$${lim(INF,'f(x)')}=c$: horizontal, $y=c$.<br>$${lim('a','f(x)')}=\pm\infty$: vertical, $x=a$.<br>$${lim(INF,r`\left[f(x)-(ax+b)\right]`)}=0$: the line $y=ax+b$.`]],
+ trap:r`$\infty-\infty$ and $0\times\infty$ are indeterminate forms. Factor out $e^{x}$ or $e^{-x}$ before you conclude.`,
+ lab:{q:r`What is the limit of $\dfrac{x^{n}}{e^{x}}$ when $x\to+\infty$?`,o:[r`$+\infty$`,r`$1$`,r`$0$`],k:2,do:r`Choose the power $n$, then push $x$ to the right.`,
+  s:[['n','n',1,4,1],['x','x',.5,20,.5]],d:v=>{const f=x=>x>0?x**v.n*e(-x):0,M=f(v.n);return plot({x:[-1,21],y:[-.12*M,1.25*M],c:[{f,a:0}],p:[[v.x,f(v.x)]]})},
+  r:v=>[[r`x^{n}`,Math.round(v.x**v.n)+''],[r`e^{x}`,v.x>12?Math.round(e(v.x)/1e4)/100+r`\times 10^{6}`:Math.round(e(v.x))+''],[r`\dfrac{x^{n}}{e^{x}}`,(v.x**v.n*e(-v.x)).toFixed(5)]],c:r`Whatever the power $n$, the quotient rises at first, then tends to $0$: $e^{x}$ grows faster than every power of $x$.`}},
+{id:'derivative',n:r`Derivative and tangent`,hook:'One function has a speed that always equals its height. Can you catch it?',rules:[],lk:1},
+{id:'study',n:r`Study of a function`,hook:'A medicine rises in the blood, reaches a peak, then fades. Where exactly is the peak?',rules:[],lk:1},
+{id:'inverse',n:r`Root $\alpha$ and inverse function`,hook:r`Some equations cannot be solved exactly. You can still trap the root between two numbers.`,rules:[],lk:1},
+{id:'integrals',n:r`Antiderivatives, integrals and area`,hook:'A region that never ends to the right. Can its area be a simple number?',rules:[],lk:1},
+{id:'growth',n:r`Base $a$, growth and decay`,hook:'Bacteria, savings, a cooling coffee: one formula, only the base changes.',rules:[],lk:1},
+];
+const PN=['Definition and rules','Equations','Inequalities and sign','Limits and asymptotes','Derivative and tangent','Study of a function','Root and inverse function','Integrals and area','Base a, growth and decay'];
+/* one small drawing for each idea */
+const TH=[()=>({c:[{f:e},{f:x=>x>0?l(x):NaN,k:'two'},{f:x=>x,k:'as'}],p:[[0,1],[1,0]]}),()=>({c:[{f:e},{f:()=>2.6,k:'two'}],p:[[l(2.6),2.6]]}),()=>({bandx:[[-4,l(2.6)]],c:[{f:e},{f:()=>2.6,k:'two'}]}),()=>({c:[{f:x=>x+1.8*e(-x)-1},{f:x=>x-1,k:'as'}]}),()=>({c:[{f:e},{f:x=>1.65*(x-.5)+1.65,k:'two'}],p:[[.5,1.65]]}),()=>({c:[{f:x=>2.6*(x+1)*e(-x)-.3}],p:[[0,2.3]]}),()=>({c:[{f:x=>e(x)+x-2.2}],p:[[.53,0]]}),()=>({area:[{a:0,b:2.6,f:x=>3*e(-.7*x),g:()=>0}],c:[{f:x=>3*e(-.7*x)}]}),()=>({c:[{f:x=>2**x},{f:x=>.5**x,k:'two'}],p:[[0,1]]})];
+const thumb=i=>plot({bare:1,h:190,x:[-3,3.4],y:[-1,4],label:PN[i],...TH[i]()});
+IDEAS[9]={id:'start',n:r`What is the exponential function?`,hook:r`You already know $\ln$. Now press the “undo” button of $\ln$: which function appears?`,
+ rules:[
+ [r`Where it comes from`,r`The natural logarithm $\ln$ is continuous and strictly increasing on $${IV(0,INF)}$. So it has an inverse function. This inverse is the <b>exponential function</b>, written $\exp$ or $e^{x}$: $$y=e^{x}\iff x=\ln y\quad(y>0)$$`],
+ [r`The number $e$`,r`$e$ is the number whose natural logarithm is $1$: $$\ln e=1\qquad e\approx 2.718$$ First values: $e^{0}=1$, $e^{1}=e$, $e^{-1}=\dfrac{1}{e}$.`],
+ [r`Domain of definition`,r`$e^{x}$ exists for <b>every</b> real number $x$: $$D=${RR}=${IV(MIN,INF)}$$`],
+ [r`Set of values`,r`The result is <b>always strictly positive</b>: $$e^{x}\in${IV(0,INF)}$$ $\ln$ and $\exp$ exchange their roles: the domain of one is the set of values of the other.`],
+ [r`Domain of $e^{u(x)}$`,r`$e^{u(x)}$ exists when $u(x)$ exists. Study only the exponent:<br>a fraction needs a denominator different from $0$;<br>$\sqrt{A}$ needs $A\geq 0$;<br>$\ln A$ needs $A>0$.`],
+ [r`Is it only base $e$?`,r`<b>“The” exponential function</b> means base $e$, the inverse of the natural logarithm. Other bases exist, such as $2^{x}$. They are all built from it: $$a^{x}=e^{x\ln a}\quad(a>0,\ a\neq 1)$$ You will study them in the last idea.`]],
+ trap:r`Do not mix the two domains. $\ln x$ needs $x>0$, but $e^{x}$ accepts all real numbers. It is the result $e^{x}$ that is always positive.`,
+ lab:{q:r`For which values of $x$ can we calculate $e^{x}$?`,o:[r`Only for $x>0$`,r`For all $x$ except $0$`,r`For all real numbers $x$`],k:2,do:r`Move $x$ to negative values, to $0$, then to positive values. Compare $e^{x}$ (blue) and $\ln x$ (green).`,
+  s:[['x','x',-4,2,.1]],d:v=>plot({h:330,x:[-4.5,5],y:[-3.8,5],c:[{f:x=>x,k:'as'},{f:e},{f:x=>x>0?l(x):NaN,k:'two'}],p:[[v.x,e(v.x)],...(v.x>0?[[v.x,l(v.x)]]:[])]}),
+  r:v=>[[r`x`,f2(v.x)],[r`e^{x}`,e(v.x)<.1?e(v.x).toFixed(4):f2(e(v.x))],[r`\ln x`,v.x>0?f2(l(v.x)):r`\text{does not exist}`]],c:r`$e^{x}$ exists for every real number $x$, and it is always positive. $\ln x$ exists only for $x>0$. The two curves are symmetric with respect to the line $y=x$, because each function is the inverse of the other.`}};
+PN[9]='What is the exponential function?';TH[9]=()=>({c:[{f:e},{f:x=>x,k:'as'},{f:x=>x>0?l(x):NaN,k:'two'}]});TH[0]=()=>({c:[{f:e}],p:[[-1,e(-1)],[0,1],[1,e(1)]]});
+/* order of the ideas on screen; numbers inside the code stay fixed so saved results keep their place */
+const ORD=[9,0,1,2,3,4,5,6,7,8];
+/* objectives: one main objective for each idea (first page), then the detailed ones (top of each idea) */
+const OBJ=[
+[r`Use the definition and the rules of $e^{x}$ to simplify and calculate`,[r`Apply the rules of products, quotients and powers`,r`Use $\ln(e^{x})=x$ and $e^{\ln x}=x$`,r`Expand, factor and transform expressions that contain $e^{x}$`]],
+[r`Solve exponential equations`,[r`Solve $e^{A}=e^{B}$ and $e^{A}=k$`,r`Use the change of variable $X=e^{x}$, with $X>0$`,r`Reject the values that are not possible`]],
+[r`Solve inequalities and study signs`,[r`Solve $e^{A}<e^{B}$ and $e^{A}<k$`,r`Make a table of signs with exponential factors`,r`Deduce the position of a curve with respect to the $x$-axis`]],
+[r`Calculate limits and find asymptotes`,[r`Know the limits of $e^{x}$ at $-\infty$ and at $+\infty$`,r`Remove an indeterminate form by factoring`,r`Find horizontal, vertical and oblique asymptotes`]],
+[r`Differentiate and write the equation of a tangent`,[r`Calculate the derivative of $e^{u}$, of a product and of a quotient`,r`Write an equation of the tangent at a point`,r`Find a point of inflection`]],
+[r`Study a function completely and draw its curve`,[r`Study the sign of $f'(x)$`,r`Set up the table of variations and find the extremum`,r`Draw the asymptotes, then the curve`]],
+[r`Prove that a root is unique and use the inverse function`,[r`Show that $f(x)=0$ has a unique root $\alpha$`,r`Find two bounds for $\alpha$ with a calculator`,r`Find the domain, the curve and the derivative of $f^{-1}$`]],
+[r`Calculate antiderivatives, integrals and areas`,[r`Find antiderivatives of $e^{kx}$, $u'e^{u}$ and $\dfrac{u'}{u}$`,r`Integrate by parts`,r`Calculate an area in square units or in $\text{cm}^{2}$`]],
+[r`Use base $a$ and solve growth and decay problems`,[r`Write $a^{x}$ as $e^{x\ln a}$, then differentiate and integrate it`,r`Solve equations and inequalities with base $a$`,r`Model a growth, a decay, a doubling time or a half-life`]],
+[r`Explain what $e^{x}$ is and find its domain of definition`,[r`Define $e^{x}$ as the inverse of $\ln x$`,r`State the domain of $e^{x}$ and its set of values`,r`Determine the domain of a function that contains an exponential`]]
+];
+/* ---------- interface ---------- */
+const $=(s,p=document)=>p.querySelector(s),$$=(s,p=document)=>[...p.querySelectorAll(s)];
+const app=$('#app');
+const M=s=>(''+s).split('$$').map((p,j)=>j%2?`<div class="eq">${K(tidy(p),1)}</div>`:p.replace(/\$([^$]+)\$([.,;:?)]*)/g,(_,t,q)=>`<span class="m">${K(tidy(t))}${q}</span>`)).join('');
+const ch=s=>s[0]==='~'?M(s.slice(1)):`<span class="m">${K(tidy(s))}</span>`;
+/* equations never break onto a second line: they shrink a little, then scroll */
+function fit(p=app){$$('.eq,.m',p).forEach(b=>{const k=b.classList.contains('eq')?$('.katex',b):b.firstElementChild;if(!k)return;k.style.fontSize='';const box=b.classList.contains('eq')?b.clientWidth:(b.closest('p,li,.txt,button,.cell')||app).clientWidth-(b.closest('button')?52:0);if(!box)return;const w=b.classList.contains('eq')?($('.katex-html',b)||k).scrollWidth:k.getBoundingClientRect().width;if(w>box+1)k.style.fontSize=Math.max(.62,box/w*.97)*(b.classList.contains('eq')?1.12:1.1)+'em'})}
+let fitT;addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,150)});document.fonts&&document.fonts.ready.then(()=>fit());
+
+const st={path:'core',best:{},miss:{},view:'one',time:'exact',size:1,done:{},last:null};try{Object.assign(st,JSON.parse(localStorage.getItem('exp-state')||'{}'))}catch(_){}
+const save=()=>{try{localStorage.setItem('exp-state',JSON.stringify(st))}catch(_){}};
+const PATHS={support:{n:'Support',d:'Full solutions first, hints open, more foundation exercises.',ex:[10,5],plan:{E:5,M:3,H:1,O:1}},core:{n:'Standard',d:'Solutions fade step by step, hints when you ask.',ex:[5,5],plan:{E:3,M:3,H:2,O:2}},stretch:{n:'Challenge',d:'You propose every step, more advanced and exam questions.',ex:[0,5],plan:{E:1,M:3,H:3,O:3}}};
+const TIER={E:'Foundation',M:'Standard',H:'Advanced',O:'Official exam style'};
+const store={};let tick=null,run=null;
+st.miss=st.miss||{};st.done=st.done||{};
+const SIZES=[16,17,19,21];const setSize=()=>document.body.style.fontSize=SIZES[st.size]+'px';setSize();
+
+const stepsHtml=(s,from=0,to=s.length)=>s.slice(from,to).map(x=>{const b=x.b||x,i=b.indexOf('|'),t=b.slice(0,i),c=b.slice(i+1);return`<li><b>${M(t)}</b><div class="txt">${M(c)}${x.h?x.h():''}</div></li>`}).join('');
+const flat=q=>q.o?q.p.flatMap((p,i)=>p.s.map((x,j)=>j?x:{...(x.b?x:{b:x}),part:i+1})):q.s;
+const state=(q,pts)=>q.o?`<p>${M(q.i)}</p><ol class="parts">${q.p.map((p,i)=>`<li><div class="txt">${M(p.q)}${pts?` <span class="pts">(${pts[i]} pt${pts[i]>1?'s':''})</span>`:''}</div></li>`).join('')}</ol>`:`<div class="txt">${M(q.q)}</div>${q.pic||''}`;
+const solve=(q,n)=>{if(!q.o)return`<ol class="steps">${stepsHtml(q.s,0,n)}</ol>`;let c=0;return q.p.map((p,i)=>{const from=c;c+=p.s.length;if(n<=from)return'';return`<h4>Part ${i+1}</h4><ol class="steps">${stepsHtml(p.s,0,n-from)}</ol>`}).join('')};
+const total=q=>q.o?q.p.reduce((a,p)=>a+p.s.length,0):q.s.length;
+
+/* ----- navigation ----- */
+const IC={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',exams:'M6 3h9l4 4v14H6zM9 11h7M9 15h7',quiz:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.5v5M9 14.5v5',guide:'M12 21a9 9 0 100-18 9 9 0 000 18M9.5 9.5a2.5 2.5 0 113.5 2.300c-.7.3-1 .8-1 1.700M12 16.5v.2'};
+$('#nav').innerHTML=[['home','Home'],['exams','Official exams'],['quiz','My quiz'],['guide','How to use']].map(([k,n])=>`<a href="#${k}" data-nav="${k}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg><span>${n}</span></a>`).join('')+`<div class="az"><button data-size="-1" aria-label="Smaller text">A−</button><button data-size="1" aria-label="Larger text">A+</button></div>`;
+const top_=(h,p,back='<a href="#home" class="back">All ideas</a>')=>`<header class="top"><div class="in">${back}<h1>${h}</h1><p>${p}</p></div>`;
+const seg=(name,val,opts)=>`<div class="seg" role="group">${opts.map(([k,n])=>`<button data-${name}="${k}" aria-pressed="${val===k}">${n}</button>`).join('')}</div>`;
+const pathSeg=()=>seg('path',st.path,Object.entries(PATHS).map(([k,p])=>[k,p.n]));
+
+/* ----- home ----- */
+let hx=.6;
+const wide=()=>innerWidth>=760,hxr=()=>wide()?[-6.5,4]:[-3.7,2.5];
+const heroPlot=()=>plot({W:wide()?1100:360,h:wide()?390:250,x:hxr(),y:[-.6,4.9],c:[{f:e},{f:x=>e(hx)*(x-hx)+e(hx),k:'two'}],p:[[hx,e(hx)]],t:[]});
+const missN=()=>Object.keys(st.miss).length;
+function home(){
+  const L0=st.last,li=L0?IDEAS.findIndex(d=>d.id===L0.id):-1,n=IDEAS.filter(d=>st.best[d.id]!=null).length;
+  app.innerHTML=`<header class="hero"><div class="in"><div class="ht"><h1>Exponential function</h1><p>Grade 12, Life Sciences. From the definition to the official exam.</p></div></div></header>
+  <section class="band objs"><div class="in"><h2>Objectives</h2><p><b>At the end of this simulator, you will be able to:</b></p><ol>${ORD.map(i=>{const b=st.best[IDEAS[i].id];return`<li class="${b>=7?'ok1':''}"><a href="#${IDEAS[i].id}"><span>${IDEAS[i].lk?'🔒 ':''}${M(OBJ[i][0])}</span></a></li>`}).join('')}</ol><p class="note">Press an objective to open it. It gets a ✓ when you score 7 or more out of 10 on its test. <b>You need to know first:</b> the natural logarithm, derivatives, and the sign of a quadratic trinomial.</p></div></section>
+  <section class="band start"><div class="in"><div class="go">${li>=0?`<button class="btn big" data-resume>Continue: ${PN[li]}</button>`:`<a class="btn big" href="#start">Start the first idea</a>`}<a class="line" href="#guide">How to use this simulator</a>${missN()?`<button class="line" data-weak>Practise my mistakes (${missN()})</button>`:''}</div>
+  <h2>Your path</h2>${pathSeg()}<p class="note" id="pd">${PATHS[st.path].d}</p><a class="link" href="#level">Not sure? Take the 6-question level check</a></div></section>
+  <section class="hero try"><div class="in"><div class="ht"><h2>One secret of this function</h2><p>Slide the point. What do you notice about the two numbers?</p></div><div class="fig" id="fig"><div id="hp"></div><p class="live"><span>Slope <strong id="hs"></strong></span><span>Height <strong id="hh"></strong></span></p><div class="dk"><label for="hr">Drag the point on the curve</label><input type="range" id="hr" min="-2.5" max="1.5" step="0.01" value="${hx}"></div></div></div></section>
+  <section class="band alt"><div class="in"><div class="hd2"><h2>Ten ideas</h2><p>${n} of 10 tests taken</p></div><div class="ideas">${ORD.map(i=>{const d=IDEAS[i],b=st.best[d.id];return`<a href="#${d.id}"><div class="th">${thumb(i)}</div><div class="tx"><b>${M(d.n)}</b><span>${M(d.hook)}</span><i class="pb"><i style="width:${(b||0)*10}%"></i></i><em>${d.lk?'🔒 Locked':b!=null?`Best test: ${b} out of 10`:'Test not taken yet'}</em></div></a>`}).join('')}</div></div></section>
+  <section class="band exam"><div class="in two"><div><h2>Ready for the official exam?</h2><p>Real sessions to study, problems of the same type with new numbers, and complete timed papers.</p></div><a class="btn big" href="#exams">${SESS.length?"":"🔒 "}Open official exams</a></div></section>
+  <footer class="band"><div class="in"><h2>My results</h2><p id="rs">${resText().replace(/\n/g,'<br>')}</p><div class="row"><button class="line" data-copy>Copy my results for my teacher</button><button class="line" data-reset>Reset my results</button></div><p class="note">Results stay on this device only. SimuLearn.</p></div></footer>`;
+  const upd=()=>{$('#hp').innerHTML=heroPlot();$('#hs').textContent=$('#hh').textContent=e(hx).toFixed(2);$('#hr').value=hx};upd();
+  $('#hr').oninput=x=>{hx=+x.target.value;upd()};
+  const mv=x=>{const b=$('#hp').getBoundingClientRect();hx=Math.max(-2.5,Math.min(1.5,hxr()[0]+(x.clientX-b.left)/b.width*(hxr()[1]-hxr()[0])));upd()};
+  $('#hp').onpointerdown=x=>{mv(x);$('#hp').setPointerCapture(x.pointerId);$('#hp').onpointermove=mv};$('#hp').onpointerup=$('#hp').onpointercancel=()=>$('#hp').onpointermove=null;
+}
+function resText(){const a=ORD.map(i=>[IDEAS[i],i]).map(([d,i])=>st.best[d.id]!=null?`${PN[i]}: ${st.best[d.id]} out of 10`:null).filter(Boolean),b=[['final','Final assessment'],['paper','Full practice paper']].filter(([k])=>st.best[k]!=null).map(([k,n])=>`${n}: ${st.best[k]} out of 20`),c=SESS.filter(s=>st.best[s.id]!=null).map(s=>`Exam type ${s.y}, ${s.t}: ${st.best[s.id]} out of 10`);const z=[...a,...b,...c];return z.length?z.join('\n'):'No test taken yet.'}
+
+/* ----- one idea ----- */
+const TABS=[['lab','Discover'],['rules','Rules'],['ex','20 examples'],['pr','10 exercises'],['test','10-minute test']];
+let tab='lab';
+function idea(i){
+  if(IDEAS[i].lk){run=null;app.innerHTML=top_(M(IDEAS[i].n),M(IDEAS[i].hook))+'</header><main class="band"><div class="in">'+SPL(ORD.indexOf(i))+'</div></main>';return}
+  const d=IDEAS[i],ni=ORD[(ORD.indexOf(i)+1)%10],nx=IDEAS[ni];st.last={id:d.id,tab};save();
+  app.innerHTML=top_(M(d.n),M(d.hook),`<a href="#home" class="back">All ideas</a><span class="no">Idea ${ORD.indexOf(i)+1} of 10</span>`)+`<nav class="tabs scroll" aria-label="Sections">${TABS.map(([k,n])=>`<button data-tab="${k}" aria-current="${tab===k}">${n}</button>`).join('')}</nav></header><main class="band"><div class="in"><details class="ob" ${tab==='lab'?'open':''}><summary>Objectives of this idea</summary><p>At the end, you will be able to:</p><ul>${OBJ[i][1].map(o=>`<li>${M(o)}</li>`).join('')}</ul></details></div><div class="in" id="body"></div><div class="in"><a class="link next" href="#${nx.id}">Next idea: ${PN[ni]}</a></div></main>`;
+  const c=$('[data-tab][aria-current=true]');c.parentNode.scrollLeft=c.offsetLeft-40;
+  ({lab,rules,ex:i=>deck(i,'ex'),pr:i=>deck(i,'pr'),test})[tab](i);fit();
+}
+function lab(i){
+  const d=IDEAS[i],L0=d.lab,v={};L0.s.forEach(([k,,a,b,s])=>{do v[k]=+(a+Math.round(Math.random()*(b-a)/s)*s).toFixed(2);while(Math.abs(v[k])<.3)});if('h' in v)v.h=1.2;
+  $('#body').innerHTML=`<h2>First, predict</h2><p>${M(L0.q)}</p><div class="opts" id="lo">${L0.o.map((o,j)=>`<button data-j="${j}">${M(o)}</button>`).join('')}</div>
+  <h2>Then, explore</h2><p>${M(L0.do)}</p><div class="labbox"><div id="lp"></div><div>${L0.s.map(([k,n,a,b,s])=>`<label for="s-${k}">${M(`$${n}$`)}<output id="o-${k}"></output></label><input type="range" id="s-${k}" min="${a}" max="${b}" step="${s}" value="${v[k]}">`).join('')}<dl id="lr"></dl></div></div>
+  <h2>Now, conclude</h2><div id="lc"><button class="btn" id="lk" disabled>Check my prediction</button><p class="note" id="ln">Choose a prediction first.</p></div>`;
+  const up=()=>{$('#lp').innerHTML=L0.d(v);$('#lr').innerHTML=L0.r(v).map(([a,b])=>`<div><dt>${K(a)}</dt><dd>${K(b)}</dd></div>`).join('');L0.s.forEach(([k])=>$('#o-'+k).textContent=(''+v[k]).replace('-','−'))};up();
+  L0.s.forEach(([k])=>$('#s-'+k).oninput=x=>{v[k]=+x.target.value;up()});
+  let pick=null;$$('#lo button').forEach(b=>b.onclick=()=>{if($('#lk')==null)return;pick=+b.dataset.j;$$('#lo button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#lk').disabled=false;$('#ln').textContent='Test it on the graph before you check.'});
+  $('#lk').onclick=()=>{const ok=pick===L0.k;$$('#lo button').forEach((b,j)=>{b.disabled=true;b.className=j===L0.k?'good':j===pick?'bad':''});$('#lc').innerHTML=`<div class="res ${ok?'good':'bad'}"><b>${ok?'Your prediction was correct.':'The graph shows something else.'}</b><p>${M(L0.c)}</p></div><button class="btn" data-tab="rules">Continue to the rules</button>`;fit($('#lc'))};
+}
+function rules(i){const d=IDEAS[i];$('#body').innerHTML=`<div class="rules">${d.rules.map(([a,b])=>`<div class="cell"><h3>${M(a)}</h3><div class="txt">${M(b)}</div></div>`).join('')}</div><div class="res warn"><b>Common mistake</b><p>${M(d.trap)}</p></div><button class="btn" data-tab="ex">Continue to the 20 examples</button>`}
+
+
+
+/* ----- examples and exercises: one shared deck ----- */
+const newItem=q=>draw(q.idea,q.tier,1,new Set(),null)[0];
+const noteMiss=(k,ok)=>{if(!k)return;if(ok){if(st.miss[k]&&--st.miss[k]<=0)delete st.miss[k]}else st.miss[k]=2;save()};
+function deck(i,kind){
+  const isEx=kind==='ex',key=kind+i+(isEx?'':st.path);
+  const S=store[key]||(store[key]={q:isEx?makeSet(i,{E:5,M:5,H:5,O:5}):makeSet(i,PATHS[st.path].plan),n:{},r:{},at:0,f:'all'});
+  const [fa,fb]=PATHS[st.path].ex,name=isEx?'Example':'Exercise',body=$('#body');
+  const vis=()=>S.q.map((q,j)=>j).filter(j=>S.f==='all'||S.q[j].tier===S.f);
+  const init=j=>{const q=S.q[j],T0=total(q);if(isEx){if(S.n[j]==null)S.n[j]=j<fa?T0:j<fa+fb?Math.max(1,T0-1):0}else if(!S.r[j])S.r[j]={t:[],h:st.path==='support'&&!q.o?1:0,s:0,p:{}}};
+  const isDone=j=>{const q=S.q[j],x=S.r[j];return isEx?S.n[j]>=total(q)&&S.seen&&S.seen[j]:q.o?q.p.every((_,z)=>x.p[z]):x.t.includes(q.k)||x.t.length>1||!!x.s};
+  const isGood=j=>{const q=S.q[j],x=S.r[j];return!isEx&&(q.o?q.p.every((_,z)=>x.p[z]===1):x.t.includes(q.k))};
+  S.q.forEach((_,j)=>init(j));S.seen=S.seen||{};
+  body.innerHTML=`<div class="ctl"><div class="seg" role="group" aria-label="Level">${[['all','All'],...Object.entries(TIER)].filter(([k])=>k==='all'||S.q.some(q=>q.tier===k)).map(([k,n])=>`<button data-f="${k}">${k==='O'?'Exam style':n}</button>`).join('')}</div><div class="row">${seg('view',st.view,[['one','One at a time'],['list','Full list']])}<button class="line" data-new="${kind}">New set of ${S.q.length}</button></div><details><summary>Path: ${PATHS[st.path].n}</summary>${pathSeg()}<p class="note">${PATHS[st.path].d}</p></details></div><div class="pills scroll" id="pl"></div><p class="tally" id="ty"></p><div id="dk"></div>`;
+  const card=j=>{const q=S.q[j];return`<article class="q" id="c${j}"><div class="qh"><h3>${name} ${j+1}</h3><span class="chip ${q.tier}">${TIER[q.tier]}</span></div>${state(q)}${isEx||q.o?'':`<div class="opts">${q.c.map((c,k)=>`<button data-e="${j}" data-k="${k}">${ch(c)}</button>`).join('')}</div>`}<div class="fb" aria-live="polite"></div><button class="swap" data-swap="${j}">Replace with a new one of the same level</button></article>`};
+  const paint=j=>{const b=$(`#c${j} .fb`);if(!b)return;const q=S.q[j];
+    if(isEx){const T0=total(q),n=S.n[j];b.innerHTML=(n?solve(q,n):'')+(n<T0?`<p class="note">${n?(n===T0-1?'Finish the solution on your paper, then uncover the last step.':'What comes next? Write it, then uncover it.'):'Try the first step on your paper.'}</p><div class="row"><button class="btn sm" data-more="${j}">Show ${n===T0-1?'the last':n?'the next':'the first'} step</button><button class="line" data-all="${j}">Show all steps</button></div>`:`<div class="row"><button class="line" data-hide="${j}">Hide the solution and try it myself</button></div>`)}
+    else{const x=S.r[j];
+      if(q.o)b.innerHTML=q.p.map((p,k)=>`<div class="row"><button class="line" data-op="${j}" data-k="${k}">${x.p[k]!=null?'Hide':'Show'} solution of part ${k+1}</button></div>${x.p[k]!=null?`<ol class="steps">${stepsHtml(p.s)}</ol><div class="row"><button class="line" data-ok="${j}" data-k="${k}" aria-pressed="${x.p[k]===1}">I had it right</button><button class="line" data-no="${j}" data-k="${k}" aria-pressed="${x.p[k]===2}">I need to redo it</button></div>`:''}`).join('');
+      else{const ok=x.t.includes(q.k),end=ok||x.t.length>1||x.s;$$(`#c${j} .opts button`).forEach((z,k)=>{z.disabled=!!end||x.t.includes(k);z.className=end&&k===q.k?'good':x.t.includes(k)?'bad':''});
+        b.innerHTML=(ok?`<p class="ok">Correct${x.t.length>1?' on the second try':''}.</p>`:x.t.length>1?'<p class="ko">Not correct. Read the solution, then compare it with your work.</p>':x.t.length?'<p class="ko">Not correct yet. Use the hint and try again.</p>':'')+(!end&&x.h?q.h.slice(0,x.h).map(h=>`<p class="hint"><b>Hint.</b> ${M(h)}</p>`).join(''):'')+(end?`<ol class="steps">${stepsHtml(q.s)}</ol>`:`<div class="row">${x.h<q.h.length?`<button class="line" data-h="${j}">Hint</button>`:''}<button class="line" data-s="${j}">Show the solution</button></div>`)}}
+    fit(b)};
+  const bar=()=>{const v=vis();$$('[data-f]',body).forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===S.f));$('#pl').innerHTML=v.map(j=>`<button data-at="${j}" class="${isGood(j)?'g':isDone(j)?'d':''}" aria-current="${st.view==='one'&&j===S.at}" aria-label="${name} ${j+1}">${j+1}</button>`).join('');const c=$('#pl [aria-current=true]');if(c)$('#pl').scrollLeft=c.offsetLeft-120;$('#ty').textContent=isEx?'':`${S.q.filter((_,j)=>isDone(j)).length} of ${S.q.length} done, ${S.q.filter((_,j)=>isGood(j)).length} correct`};
+  const show=()=>{const v=vis();if(!v.includes(S.at))S.at=v[0];if(st.view==='one'){const p=v.indexOf(S.at),last=p===v.length-1;S.seen[S.at]=1;$('#dk').innerHTML=card(S.at)+`<div class="pn"><button class="line" data-step="-1" ${p?'':'disabled'}>Previous</button><span>${p+1} of ${v.length}</span>${last?`<button class="btn sm" data-tab="${isEx?'pr':'test'}">${isEx?'Go to exercises':'Go to the test'}</button>`:`<button class="btn sm" data-step="1">Next</button>`}</div>`;paint(S.at)}else{v.forEach(j=>S.seen[j]=1);$('#dk').innerHTML=v.map(card).join('');v.forEach(paint)}bar();fit($('#dk'))};
+  const goTop=()=>{const y=$('#pl').getBoundingClientRect().top+scrollY-70;if(scrollY>y)scrollTo(0,y)};
+  show();
+  body.onclick=x=>{const t=x.target.closest('button');if(!t)return;const D0=t.dataset,num=k=>+D0[k];
+    if(D0.f){S.f=D0.f;show()}else if(D0.view){st.view=D0.view;save();$$('[data-view]',body).forEach(b=>b.setAttribute('aria-pressed',b===t));show()}
+    else if(D0.at!=null){S.at=num('at');if(st.view==='one'){show();goTop()}else $(`#c${S.at}`).scrollIntoView({block:'start'})}
+    else if(D0.step){const v=vis();S.at=v[v.indexOf(S.at)+num('step')];show();goTop()}
+    else if(D0.swap!=null){const j=num('swap'),q=newItem(S.q[j]);if(!q)return;S.q[j]=q;saveSeen();delete S.n[j];delete S.r[j];if(isEx)S.n[j]=0;init(j);const c=$(`#c${j}`);c.outerHTML=card(j);paint(j);bar();fit($(`#c${j}`))}
+    else if(D0.more!=null){S.n[num('more')]++;paint(num('more'));bar()}else if(D0.all!=null){S.n[num('all')]=total(S.q[num('all')]);paint(num('all'));bar()}else if(D0.hide!=null){S.n[num('hide')]=0;paint(num('hide'));bar()}
+    else{const j=D0.e??D0.h??D0.s??D0.op??D0.ok??D0.no;if(j==null)return;const y=S.r[j],q=S.q[j];
+      if(D0.e!=null){const ok=+D0.k===q.k;y.t.push(+D0.k);if(!ok)y.h=Math.max(1,y.h);if(y.t.length===1)noteMiss(q.key,ok)}else if(D0.h!=null)y.h++;else if(D0.s!=null)y.s=1;
+      else if(D0.op!=null)y.p[D0.k]!=null?delete y.p[D0.k]:y.p[D0.k]=0;else if(D0.ok!=null)y.p[D0.k]=1;else{y.p[D0.k]=2;noteMiss(q.key,false)}
+      paint(j);bar()}};
+}
+
+/* ----- papers: one engine for every test ----- */
+const share=(T0,w)=>{const s=w.reduce((a,b)=>a+b),p=w.map(x=>Math.max(.5,Math.round(T0*x/s*2)/2));let d=T0-p.reduce((a,b)=>a+b);while(Math.abs(d)>.01){const k=d>0?p.indexOf(Math.min(...p)):p.indexOf(Math.max(...p));p[k]+=d>0?.5:-.5;d+=d>0?-.5:.5}return p};
+const open_=(o,m)=>({o,m,pts:share(m,o.p.map(p=>p.w))});
+const mk=(id,title,min,mc,q,os)=>{saveSeen();return{id,title,min,mc,q,os,max:q.length*mc+os.reduce((s,x)=>s+x.m,0)}};
+const PAPERS={
+  idea:i=>{const u=new Set(),q=[...draw(i,'E',1,u),...draw(i,'M',2,u),...draw(i,'H',1,u)],o={...draw(i,'O',1,u)[0]};o.p=o.p.slice(0,3);return mk(IDEAS[i].id,PN[i],10,1.5,q,[open_(o,4)])},
+};
+const TIMES=[['exact','Exam time'],['more','Extra time (+50%)'],['none','No timer']];
+const minutes=m=>st.time==='none'?null:st.time==='more'?m*1.5:m;
+function start(box,id,title,min,lines,build){
+  if(run&&run.id===id)return paper(box);
+  box.innerHTML=`<div class="startbox"><h2>${title}</h2>${lines.map(x=>`<p>${x}</p>`).join('')}<h3>Time</h3>${seg('time',st.time,TIMES)}<p class="note" id="tn"></p>${st.best[id]!=null?`<p>Your best result: <b>${st.best[id]}</b></p>`:''}<button class="btn big" id="go">Start</button></div>`;
+  const tn=()=>{const m=minutes(min);$('#tn').textContent=m?`${m} minutes. You can pause. The paper closes when the time is over.`:'Work at your own speed.'};tn();
+  box.onclick=x=>{const t=x.target.closest('[data-time]');if(t){st.time=t.dataset.time;save();$$('[data-time]',box).forEach(b=>b.setAttribute('aria-pressed',b===t));tn()}};
+  $('#go').onclick=()=>begin(build,box);
+}
+function test(i){start($('#body'),IDEAS[i].id,'10-minute test, 10 points',10,['Exercise 1: four multiple-choice questions (6 points).<br>Exercise 2: one exam-style exercise on paper (4 points).','Prepare paper and a non-programmable calculator.'],()=>PAPERS.idea(i))}
+function shell(title,sub,back){app.innerHTML=top_(title,sub,back)+`</header><main class="band"><div class="in" id="body"></div></main>`;return $('#body')}
+const toEx='<a href="#exams" class="back">Official exams</a>';
+function final(){}
+function fullPaper(){}
+function sess(){}
+function begin(build,box){const p=build(),m=minutes(p.min);run={...p,build,ans:{},got:{},end:m?Date.now()+m*6e4:null,done:0};clearInterval(tick);tick=setInterval(beat,250);paper(box);beat();scrollTo(0,0)}
+function beat(){if(!run||run.done)return clearInterval(tick);if(!run.end)return;const s=Math.max(0,Math.ceil((run.end-Date.now())/1000)),c=$('#clock');if(c){c.textContent=`${Math.floor(s/60)}:${(''+s%60).padStart(2,'0')}`;c.classList.toggle('low',s<120)}if(!s)submit()}
+function submit(){run.done=1;run.end=run.left=null;clearInterval(tick);run.q.forEach((q,j)=>noteMiss(q.key,run.ans[j]===q.k));const b=$('#body');if(b&&$('#sub')){paper(b);scrollTo(0,0)}}
+const grade=()=>run.q.reduce((s,q,j)=>s+(run.ans[j]===q.k?run.mc:0),0)+Object.values(run.got).reduce((a,b)=>a+b,0);
+function paper(box){
+  const R0=run,D0=R0.done,nq=R0.q.length,s_=n=>n===1?'':'s';let ei=0;
+  box.innerHTML=(D0?`<div class="score" aria-live="polite"><div><strong id="gr"></strong><span>out of ${R0.max}</span></div><p id="gm"></p></div>`:`<div class="timer">${R0.end||R0.left?`<strong id="clock"></strong><button class="line" id="ps">Pause</button>`:'<strong>No timer</strong>'}<button class="btn sm" id="sub">Submit</button></div><div class="res" id="pz" hidden><b>Paused.</b><p>The questions are hidden until you continue.</p></div>`)
+  +`<div id="sheet" class="sheet">${nq?`<h2>Exercise ${++ei} <small>(${nq*R0.mc} points)</small></h2><p>For each question, only one of the proposed answers is correct. Choose it and justify on your paper.</p>`+R0.q.map((q,j)=>`<article class="q"><h3>Question ${j+1}</h3>${state(q)}<div class="opts">${q.c.map((c,k)=>`<button data-j="${j}" data-k="${k}" aria-pressed="${R0.ans[j]===k}" ${D0?'disabled':''} class="${D0?k===q.k?'good':R0.ans[j]===k?'bad':'':''}">${ch(c)}</button>`).join('')}</div>${D0?`<p class="${R0.ans[j]===q.k?'ok':'ko'}">${R0.ans[j]===q.k?`Correct, ${R0.mc} point${s_(R0.mc)}`:R0.ans[j]==null?'Not answered, 0 points':'Not correct, 0 points'}</p><ol class="steps">${stepsHtml(q.s)}</ol>`:''}</article>`).join(''):''}`
+  +R0.os.map((O,z)=>`<h2>Exercise ${++ei} <small>(${O.m} points)</small></h2><article class="q">${state(O.o,O.pts)}${D0?`<h3>Grade your paper</h3><p>Compare each part with the solution and give yourself the points you earned.</p>`+O.o.p.map((p,k)=>`<h4>Part ${k+1} (${O.pts[k]} pt${O.pts[k]>1?'s':''})</h4><ol class="steps">${stepsHtml(p.s)}</ol><div class="row">${[...new Set([0,O.pts[k]>=1?Math.round(O.pts[k])/2:0,O.pts[k]])].map(v=>`<button class="line" data-g="${z}-${k}" data-v="${v}" aria-pressed="${R0.got[z+'-'+k]===v}">${v===0?'0':v===O.pts[k]?v+' (complete)':v+' (partly)'}</button>`).join('')}</div>`).join(''):`<p class="note">Solve on paper. The solution opens after you submit.</p>`}</article>`).join('')
+  +(D0?`<div class="row"><button class="btn big" id="again">Take a new version</button><button class="line" id="quit">Close this paper</button></div>`:`<button class="btn big" id="sub2">Submit my answers</button>`)+'</div>';
+  const need=R0.os.flatMap((O,z)=>O.pts.map((_,k)=>z+'-'+k));
+  const sc=()=>{const g=grade(),all=need.every(k=>R0.got[k]!=null),pc=g/R0.max;$('#gr').textContent=g;$('#gm').textContent=!all?'Points so far. Grade your written work below to complete the result.':pc>=.8?'Excellent work. Try the Challenge path or an exam problem.':pc>=.5?'Good base. Redo the parts you missed, then take a new version.':'Go back to the examples with the Support path, then take a new version.';if(all&&R0.id!=='quiz'&&(st.best[R0.id]==null||g>st.best[R0.id])){st.best[R0.id]=g;save()}};
+  if(D0){sc();$('#again').onclick=()=>begin(R0.build,box);$('#quit').onclick=()=>{run=null;if(location.hash==='#quiz')quiz();else route()}}
+  else{$('#sub').onclick=$('#sub2').onclick=submit;const ps=$('#ps');if(ps){const pt=()=>{const on=run.left!=null;$('#sheet').hidden=on;$('#pz').hidden=!on;ps.textContent=on?'Continue':'Pause';if(on){const s=Math.ceil(run.left/1000);$('#clock').textContent=`${Math.floor(s/60)}:${(''+s%60).padStart(2,'0')}`}};pt();ps.onclick=()=>{if(run.left!=null){run.end=Date.now()+run.left;run.left=null}else{run.left=run.end-Date.now();run.end=null}pt();fit(box)}}}
+  box.onclick=x=>{const t=x.target.closest('button');if(!t)return;if(t.dataset.j!=null&&!run.done){run.ans[t.dataset.j]=+t.dataset.k;$$(`[data-j="${t.dataset.j}"]`,box).forEach(b=>b.setAttribute('aria-pressed',b===t))}if(t.dataset.g!=null){run.got[t.dataset.g]=+t.dataset.v;$$(`[data-g="${t.dataset.g}"]`,box).forEach(b=>b.setAttribute('aria-pressed',b===t));sc()}};
+  fit(box);
+}
+
+/* ----- official exams ----- */
+function exams(){}
+
+/* ----- my quiz ----- */
+const qz={ids:new Set([9,0,1]),lv:new Set(['E','M']),n:10};
+function quiz(){
+  const box=shell('My quiz','Choose the ideas, the levels and the number of questions.','');
+  if(run&&run.id==='quiz')return paper(box);
+  const chips=(k,set,o)=>`<div class="chips">${o.map(([v,n])=>`<button data-${k}="${v}" aria-pressed="${set.has(isNaN(v)?v:+v)}">${n}</button>`).join('')}</div>`;
+  box.innerHTML=`<h2>Ideas</h2>${chips('qi',qz.ids,ORD.filter(i=>!IDEAS[i].lk).map(i=>[i,PN[i]]))}<button class="link bt" data-qall>Select all ideas</button><h2>Levels</h2>${chips('ql',qz.lv,[['E','Foundation'],['M','Standard'],['H','Advanced']])}<h2>Questions</h2>${seg('qn',''+qz.n,[['5','5'],['10','10'],['15','15'],['20','20']])}<h2>Time</h2>${seg('time',st.time,TIMES)}<p class="note" id="qt"></p><button class="btn big" id="qg">Start my quiz</button>${missN()?`<div class="res"><b>${missN()} question type${missN()>1?'s':''} to review</b><p>The simulator remembers the types you missed and gives you new ones until you succeed.</p><button class="btn sm" data-weak>Practise my mistakes</button></div>`:''}`;
+  const up=()=>{const m=minutes(qz.n*2),ok=qz.ids.size&&qz.lv.size;$('#qg').disabled=!ok;$('#qt').textContent=!ok?'Choose at least one idea and one level.':m?`${m} minutes, about ${st.time==='more'?3:2} minutes for each question.`:'Work at your own speed.'};up();
+  box.onclick=x=>{const t=x.target.closest('button');if(!t)return;const d=t.dataset,tg=(s,v)=>{s.has(v)?s.delete(v):s.add(v);t.setAttribute('aria-pressed',s.has(v))};
+    if(d.qi!=null)tg(qz.ids,+d.qi);if(d.ql)tg(qz.lv,d.ql);if('qall' in d){PN.forEach((_,i)=>IDEAS[i].lk||qz.ids.add(i));$$('[data-qi]').forEach(b=>b.setAttribute('aria-pressed',true))}
+    if(d.qn){qz.n=+d.qn;$$('[data-qn]').forEach(b=>b.setAttribute('aria-pressed',b===t))}if(d.time){st.time=d.time;save();$$('[data-time]').forEach(b=>b.setAttribute('aria-pressed',b===t))}up()};
+  $('#qg').onclick=()=>{const ids=[...qz.ids],lv=[...qz.lv],n=qz.n;begin(()=>{const u=new Set(),c=mix(ids.flatMap(i=>lv.map(t=>[i,t]))),q=[];for(let k=0;q.length<n&&k<200;k++){const [i,t]=c[k%c.length];q.push(...draw(i,t,1,u))}return mk('quiz','My quiz',n*2,1,q,[])},box)};
+}
+function weak(){const keys=mix(Object.keys(st.miss)).slice(0,10);if(!keys.length)return;location.hash='quiz';run=null;setTimeout(()=>{quiz();begin(()=>{const u=new Set(),mc=keys.filter(k=>k[1]!=='O'),ks=mc.length?mc:null,q=[];if(ks)for(const k of ks)q.push(...draw(+k[0],k[1],1,u,+k.slice(2)));const o=keys.filter(k=>k[1]==='O').slice(0,2).map(k=>open_(draw(+k[0],'O',1,u,+k.slice(2))[0],4));return mk('quiz','My mistakes',q.length*2+o.length*10,1,q,o)},$('#body'))},30)}
+
+/* ----- guide ----- */
+function guide(){
+  const steps=[['Choose your path','On the first page, pick Support, Standard or Challenge. If you are not sure, take the level check. You can change it at any time, even inside an idea.'],['Discover','Open an idea and read its objectives. Make a prediction, move the sliders, then check. Being wrong here is normal: it helps you remember.'],['Read the rules','Copy them once by hand. Pay attention to the common mistake at the bottom.'],['Study the 20 examples','Write every step on paper before you uncover it. The first ones are solved for you, then you do more and more alone.'],['Solve the 10 exercises','Choose an answer. After a mistake, you get a hint and a second try. Then compare your work with the full solution.'],['Take the 10-minute test','If you get 7 or more out of 10, go to the next idea. If not, ask for a new set and try again tomorrow.']];
+  const faq=[['The questions changed. Is that normal?','Yes. Numbers and functions are new in each set, so you cannot memorise answers. A set stays open while the page is open. It is replaced when you press “New set” or come back later.'],['How do I grade written work?','Take the complete points only if the method and the result are both correct. Take the partial points if the method is good but there is a calculation mistake. A result without justification earns 0.'],['Can I work without the timer?','Yes. Before each test, choose exam time, extra time or no timer. You can also pause.'],['Where do my mistakes go?','Each type of question you miss is kept. Press “Practise my mistakes” to get new ones. A type leaves the list after two correct answers.'],['How does my teacher see my results?','At the bottom of the first page, press “Copy my results” and paste them in a message. Nothing is sent automatically.'],['The formulas do not appear.','Close the page and open it again.']];
+  app.innerHTML=top_('How to use this simulator','Read this once. It takes three minutes.','')+`</header><main><section class="band"><div class="in"><h2>One idea, from start to finish</h2><ol class="how">${steps.map(([a,b])=>`<li><b>${a}</b><p>${b}</p></li>`).join('')}</ol><a class="btn big" href="#start">Start the first idea</a></div></section>
+  <section class="band alt"><div class="in"><h2>Make it fit your day</h2><div class="rules">${[['10 minutes','Do three exercises, or practise your mistakes.'],['30 minutes','Work on 6 to 8 examples, then 3 exercises of the same level.'],['One hour','Finish one idea: rules, examples, exercises, then the test.'],['Before the exam','Do one session type each day, then a full practice paper with the timer.']].map(([a,b])=>`<div class="cell"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></div></section>
+  <section class="band"><div class="in"><h2>What the buttons do</h2><dl class="btns">${[['One at a time / Full list','Shows a single question or the whole set.'],['Foundation, Standard, Advanced, Exam style','Keeps only the questions of this level.'],['Numbers 1, 2, 3…','Jump to any question. Green means correct, grey means done.'],['Replace with a new one','Changes one question and keeps the others.'],['New set','Creates a completely new set.'],['A− and A+','Make the text smaller or larger.'],['My quiz','Mix the ideas and levels you want.']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></div></section>
+  <section class="band alt"><div class="in"><h2>Reading the notation</h2><div class="rules">${[[r`$${IV('a','b')}$`,r`Open interval: $a<x<b$. The numbers $a$ and $b$ are not included.`],[r`$${IV('a','b','cc')}$`,r`Closed interval: $a\leq x\leq b$. Both numbers are included.`],[r`$\ln x$`,r`Natural logarithm, the inverse of $e^{x}$. It exists only for $x>0$.`],[r`$(C)$ and $(d)$`,r`The curve of the function, and a line, often an asymptote.`]].map(([a,b])=>`<div class="cell"><h3>${M(a)}</h3><p>${M(b)}</p></div>`).join('')}</div></div></section>
+  <section class="band"><div class="in"><h2>Questions you may have</h2>${faq.map(([a,b])=>`<details class="faq"><summary>${a}</summary><p>${b}</p></details>`).join('')}</div></section></main>`;
+}
+
+/* ----- level check ----- */
+function level(){
+  const u=new Set(),q=[...draw(0,'E',1,u),...draw(1,'E',1,u),...draw(IDEAS[4].lk?2:4,'E',1,u),...draw(0,'M',1,u),...draw(1,'M',1,u),...draw(3,'M',1,u)],a={};saveSeen();
+  shell('Level check','Six questions, no timer. Your answers suggest a path.').innerHTML=q.map((x,j)=>`<article class="q"><h3>Question ${j+1}</h3>${state(x)}<div class="opts">${x.c.map((c,k)=>`<button data-j="${j}" data-k="${k}">${ch(c)}</button>`).join('')}</div></article>`).join('')+`<div id="lv"><button class="btn big" id="lb">See my path</button></div>`;
+  $('#body').onclick=x=>{const t=x.target.closest('[data-j]');if(!t||t.disabled)return;a[t.dataset.j]=+t.dataset.k;$$(`[data-j="${t.dataset.j}"]`).forEach(b=>b.setAttribute('aria-pressed',b===t))};
+  $('#lb').onclick=()=>{const g=q.filter((x,j)=>a[j]===x.k).length;st.path=g<=2?'support':g<=4?'core':'stretch';save();$$('#body .opts button').forEach(b=>{b.disabled=true;const x=q[b.dataset.j];b.className=+b.dataset.k===x.k?'good':a[b.dataset.j]===+b.dataset.k?'bad':''});$('#lv').innerHTML=`<div class="res good"><b>${g} correct out of 6. Your path: ${PATHS[st.path].n}.</b><p>${PATHS[st.path].d}</p></div><a class="btn big" href="#start">Start the first idea</a>`};
+}
+
+/* ----- routing ----- */
+const XLK=!SESS.length;
+function route(){
+  const h=location.hash.slice(1)||'home',i=IDEAS.findIndex(d=>d.id===h),s=SESS.find(x=>x.id===h);
+  if(run&&run.done&&route.last!==h)run=null;
+  const nav=h==='exams'||h==='final'||h==='exam-paper'||s?'exams':h==='quiz'||h==='guide'?h:'home';$$('[data-nav]').forEach(a=>a.setAttribute('aria-current',a.dataset.nav===nav));
+  if(i>=0){if(route.last!==h)tab=run&&!run.done&&run.id===h?'test':route.tab||'lab';route.tab=null;idea(i)}
+  else if(XLK&&/^(exam|final)/.test(h)){run=null;app.innerHTML=top_('Official exams','What the real LS sessions ask about the exponential function, and how to train for it.')+'</header><main class="band"><div class="in">'+SPL(-1)+'</div></main>'}
+  else if(s)sess(s);else(({final,'exam-paper':fullPaper,exams,quiz,guide,level})[h]||home)();
+  if(route.last!==h)scrollTo(0,0);route.last=h;fit();
+}
+addEventListener('hashchange',route);
+document.addEventListener('click',x=>{const t=x.target.closest('button');if(!t)return;const d=t.dataset,h=location.hash.slice(1),i=IDEAS.findIndex(z=>z.id===h);
+  if(d.tab&&i>=0){tab=d.tab;idea(i);scrollTo(0,0)}
+  if(d.path){st.path=d.path;save();if(i>=0){idea(i);const q=$('.ctl details');if(q)q.open=true}else{$$('[data-path]').forEach(b=>b.setAttribute('aria-pressed',b===t));$('#pd').textContent=PATHS[st.path].d}}
+  if(d.size){st.size=Math.max(0,Math.min(SIZES.length-1,st.size+ +d.size));save();setSize();fit()}
+  if(d.new&&i>=0){delete store[d.new+i+(d.new==='ex'?'':st.path)];idea(i)}
+  if('resume' in d){route.tab=st.last.tab;location.hash=st.last.id}
+  if('weak' in d)weak();
+  if('copy' in d){const txt='Exponential function\n'+resText();navigator.clipboard.writeText(txt).then(()=>t.textContent='Copied. Paste it in a message',()=>{t.textContent='Select the results above and copy them'})}
+  if('reset' in d){if(d.reset==='sure'){st.best={};st.miss={};st.last=null;save();home();fit()}else{d.reset='sure';t.textContent='Press again to erase all results'}}
+});
+route();
+}
+</script>
+<script>/* One coloured keypad for every answer that the student types. Names and messages keep the phone keyboard */
+(()=>{const SEL='input:not([type]),input[type=text],input[type=number]',NO='.ex,.table input,#nm,#sname,.name,[autocomplete=name],[data-kb=phone]',fr=/^fr/.test(document.documentElement.lang),dec=fr?',':'.';
+const css=document.createElement('style');css.textContent=`#pad{position:fixed;inset:auto 0 0;z-index:9999;background:var(--bg);padding:9px 8px calc(9px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;box-shadow:0 -6px 24px #0005;user-select:none;-webkit-user-select:none;font:700 23px/1 Poppins,system-ui,sans-serif}#pad>div{max-width:460px;margin:auto;display:grid;gap:7px}#pad>.v{margin-bottom:9px}#pad button{all:unset;box-sizing:border-box;display:grid;place-items:center;height:50px;border-radius:13px;color:#fff;cursor:pointer;text-align:center;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#pad .n4{grid-template-columns:repeat(4,1fr)}#pad .ab{grid-template-columns:repeat(10,1fr);gap:5px;font-size:18px}#pad .ab button{height:46px;border-radius:9px}#pad .d{background:var(--d);box-shadow:0 4px 0 var(--d2)}#pad .o{background:var(--o);color:#0C1626;box-shadow:0 4px 0 var(--o2)}#pad .s{background:var(--s);box-shadow:0 4px 0 var(--s2)}#pad .x{background:#DC2F45;box-shadow:0 4px 0 #8F1526}#pad .k{background:#12944A;box-shadow:0 4px 0 #0A5C2C}#pad .w2{grid-column:span 2}#pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #000}#pad svg{width:28px;height:28px}.keys:not(#keys),.inp [data-c]{display:none!important}#pad .v{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:6px;height:58px;background:#fff;border-radius:14px;padding:0 6px}#pad .v output{display:flex;align-items:center;justify-content:center;gap:1px;min-width:0;overflow:hidden;white-space:nowrap;font-size:28px;font-weight:800;color:#0C1626}#pad .v output.m{font-size:21px}#pad .v output.l{font-size:15px}#pad .v .e{font-size:16px;font-weight:600;color:#56657A}#pad .v .n{color:#0C1626;font-size:20px;margin-right:7px}#pad .v .c1{color:var(--t1)}#pad .v .c2{color:#C2410C}#pad .v .c3{color:var(--t3)}#pad .v .f{display:inline-grid;justify-items:center;font-size:.76em;line-height:1.08;margin:0 3px}#pad .v .f>span:first-child{border-bottom:3px solid #C2410C;padding:0 5px 1px}#pad .v .f>span+span{padding:2px 5px 0}#pad .v .z{animation:padz .16s ease-out}@keyframes padz{from{transform:scale(1.45)}}@media(prefers-reduced-motion:reduce){#pad .v .z{animation:none}}#pad .v button{width:44px;height:44px;border-radius:11px;background:var(--bg);color:#fff}#pad .v svg{width:24px;height:24px}@media(max-height:520px){#pad button{height:40px}#pad .v{height:44px}#pad .v button{height:38px}}:where(input[data-pad]){color:#1B3F9C;font-weight:700}input[data-pad]{caret-color:#FF6A00}input[data-pad].pad-on{outline:3px solid #FF8A1F!important;outline-offset:1px}`;document.head.append(css);
+const del='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-6-7zM12 9.500l5 5M17 9.500l-5 5"/></svg>',okI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 13 4.500 4.500L19 7"/></svg>';
+const T=(a,b)=>fr?b:a,B=(c,k,h,l)=>`<button type="button" class="${c}" data-p="${k}"${l?` aria-label="${l}"`:''}>${h||k}</button>`,D=s=>[...s].map(c=>B('d',c)).join(''),DEL=B('x','del',del,T('Delete','Effacer')),OK=(c='')=>B('k '+c,'ok',okI,T('Done','Valider'));
+const num=x=>`<div class="n4">${x?B('s','√','√',T('Square root','Racine carrée'))+B('s','π','π','pi')+B('s','(')+B('s',')'):''}${D('789')}${DEL}${D('456')}${B('o','-','−',T('Minus','Moins'))}${D('123')}${B('o','/','/',T('Fraction bar','Barre de fraction'))}${B('o',dec,dec,T('Decimal point','Virgule'))}${D('0')}${B('s','clr','C',T('Clear','Tout effacer'))}${OK()}</div>`,
+ abc=()=>`<div class="ab">${D('1234567890')}${[...'QWERTYUIOP'].map(c=>B('s',c)).join('')}${[...'ASDFGHJKL'].map(c=>B('s',c)).join('')}${B('o','-')}${[...'ZXCVBNM'].map(c=>B('s',c)).join('')}${DEL}${OK('w2')}</div>`;
+/* Themes: background, digits, operations, symbols (each with its shade), then the two text colours of the answer */
+const TH=[['#101B45','#2F62E0','#1B3F9C','#FF8A1F','#B95A06','#8B4FE0','#59299E','#1D4FD0','#7A35D6'],['#17212E','#3B4F68','#223145','#F2B33D','#A87410','#0F7C75','#07504B','#1F3A5F','#0B6B65'],['#063B3A','#0B7F8C','#06525B','#FFC53D','#B07F06','#2E6BD6','#1A4590','#08697A','#1F56B5'],['#4A0F3A','#C2307A','#821A4F','#FFB020','#B27402','#7C3FD1','#4E2390','#B0246B','#6B2FC0'],['#12351F','#2B7A45','#19502B','#FF9A3D','#B45E0C','#96502A','#5F2F15','#1F6A38','#8A451F']];
+const uni=(()=>{try{return!!HERO.uni}catch(e){return false}})();let th=uni?1:0;try{const t=localStorage.getItem('sl_kb'+(uni?'u':''));if(t!==null&&TH[+t])th=+t}catch(e){}
+const paint=()=>['bg','d','d2','o','o2','s','s2','t1','t3'].forEach((n,i)=>p.style.setProperty('--'+n,TH[th][i]));
+const pal='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0 0 18c1.600 0 2-1 1.600-2.200-.5-1.500.4-2.800 2-2.800H18a3 3 0 0 0 3-3c0-5.500-4-10-9-10z"/><g fill="currentColor" stroke="none"><circle cx="7.500" cy="11" r="1.500"/><circle cx="10.500" cy="7.300" r="1.500"/><circle cx="15" cy="7.800" r="1.500"/></g></svg>';
+const VW=`<div class="v"><button type="button" data-p="thm" aria-label="${T('Change the colours of the keyboard','Changer les couleurs du clavier')}">${pal}</button><output aria-live="off"></output><span></span></div>`;
+const tok=(s,z)=>[...s].map((c,i)=>`<span class="${/[0-9.,A-Za-z]/.test(c)?'c1':/[-−/+]/.test(c)?'c2':'c3'}${z===i?' z':''}">${c==='-'?'−':c==='<'?'&lt;':c==='&'?'&amp;':c}</span>`).join('');
+const show=add=>{const o=p&&p.querySelector('output');if(!o)return;const v=cur.value,L=cur.getAttribute('aria-label')||'',n=/^[A-Za-zΑ-ω][\w₀-₉′']{0,3}$/.test(L)?`<span class="n">${L} =</span>`:'',z=add?(cur.selectionStart||v.length)-1:-1,m=kind(cur)!=='a'&&/^([-−]?)([^/]*)\/([\d.,]*)$/.exec(v);o.className=v.length>16?'l':v.length>9?'m':'';
+ o.innerHTML=n+(!v?`<span class="e">${T('Your answer','Ta réponse')}</span>`:m?tok(m[1],z)+`<span class="f"><span>${tok(m[2],z-m[1].length)||'&nbsp;'}</span><span>${tok(m[3],z-m[1].length-m[2].length-1)||'&nbsp;'}</span></span>`:tok(v,z))};
+let p=null,cur=null;const fire=()=>cur.dispatchEvent(new Event('input',{bubbles:true}));
+const close=()=>{if(!p)return;p.remove();p=null;document.body.style.paddingBottom='';cur&&cur.classList.remove('pad-on');cur=null};
+const kind=e=>e.id==='shi'?'a':/pi|sqrt|√/.test(e.dataset.v||'')?'t':'n';
+const open=e=>{if(cur===e&&p)return;close();cur=e;e.classList.add('pad-on');p=document.createElement('div');p.id='pad';p.setAttribute('role','group');p.setAttribute('aria-label',T('Keyboard','Clavier'));const k=kind(e);p.innerHTML=VW+(k==='a'?abc():num(k==='t'));paint();document.body.append(p);show();const h=p.offsetHeight;document.body.style.paddingBottom=h+16+'px';p.addEventListener('pointerdown',ev=>ev.preventDefault());p.addEventListener('mousedown',ev=>ev.preventDefault());p.addEventListener('click',ev=>{const b=ev.target.closest('[data-p]');b&&key(b.dataset.p)});
+ const r=e.getBoundingClientRect(),lim=innerHeight-h-24;if(r.bottom>lim)scrollBy({top:r.bottom-lim+10,behavior:'auto'});else if(r.top<70)scrollBy({top:r.top-90,behavior:'auto'})};
+const put=(a,b,s)=>{const v=cur.value;cur.value=v.slice(0,a)+s+v.slice(b);const n=a+s.length;fire();if(cur&&cur.isConnected)try{cur.setSelectionRange(n,n);show(s)}catch(e){}};
+const key=k=>{if(!cur)return;if(!cur.isConnected||cur.disabled)return close();const a=cur.selectionStart??cur.value.length,b=cur.selectionEnd??a,m=cur.maxLength;if(k==='del')return a!==b?put(a,b,''):a?put(a-1,a,''):0;if(k==='thm'){th=(th+1)%TH.length;paint();try{localStorage.setItem('sl_kb'+(uni?'u':''),th)}catch(e){}return}if(k==='clr')return put(0,cur.value.length,'');if(k==='ok')return done();if(m>0&&cur.value.length-(b-a)>=m)return;put(a,b,k)};
+/* OK: go to the next empty box of the same question, or send the answer */
+const done=()=>{const e=cur,q=e.closest('.fills,label,.fr')||(e.dataset.x!=null?e.closest('.card'):null),L=q?[...q.querySelectorAll('input[data-pad]')].filter(x=>x.offsetParent&&!x.disabled):[],nx=L.slice(L.indexOf(e)+1).find(x=>!x.value);if(nx){nx.focus();return}
+ const l=e.closest('label'),f=e.closest('form'),bt=l&&[...l.querySelectorAll('button')].pop();close();e.blur();if(bt)return bt.click();if(f)return f.requestSubmit?f.requestSubmit():f.querySelector('button')?.click();e.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter',code:'Enter',keyCode:13,bubbles:true}))};
+const prep=r=>{(r.matches&&r.matches(SEL)?[r]:[]).concat(r.querySelectorAll?[...r.querySelectorAll(SEL)]:[]).forEach(e=>{if(e.dataset.pad||e.matches(NO))return;e.dataset.pad=1;if(e.type==='number')e.type='text';e.setAttribute('inputmode','none');e.setAttribute('autocomplete','off')})};
+document.addEventListener('input',e=>{if(p&&e.target===cur&&e.isTrusted)show(1)});document.addEventListener('focusin',e=>{const t=e.target;if(t.matches&&t.matches(SEL)&&!t.matches(NO)){prep(t);open(t)}else if(p&&!p.contains(t))close()});document.addEventListener('focusout',()=>setTimeout(()=>{const a=document.activeElement;if(p&&a!==cur&&!p.contains(a))close()},0));document.addEventListener('click',e=>{const t=e.target;if(t.matches&&t.matches('input[data-pad]')&&!t.disabled)open(t)});
+const go=()=>{prep(document.body);new MutationObserver(L=>{L.forEach(m=>m.addedNodes.forEach(n=>n.nodeType===1&&prep(n)));if(cur&&!cur.isConnected)close()}).observe(document.body,{childList:true,subtree:true})};document.body?go():addEventListener('DOMContentLoaded',go)})();
+</script></body></html>
